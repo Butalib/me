@@ -12,6 +12,14 @@
 .viewer[open] {
   display: grid;
   grid-template-rows: auto 1fr;
+  transition:
+    opacity var(--duration-bubble) var(--ease-settle),
+    scale var(--duration-bubble) var(--ease-settle);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.97;
+  }
 }
 
 .viewer__bar {
@@ -80,5 +88,11 @@
     block-size: 100%;
     min-block-size: 0;
     object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer[open] {
+    transition: none;
   }
 }

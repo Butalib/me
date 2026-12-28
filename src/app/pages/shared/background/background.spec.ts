@@ -1,4 +1,7 @@
+import { signal } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import type { Theme } from '../../../core/models/layout/theme';
+import { ThemeService } from '../../../core/service/theme.service';
 import { Background } from './background';
 import { BackgroundModule } from './background-module';
 import { BackgroundRenderer } from './background-renderer';
@@ -6,6 +9,7 @@ import { BackgroundRenderer } from './background-renderer';
 describe('Background', () => {
   let fixture: ComponentFixture<Background>;
   let canvas: HTMLCanvasElement;
+  const theme = signal<Theme>('dark');
   const draw = vi.spyOn(BackgroundRenderer.prototype, 'draw').mockReturnValue();
   const resize = vi.spyOn(BackgroundRenderer.prototype, 'resize').mockReturnValue();
 
@@ -21,7 +25,11 @@ describe('Background', () => {
     });
     vi.stubGlobal('matchMedia', () => ({ matches: false }));
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(fakeGl as WebGLRenderingContext);
-    await TestBed.configureTestingModule({ imports: [BackgroundModule] }).compileComponents();
+    theme.set('dark');
+    await TestBed.configureTestingModule({
+      imports: [BackgroundModule],
+      providers: [{ provide: ThemeService, useValue: { theme } }],
+    }).compileComponents();
     fixture = TestBed.createComponent(Background);
     await fixture.whenStable();
     await nextFrame();
@@ -49,6 +57,13 @@ describe('Background', () => {
     canvas.dispatchEvent(new Event('webglcontextrestored'));
     expect(resize).toHaveBeenCalled();
     expect(draw.mock.lastCall?.[0].ripples.length).toBe(1);
+  });
+
+  it('takes the colour of the press from the theme', async () => {
+    const setTheme = vi.spyOn(BackgroundRenderer.prototype, 'setTheme');
+    theme.set('light');
+    await fixture.whenStable();
+    expect(setTheme).toHaveBeenLastCalledWith('light');
   });
 
   it('stops listening when it is removed', async () => {

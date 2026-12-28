@@ -12,7 +12,7 @@
       <app-icon [name]="isLight() ? 'moon' : 'sun'" />
     </button>
     <button type="button" class="bar__tool" data-self-voiced [attr.aria-label]="soundLabel()" (click)="toggleSound()">
-      <span class="bar__strings" [class.bar__strings--muted]="!isSoundPlaying()" aria-hidden="true">
+      <span class="bar__strings" [class.bar__strings--muted]="!isSoundOn()" aria-hidden="true">
         <i></i><i></i><i></i><i></i>
       </span>
       <span class="bar__sound-label">{{ soundLabel() }}</span>

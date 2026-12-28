@@ -3,3 +3,19 @@
   inline-size: 100%;
   block-size: 100%;
 }
+
+.lotus--drawn {
+  animation: lotus-reveal var(--duration-reveal) ease-out;
+}
+
+@keyframes lotus-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lotus--drawn {
+    animation: none;
+  }
+}

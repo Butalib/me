@@ -24,6 +24,8 @@ export class SoundService {
   private readonly isRunning = signal(false);
   private context: AudioContext | null = null;
 
+  /** What the visitor chose. It stays on while the browser holds the sound back until the first press. */
+  readonly isOn = this.isWanted.asReadonly();
   readonly isPlaying = computed(() => this.isWanted() && this.isRunning());
 
   /** Plays at once where the browser allows it. Where it does not, the next press or key calls this again. */

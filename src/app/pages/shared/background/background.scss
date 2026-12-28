@@ -6,3 +6,19 @@
   block-size: 100%;
   pointer-events: none;
 }
+
+.background--drawn {
+  animation: background-reveal var(--duration-reveal) ease-out;
+}
+
+@keyframes background-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background--drawn {
+    animation: none;
+  }
+}

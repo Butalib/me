@@ -7,7 +7,7 @@ export interface Ripple {
 }
 
 export const MAX_RIPPLES = 10;
-export const RIPPLE_LIFE_MILLISECONDS = 2600;
+export const RIPPLE_LIFE_MILLISECONDS = 1500;
 export const PRESS_STRENGTH = 1;
 export const TRAIL_STRENGTH = 0.42;
 export const TRAIL_SPACING = 90;

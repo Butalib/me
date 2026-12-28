@@ -1,4 +1,5 @@
 import { MAX_RIPPLES, type BackgroundFrame } from '../../../core/models/shared/background';
+import type { Theme } from '../../../core/models/layout/theme';
 import { createWebglProgram } from '../../../core/service/webgl-program';
 import { BACKGROUND_FRAGMENT_SHADER, BACKGROUND_VERTEX_SHADER } from './background-shaders';
 
@@ -6,6 +7,12 @@ const SPACING = 22;
 const ROW_PAIR = SPACING * 2;
 const DRIFT_SHARE = 0.3;
 const VALUES_PER_RIPPLE = 4;
+
+/** The sky and navy of the palette: a press has to stand out from the resting blue on both pages. */
+const CREST_COLORS: Record<Theme, [number, number, number]> = {
+  dark: [0.56, 0.68, 1.00],
+  light: [0.23, 0.27, 0.39],
+};
 
 export class BackgroundRenderer {
   private readonly program: WebGLProgram;
@@ -22,6 +29,10 @@ export class BackgroundRenderer {
     gl.vertexAttribPointer(location, 2, gl.FLOAT, false, 0, 0);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+
+  setTheme(theme: Theme): void {
+    this.gl.uniform3f(this.locate('uCrestColor'), ...CREST_COLORS[theme]);
   }
 
   resize(width: number, height: number, pixelRatio: number): void {

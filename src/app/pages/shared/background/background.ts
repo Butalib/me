@@ -5,12 +5,16 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  effect,
   inject,
+  signal,
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent } from 'rxjs';
 import { BackgroundStateService } from '../../../core/service/background-state.service';
+import type { Theme } from '../../../core/models/layout/theme';
+import { ThemeService } from '../../../core/service/theme.service';
 import { whenIdle } from '../../../core/service/when-idle';
 import { BackgroundRenderer } from './background-renderer';
 
@@ -24,6 +28,7 @@ const PIXEL_RATIO = 1;
   template: `<!-- skeleton: none (decorative drawing) -->
     <canvas
       class="background"
+      [class.background--drawn]="isDrawn()"
       aria-hidden="true"
       (webglcontextlost)="stop($event)"
       (webglcontextrestored)="open()"
@@ -33,21 +38,25 @@ const PIXEL_RATIO = 1;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Background {
+  protected readonly isDrawn = signal(false);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly state = inject(BackgroundStateService);
+  private readonly theme = inject(ThemeService).theme;
   private renderer: BackgroundRenderer | null = null;
   private frameId = 0;
 
   constructor() {
     afterNextRender(() => this.start());
+    effect(() => this.followTheme(this.theme()));
   }
 
   /** Runs again when the browser gives the graphics context back after taking it. */
   protected open(): void {
     const gl = this.canvas().nativeElement.getContext('webgl', { antialias: false, premultipliedAlpha: true });
     this.renderer = gl && new BackgroundRenderer(gl);
+    this.renderer?.setTheme(this.theme());
     this.fit();
   }
 
@@ -63,9 +72,17 @@ export class Background {
       return;
     }
     this.open();
+    this.isDrawn.set(true);
     this.watchSize();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.watchVisitor();
+    }
+  }
+
+  private followTheme(theme: Theme): void {
+    if (this.renderer) {
+      this.renderer.setTheme(theme);
+      this.requestFrame();
     }
   }
 

@@ -7,15 +7,18 @@ import {
   effect,
   inject,
   input,
+  signal,
   viewChild,
 } from '@angular/core';
 import { LOTUS_LAYERS, type PointerPosition } from '../../../../core/models/home/lotus';
 import type { Theme } from '../../../../core/models/layout/theme';
+import { buildLotus } from '../../../../core/service/lotus-geometry';
 import { ThemeService } from '../../../../core/service/theme.service';
-import { whenIdle } from '../../../../core/service/when-idle';
-import type { LotusRenderer } from './lotus-renderer';
+import { LotusRenderer } from './lotus-renderer';
 
-const BLOOM_SECONDS = 1.6;
+const BLOOM_SECONDS = 1.3;
+/** The first frame already reads as a flower, and the petals finish opening from there. */
+const FIRST_BLOOM = 0.35;
 const POINTER_EASE = 0.12;
 const MAX_PIXEL_RATIO = 1.25;
 const COMPACT_WIDTH = 768;
@@ -25,13 +28,15 @@ const REGULAR_POINTS_PER_PETAL = 2400;
 @Component({
   selector: 'app-lotus',
   standalone: false,
-  template: '<!-- skeleton: none (decorative drawing) --><canvas class="lotus" aria-hidden="true" #canvas></canvas>',
+  template: `<!-- skeleton: none (decorative drawing) -->
+    <canvas class="lotus" [class.lotus--drawn]="isDrawn()" aria-hidden="true" #canvas></canvas>`,
   styleUrl: './lotus.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Lotus {
   readonly pointer = input<PointerPosition | null>(null);
 
+  protected readonly isDrawn = signal(false);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly destroyRef = inject(DestroyRef);
   private readonly theme = inject(ThemeService).theme;
@@ -47,16 +52,7 @@ export class Lotus {
     effect(() => this.followTheme(this.theme()));
   }
 
-  /** The drawing is decoration, so its code loads after the page is readable. */
-  private async start(): Promise<void> {
-    await whenIdle();
-    const [{ LotusRenderer }, { buildLotus }] = await Promise.all([
-      import('./lotus-renderer'),
-      import('../../../../core/service/lotus-geometry'),
-    ]);
-    if (this.destroyRef.destroyed) {
-      return;
-    }
+  private start(): void {
     const canvas = this.canvas().nativeElement;
     const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true });
     if (!gl) {
@@ -69,6 +65,7 @@ export class Lotus {
     this.startTime = performance.now();
     this.watchSize(canvas);
     this.watchVisibility(canvas);
+    this.isDrawn.set(true);
   }
 
   private followTheme(theme: Theme): void {
@@ -115,7 +112,7 @@ export class Lotus {
     this.easePointer();
     this.renderer?.draw({
       time,
-      bloom: this.isStill ? 1 : easeOut(Math.min(1, time / BLOOM_SECONDS)),
+      bloom: this.isStill ? 1 : bloomAt(time),
       pointer: this.easedPointer,
       pointerForce: this.pointerForce,
     });
@@ -131,6 +128,7 @@ export class Lotus {
   }
 }
 
-function easeOut(progress: number): number {
-  return 1 - (1 - progress) ** 3;
+function bloomAt(time: number): number {
+  const remaining = 1 - Math.min(1, time / BLOOM_SECONDS);
+  return 1 - (1 - FIRST_BLOOM) * remaining ** 3;
 }

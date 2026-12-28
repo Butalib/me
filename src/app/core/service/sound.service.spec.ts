@@ -60,6 +60,7 @@ describe('SoundService', () => {
     isAllowed = false;
     sound.start();
     expect(sound.isPlaying()).toBe(false);
+    expect(sound.isOn()).toBe(true);
     isAllowed = true;
     sound.start();
     expect(sound.isPlaying()).toBe(true);
@@ -71,6 +72,7 @@ describe('SoundService', () => {
     const sound = createSound();
     sound.start();
     expect(sound.isPlaying()).toBe(false);
+    expect(sound.isOn()).toBe(false);
     expect(createContext).not.toHaveBeenCalled();
   });
 
