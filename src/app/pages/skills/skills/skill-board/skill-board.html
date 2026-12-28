@@ -1,0 +1,52 @@
+<section class="board" aria-labelledby="board-heading" [attr.aria-busy]="view() === 'loading'">
+  <div class="board__picker">
+    <h2 id="board-heading" class="board__heading">{{ copy.heading }}</h2>
+    <p class="board__summary" aria-live="polite">{{ summary() }}</p>
+    <ul class="board__projects" [attr.aria-label]="copy.projectsLabel">
+      @for (project of projects(); track project.id) {
+        <li>
+          <button
+            type="button"
+            class="board__project"
+            [attr.aria-pressed]="selectedProject() === project"
+            (click)="toggleProject(project)"
+          >
+            {{ project.name }}
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  @switch (view()) {
+    @case ('loading') {
+      <ul class="board__skills">
+        @for (item of skeletonItems; track item) {
+          <li class="board__skill"><app-skeleton /></li>
+        }
+      </ul>
+    }
+    @case ('error') {
+      <p role="alert">{{ copy.error }}</p>
+    }
+    @case ('empty') {
+      <p>{{ copy.empty }}</p>
+    }
+    @case ('content') {
+      <div class="board__groups" [class.board__groups--filtered]="selectedProject()">
+        @for (group of groups(); track group.id) {
+          <section [attr.aria-labelledby]="group.id">
+            <h3 class="board__group" [id]="group.id">{{ group.name }}</h3>
+            <ul class="board__skills">
+              @for (skill of group.skills; track skill.name) {
+                <li class="board__skill" [class.board__skill--used]="usedSkills().has(skill.name)"
+                  ><app-icon [name]="icons[skill.name]" />{{ skill.name }}</li
+                >
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    }
+  }
+</section>

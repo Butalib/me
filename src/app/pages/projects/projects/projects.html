@@ -1,0 +1,27 @@
+<app-page-intro [heading]="copy.heading" [lead]="copy.lead" />
+<section class="projects" aria-labelledby="projects-heading" [attr.aria-busy]="view() === 'loading'">
+  <h2 id="projects-heading" class="projects__heading">{{ copy.listHeading }}</h2>
+  @switch (view()) {
+    @case ('loading') {
+      <ul class="projects__list">
+        @for (card of skeletonCards; track card) {
+          <li><app-project-card [project]="null" /></li>
+        }
+      </ul>
+    }
+    @case ('error') {
+      <p role="alert">{{ copy.error }}</p>
+    }
+    @case ('empty') {
+      <p>{{ copy.empty }}</p>
+    }
+    @case ('content') {
+      <ul class="projects__list">
+        @for (project of projects(); track project.id) {
+          <li><app-project-card [project]="project" /></li>
+        }
+      </ul>
+    }
+  }
+</section>
+<app-next-page [label]="copy.nextAction" path="/skills" />

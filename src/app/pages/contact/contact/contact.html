@@ -1,0 +1,51 @@
+<!-- skeleton: none (fixed text) -->
+<section class="contact" aria-labelledby="contact-heading">
+  <img
+    class="contact__portrait"
+    src="ahmed/gym-960.webp"
+    srcset="ahmed/gym-480.webp 480w, ahmed/gym-960.webp 864w"
+    sizes="(min-width: 48rem) 36vw, 92vw"
+    [alt]="copy.portrait"
+    width="864"
+    height="1152"
+    fetchpriority="high"
+  />
+  <div class="contact__details">
+    <h1 id="contact-heading" class="contact__heading">{{ copy.heading }}</h1>
+    <p class="contact__lead">{{ copy.lead }}</p>
+    <dl class="contact__ways">
+      <div>
+        <dt class="contact__label"><app-icon name="mail" />{{ copy.email }}</dt>
+        <dd><a class="contact__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a></dd>
+      </div>
+      <div>
+        <dt class="contact__label"><app-icon name="phone" />{{ copy.phone }}</dt>
+        <dd><a class="contact__link" [href]="'tel:' + profile.phone">{{ profile.phoneLabel }}</a></dd>
+      </div>
+      <div>
+        <dt class="contact__label"><app-icon name="link" />{{ copy.linkedIn }}</dt>
+        <dd>
+          <a class="contact__link" [href]="profile.linkedInUrl" target="_blank" rel="noopener noreferrer">{{
+            profile.linkedInLabel
+          }}</a>
+        </dd>
+      </div>
+      <div>
+        <dt class="contact__label"><app-icon name="code" />{{ copy.github }}</dt>
+        <dd>
+          <a class="contact__link" [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">{{
+            profile.githubLabel
+          }}</a>
+        </dd>
+      </div>
+      <div>
+        <dt class="contact__label"><app-icon name="download" />{{ copy.cv }}</dt>
+        <dd><a class="contact__link" [href]="profile.cvUrl" download>{{ copy.cvAction }}</a></dd>
+      </div>
+      <div>
+        <dt class="contact__label"><app-icon name="pin" />{{ copy.location }}</dt>
+        <dd class="contact__place">{{ profile.location }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,113 @@
+.board {
+  display: grid;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--gutter);
+}
+
+.board__heading {
+  max-inline-size: 14ch;
+  font-size: var(--text-section);
+}
+
+.board__summary {
+  max-inline-size: 32ch;
+  margin-block: var(--space-4) var(--space-6);
+  color: var(--color-text-soft);
+}
+
+.board__projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.board__project {
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-decoration-thickness: var(--border-strong);
+  text-underline-offset: 0.4em;
+  cursor: pointer;
+  transition: text-decoration-color var(--duration-fast);
+}
+
+.board__project:hover {
+  text-decoration-color: var(--color-secondary);
+}
+
+.board__project[aria-pressed='true'] {
+  font-weight: 500;
+  text-decoration-color: var(--color-mark);
+}
+
+.board__groups {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.board__group {
+  margin-block-end: var(--space-4);
+  color: var(--color-text-soft);
+  font-family: var(--font-base);
+  font-size: var(--text-body);
+  letter-spacing: 0;
+}
+
+.board__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-8);
+}
+
+.board__skill {
+  --icon-size: var(--icon-size-large);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: 1.25;
+  transition: color var(--duration-fast);
+}
+
+.board__groups--filtered .board__skill {
+  color: var(--color-text-quiet);
+}
+
+.board__groups--filtered .board__skill--used {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-mark);
+  text-decoration-thickness: var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 60rem) {
+  .board {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .board__picker {
+    position: sticky;
+    inset-block-start: calc(var(--bar-block-size) + var(--space-8));
+    align-self: start;
+  }
+
+  .board__projects {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board__project,
+  .board__skill {
+    transition: none;
+  }
+}

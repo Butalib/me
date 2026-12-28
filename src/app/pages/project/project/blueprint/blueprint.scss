@@ -1,0 +1,69 @@
+.blueprint {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--gutter);
+}
+
+.blueprint__heading {
+  --icon-size: var(--icon-size-large);
+
+  display: flex;
+  align-self: start;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-title);
+}
+
+.blueprint__folders {
+  display: grid;
+}
+
+.blueprint__folder {
+  display: grid;
+  gap: var(--space-1) var(--space-8);
+  padding-block: var(--space-4);
+  border-block-end: var(--border-thin) solid var(--color-line);
+}
+
+.blueprint__path {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 500;
+}
+
+.blueprint__purpose {
+  color: var(--color-text-soft);
+}
+
+.blueprint__summary {
+  max-inline-size: var(--measure);
+  font-size: var(--text-lead);
+}
+
+.blueprint__flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+.blueprint__stop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-weight: 500;
+}
+
+@media (min-width: 40rem) {
+  .blueprint__folder {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .blueprint {
+    grid-template-columns: 1fr 3fr;
+    gap: var(--space-12);
+  }
+}

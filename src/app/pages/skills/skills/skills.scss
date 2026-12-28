@@ -1,0 +1,16 @@
+.practices {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--gutter);
+}
+
+.practices__heading {
+  max-inline-size: 14ch;
+  font-size: var(--text-section);
+}
+
+@media (min-width: 60rem) {
+  .practices {
+    grid-template-columns: 2fr 3fr;
+  }
+}

@@ -1,0 +1,17 @@
+.intro {
+  display: grid;
+  align-content: end;
+  gap: var(--space-6);
+  min-block-size: 48dvh;
+  padding: calc(var(--bar-block-size) + var(--space-16)) var(--gutter) var(--space-16);
+}
+
+.intro__heading {
+  max-inline-size: 18ch;
+  font-size: var(--text-hero);
+}
+
+.intro__lead {
+  max-inline-size: 48ch;
+  font-size: var(--text-lead);
+}

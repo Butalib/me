@@ -1,0 +1,7 @@
+<!-- skeleton: none (fixed shell that hosts the routed page) -->
+<button type="button" class="layout__skip" (click)="focusContent(content)">{{ copy.skipLink }}</button>
+<app-water />
+<app-top-bar />
+<main class="layout__content" tabindex="-1" #content>
+  <router-outlet />
+</main>

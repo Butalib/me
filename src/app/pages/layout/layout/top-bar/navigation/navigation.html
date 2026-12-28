@@ -1,0 +1,27 @@
+<!-- skeleton: none (fixed links) -->
+<nav class="navigation" [attr.aria-label]="copy.navigationLabel" [style.--active-tab]="activeIndex()">
+  <div class="navigation__surface" [class.navigation__surface--flat]="activeIndex() < 0" aria-hidden="true">
+    <div class="navigation__marker">
+      <svg class="navigation__curve" viewBox="0 0 88 68">
+        <path
+          d="M-1000 0H10C17 0 18.5 4 19.5 10C21.5 26 31 37 44 37C57 37 66.5 26 68.5 10C69.5 4 71 0 78 0H1000V68H-1000Z"
+        />
+      </svg>
+    </div>
+  </div>
+  <ul class="navigation__links">
+    @for (item of navigationItems; track item.label) {
+      <li>
+        <a
+          class="navigation__link"
+          [routerLink]="item.path"
+          [class.navigation__link--active]="activeItem() === item"
+          [attr.aria-current]="activeItem() === item ? 'page' : null"
+          >@if (activeItem() === item) {<span class="navigation__bubble"></span>}<app-icon
+            class="navigation__icon"
+            [name]="item.icon" /><span class="navigation__label">{{ item.label }}</span></a
+        >
+      </li>
+    }
+  </ul>
+</nav>

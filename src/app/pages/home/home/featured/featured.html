@@ -1,0 +1,26 @@
+<section class="featured" aria-labelledby="featured-heading" [attr.aria-busy]="view() === 'loading'">
+  <h2 id="featured-heading" class="featured__heading">{{ copy.heading }}</h2>
+  @switch (view()) {
+    @case ('loading') {
+      <ul class="featured__list">
+        @for (card of skeletonCards; track card) {
+          <li class="featured__project"><app-project-card [project]="null" /></li>
+        }
+      </ul>
+    }
+    @case ('error') {
+      <p role="alert">{{ copy.error }}</p>
+    }
+    @case ('empty') {
+      <p>{{ copy.empty }}</p>
+    }
+    @case ('content') {
+      <ul class="featured__list">
+        @for (project of projects(); track project.id) {
+          <li class="featured__project"><app-project-card [project]="project" /></li>
+        }
+      </ul>
+    }
+  }
+  <a class="featured__all" routerLink="/projects"><app-icon name="projects" />{{ copy.allAction }}</a>
+</section>

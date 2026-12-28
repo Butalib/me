@@ -1,0 +1,20 @@
+.not-found {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-6);
+  min-block-size: calc(100dvh - var(--tabs-space));
+  padding: var(--gutter);
+}
+
+.not-found__heading {
+  max-inline-size: 14ch;
+  font-size: var(--text-hero);
+}
+
+.not-found__action {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: var(--color-link);
+}

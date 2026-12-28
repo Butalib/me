@@ -1,0 +1,65 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-block-size: max(100dvh - var(--tabs-space), var(--hero-min-size));
+  padding: var(--gutter);
+  overflow: hidden;
+}
+
+.hero__lotus {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__content {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  pointer-events: none;
+}
+
+.hero__heading {
+  max-inline-size: 13ch;
+  font-size: var(--text-hero);
+}
+
+.hero__aside {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.hero__lead {
+  max-inline-size: 32ch;
+  font-size: var(--text-lead);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  pointer-events: auto;
+  gap: var(--space-3) var(--space-6);
+}
+
+.hero__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--touch-target);
+  font-weight: 500;
+  text-underline-offset: 0.35em;
+}
+
+.hero__action--primary {
+  --color-icon-accent: var(--color-on-accent);
+
+  padding-inline: var(--space-6);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  text-decoration: none;
+}
+
+.hero__action--primary:active {
+  translate: 0 1px;
+}

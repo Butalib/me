@@ -1,0 +1,21 @@
+.growth {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--gutter);
+}
+
+.growth__heading {
+  max-inline-size: 14ch;
+  font-size: var(--text-section);
+}
+
+.growth__text {
+  max-inline-size: var(--measure);
+  font-size: var(--text-lead);
+}
+
+@media (min-width: 60rem) {
+  .growth {
+    grid-template-columns: 2fr 3fr;
+  }
+}

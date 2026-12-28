@@ -1,0 +1,107 @@
+:host {
+  display: contents;
+}
+
+.bar {
+  position: fixed;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-6);
+  align-items: center;
+  block-size: var(--bar-block-size);
+  padding-inline: var(--gutter);
+  background: var(--color-page);
+}
+
+.bar__brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.bar__photo {
+  flex: none;
+  inline-size: var(--photo-size);
+  block-size: var(--photo-size);
+  border-radius: var(--radius-control);
+}
+
+.bar__sound-label {
+  display: none;
+}
+
+.bar__tools {
+  justify-self: end;
+  display: flex;
+}
+
+.bar__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.bar__tool:hover {
+  color: var(--color-text);
+}
+
+.bar__strings {
+  display: flex;
+  align-items: center;
+  gap: var(--space-hairline);
+  block-size: var(--space-4);
+}
+
+.bar__strings i {
+  inline-size: var(--border-strong);
+  block-size: 100%;
+  background: var(--color-link);
+  transition: rotate var(--duration-fast) var(--ease-settle);
+}
+
+.bar__strings i:nth-child(even) {
+  block-size: 60%;
+  background: var(--color-secondary);
+}
+
+.bar__strings--muted i {
+  rotate: 90deg;
+  opacity: 0.6;
+}
+
+@media (min-width: 64rem) {
+  .bar {
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+}
+
+@media (min-width: 75rem) {
+  .bar__sound-label {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar__strings i {
+    transition: none;
+  }
+}

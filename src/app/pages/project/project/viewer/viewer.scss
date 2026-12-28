@@ -1,0 +1,84 @@
+.viewer {
+  inline-size: 100dvw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  border: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.viewer__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--gutter);
+}
+
+.viewer__title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+}
+
+.viewer__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-page);
+  cursor: pointer;
+}
+
+.viewer__control:hover {
+  border-color: var(--color-mark);
+}
+
+.viewer__control--close {
+  --color-icon-accent: var(--color-on-accent);
+
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* A phone is narrower than the screen it shows, so the picture stays readable and is panned. */
+.viewer__stage {
+  display: grid;
+  align-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.viewer__screen {
+  display: block;
+  inline-size: 60rem;
+  block-size: auto;
+}
+
+@media (min-width: 60rem) {
+  .viewer__stage {
+    justify-items: center;
+    padding: 0 var(--gutter) var(--space-6);
+    overflow: hidden;
+  }
+
+  .viewer__screen {
+    inline-size: auto;
+    max-inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: contain;
+  }
+}

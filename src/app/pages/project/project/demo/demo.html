@@ -1,0 +1,45 @@
+<!-- skeleton: none (rendered only with a loaded project; the page owns the loading state) -->
+<section class="demo" aria-labelledby="demo-heading">
+  <div class="demo__guide">
+    <h2 id="demo-heading" class="demo__heading"><app-icon name="screen" />{{ copy.demoHeading }}</h2>
+    <ol class="demo__steps" [attr.aria-label]="copy.demoSteps">
+      @for (step of steps(); track step.title; let index = $index) {
+        <li>
+          <button
+            type="button"
+            class="demo__step"
+            [attr.aria-current]="index === activeIndex() ? 'step' : null"
+            (click)="show(index)"
+          >
+            {{ step.title }}
+          </button>
+        </li>
+      }
+    </ol>
+    <div class="demo__controls">
+      <button type="button" class="demo__control" [attr.aria-label]="copy.previous" (click)="move(-1)">
+        <app-icon name="back" />
+      </button>
+      <button type="button" class="demo__control" [attr.aria-label]="copy.next" (click)="move(1)">
+        <app-icon name="forward" />
+      </button>
+    </div>
+  </div>
+  <figure class="demo__figure">
+    <button type="button" class="demo__enlarge" [attr.aria-label]="copy.enlarge" (click)="viewer.open()">
+      <img
+        class="demo__screen"
+        [src]="activeStep().screen.source"
+        [attr.srcset]="activeStep().screen.compactSource + ' 720w, ' + activeStep().screen.source + ' 1440w'"
+        sizes="(min-width: 60rem) 68vw, 92vw"
+        [alt]="activeStep().screen.description"
+        width="1440"
+        height="840"
+        fetchpriority="high"
+      />
+      <span class="demo__hint"><app-icon name="enlarge" /></span>
+    </button>
+    <figcaption class="demo__caption" aria-live="polite">{{ activeStep().caption }}</figcaption>
+  </figure>
+  <app-viewer #viewer [step]="activeStep()" (moved)="move($event)" />
+</section>

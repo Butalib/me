@@ -1,0 +1,125 @@
+.demo {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--gutter) var(--space-16);
+}
+
+.demo__heading {
+  --icon-size: var(--icon-size-large);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-title);
+}
+
+.demo__guide {
+  min-inline-size: 0;
+}
+
+.demo__steps {
+  display: flex;
+  gap: 0 var(--space-6);
+  overflow-x: auto;
+  margin-block: var(--space-4);
+}
+
+.demo__step {
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-soft);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.demo__step:hover {
+  color: var(--color-text);
+}
+
+.demo__step[aria-current] {
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-mark);
+  text-decoration-thickness: var(--border-strong);
+  text-underline-offset: 0.4em;
+}
+
+.demo__controls {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.demo__control {
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-page);
+  cursor: pointer;
+}
+
+.demo__control:hover {
+  border-color: var(--color-mark);
+}
+
+.demo__figure {
+  margin: 0;
+}
+
+.demo__enlarge {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  cursor: zoom-in;
+}
+
+.demo__hint {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline-end: var(--space-3);
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  border-radius: var(--radius-control);
+  background: var(--color-page);
+}
+
+.demo__screen {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1440 / 840;
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
+}
+
+.demo__caption {
+  max-inline-size: var(--measure);
+  min-block-size: 3lh;
+  margin-block-start: var(--space-4);
+}
+
+@media (min-width: 60rem) {
+  .demo {
+    grid-template-columns: 1fr 3fr;
+    gap: var(--space-12);
+  }
+
+  .demo__steps {
+    flex-direction: column;
+    overflow: visible;
+  }
+}

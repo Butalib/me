@@ -1,0 +1,94 @@
+.contact {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  min-block-size: calc(100dvh - var(--tabs-space));
+  padding: calc(var(--bar-block-size) + var(--space-2)) var(--gutter) var(--space-8);
+}
+
+.contact__portrait {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 36%;
+  border-radius: var(--radius-control);
+}
+
+.contact__details {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-6);
+}
+
+.contact__heading {
+  max-inline-size: 13ch;
+  font-size: var(--text-hero);
+}
+
+.contact__lead {
+  max-inline-size: var(--measure);
+  font-size: var(--text-lead);
+}
+
+.contact__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-12);
+}
+
+.contact__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+}
+
+.contact__link,
+.contact__place {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  font-size: var(--text-lead);
+  font-weight: 500;
+}
+
+.contact__link {
+  color: var(--color-link);
+  text-underline-offset: 0.35em;
+}
+
+/* From tablets up there is room for the photo beside the text. */
+@media (min-width: 48rem) {
+  .contact {
+    grid-template-columns: 2fr 1fr;
+    align-content: center;
+    gap: var(--space-12);
+  }
+
+  .contact__portrait {
+    order: 1;
+    aspect-ratio: 3 / 4;
+  }
+
+  .contact__ways {
+    gap: var(--space-6) var(--space-16);
+  }
+}
+
+@media (min-width: 60rem) {
+  .contact {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .contact__portrait {
+    justify-self: end;
+    inline-size: auto;
+    max-inline-size: 100%;
+    block-size: calc(100dvh - var(--bar-block-size) - var(--tabs-space) - var(--space-16));
+    max-block-size: var(--portrait-size);
+  }
+}

@@ -1,0 +1,62 @@
+# Project Context
+
+Discovered: 2026-12-28 (no git)
+Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
+
+## Stack
+- Framework: Angular `^22.2.0` with SSR packages (`package.json`)
+- Language: TypeScript `~6.0.2`, strict (`package.json`, `tsconfig.json`)
+- Styling: SCSS (`angular.json`)
+- Rendering: `outputMode: static`, every route prerendered (`angular.json`, `src/app/app.routes.server.ts`)
+- Components, directives, and pipes default to `standalone: false` (`angular.json`)
+- Test runner: Vitest `^5.0.0` (`package.json`)
+
+## Commands
+- Build: `npm run build`; test: `npm test`; serve: `npm start` (`package.json`)
+- Lint: none (`package.json`)
+
+## Structure
+- App root: `src/app`, root module `src/app/app-module.ts`, routes `src/app/app-routing-module.ts`
+- `src/app/core/models/<page>/`: types and page text; `src/app/core/service/`: sound, active navigation, projects, project details, ripples, lotus geometry
+- `src/app/pages/`: `layout`, `home`, `projects`, `project`, `about`, `experience`, `skills`, `contact`, `not-found`, `shared`: one module each; `shared/icon` has its own module
+- `public/projects`, `public/ahmed`: screenshots and photos in two widths
+- Tokens: `src/styles/tokens.scss`; skeleton: `src/app/pages/shared/skeleton/skeleton.ts`
+
+## Migration source (React, `D:/project/cv/portfolio`; paths in this section are relative to it)
+- Framework: React `^19.0.1`, React Router `^7.18.7`, Vite `^8.3.0` (`package.json`)
+- Styling: CSS Modules over custom-property tokens; Tailwind is installed as a Vite plugin (`src/shared/styles/`, `vite.config.ts`)
+- Declared but not imported under `src`: `@google/genai`, `express`, `dotenv`, `motion` (`package.json`)
+- Commands: `npm run dev` (port 3000), `npm run build`, `npm run lint` = `tsc --noEmit`; no test script although `*.test.ts` files exist (`package.json`)
+- Pages: overview, about, experience, projects, case study, skills, contact, not found (`src/app/router/routes.tsx`)
+- Content: typed constants, no backend (`src/data/`, `src/modules/about/data/about.data.ts`, `src/modules/experience/data/experience.data.ts`)
+- Theme: light / dark / system, stored under `portfolio-theme-mode` (`index.html`, `src/core/theme/themeStorage.ts`)
+- Navigation: home scrolls between sections and syncs the hash (`src/core/context/NavigationContext.tsx`)
+- Contact form: posts to an optional endpoint; none is configured (`src/modules/contact/services/contactSubmissionService.ts`)
+- Tokens: `src/shared/styles/tokens.css`, `src/shared/styles/themes.css`
+- Fonts: DM Serif Display, Manrope, IBM Plex Mono from Google Fonts (`index.html`)
+
+## Angular conventions to follow (seen in 2+ projects)
+- Angular 22, strict TypeScript 6, SCSS, Vitest 5, `@angular/build` (`D:/project/D-Makram/dr-makram/package.json`, `D:/project/pharmacy/front/pharmacy/package.json`)
+- Web file names without a type suffix: `about.ts`, `about.html`, `about.scss`; `.page.ts` is used in the Ionic apps only (`D:/project/D-Makram/dr-makram/src/app/pages/about`, `D:/project/pharmacy/front/pharmacy/src/app/pages/categories`)
+- One NgModule per page, lazy-loaded: `<page>-module.ts` (same paths)
+- Components declare `standalone: false` (same paths)
+- `core/gards`, `core/https`, `core/interceptor`, `core/models/<page>`, `core/pipes`, `core/service` (`D:/project/pharmacy/.agents/skills/frontend/frontend-structure/SKILL.md`, `D:/project/gelokit/gelo-app/.agents/skills/architecture/SKILL.md`)
+- Page text lives in `core/models/<page>/copy.ts` (`D:/project/pharmacy/front/pharmacy/src/app/core/models/categories/copy.ts`, `.../models/access/copy.ts`)
+- Signals, `inject()`, `@if` / `@for`, class prefix `app-` (`D:/project/D-Makram/dr-makram/src/app/pages/articles/articles/articles.ts`, `D:/project/pharmacy/front/pharmacy/src/app/pages/categories/categories/table/table.html`)
+- Public website: SSR packages with `outputMode: static` prerendering and an `SeoService` (`D:/project/D-Makram/dr-makram/angular.json`, `.../src/app/core/services/seo.service.ts`)
+- Skeleton: shared component (`D:/project/D-Makram/dr-makram/src/app/pages/shared/skeleton/skeleton.ts`)
+
+## Skills in use
+- Skill kit: `D:/project/gelokit/gelo-app/.agents/skill-kit/`
+- Clean code: `D:/project/pharmacy/.agents/skills/frontend/`
+
+## Content rules
+- Never invent personal, employment, education, or link data (`D:/project/cv/.cursor/rules/cv-no-invented-personal-data.mdc`)
+- Public repositories: `elmansory`, `zubair`, `tasky-angular`, plus `cinmaVerse` and `Hotel-Fnadeq` with live pages (owner, 2026-12-28); other work reads "Private — demo on request" (same file)
+- MD Soft: training from July to mid December 2026; projects قمة ظفار (repository `elmansory`), Zubair, Tasky and the hotel page. Freelance: Pharmacy POS, Dr. Makram, Nusq (owner, 2026-12-28)
+- LinkedIn `linkedin.com/in/butalib` and the phone number may be published (owner, 2026-12-28)
+
+## UNKNOWN (ask the user)
+- Assistant provider and hosting for its API key
+- Contact form endpoint
+- Hosting target and domain

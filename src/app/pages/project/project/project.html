@@ -1,0 +1,61 @@
+<div [attr.aria-busy]="view() === 'loading'">
+  @switch (view()) {
+    @case ('loading') {
+      <header class="project">
+        <div class="project__heading"><app-skeleton /></div>
+        <div class="project__category"><app-skeleton /></div>
+        <div class="project__summary"><app-skeleton /></div>
+      </header>
+    }
+    @case ('error') {
+      <p class="project" role="alert">{{ copy.error }}</p>
+    }
+    @case ('empty') {
+      <header class="project">
+        <h1 class="project__heading">{{ copy.missing }}</h1>
+        <a class="project__link" routerLink="/projects"><app-icon name="back" />{{ copy.allProjects }}</a>
+      </header>
+    }
+    @case ('content') {
+      @if (project(); as project) {
+        @if (details(); as details) {
+          <header class="project">
+            <a class="project__link" routerLink="/projects"><app-icon name="back" />{{ copy.allProjects }}</a>
+            <h1 class="project__heading">{{ project.title }}</h1>
+            <p class="project__summary">{{ project.summary }}</p>
+            <ul class="project__facts">
+              <li class="project__fact"><app-icon [name]="project.icon" />{{ project.category }}</li>
+              @if (project.madeFor) {
+                <li class="project__fact"><app-icon name="briefcase" />{{ project.madeFor }}</li>
+              }
+              @if (details.role) {
+                <li class="project__fact"><app-icon name="person" />{{ details.role }}</li>
+              }
+              <li class="project__fact"><app-icon name="flag" />{{ details.status }}</li>
+              @if (details.liveUrl) {
+                <li>
+                  <a class="project__link" [href]="details.liveUrl" target="_blank" rel="noopener noreferrer"
+                    ><app-icon name="external" />{{ copy.live }}</a
+                  >
+                </li>
+              }
+              <li>
+                @if (details.sourceCodeUrl) {
+                  <a class="project__link" [href]="details.sourceCodeUrl" target="_blank" rel="noopener noreferrer"
+                    ><app-icon name="code" />{{ copy.sourceCode }}</a
+                  >
+                } @else {
+                  <span class="project__fact"><app-icon name="lock" />{{ copy.private }}</span>
+                }
+              </li>
+            </ul>
+          </header>
+          <app-demo [steps]="details.demo" />
+          <app-decisions [decisions]="details.decisions" />
+          <app-blueprint [details]="details" />
+          <app-next-page [label]="nextProject().title" [path]="'/projects/' + nextProject().id" />
+        }
+      }
+    }
+  }
+</div>

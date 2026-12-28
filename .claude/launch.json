@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio-angular",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 4200
+    },
+    {
+      "name": "portfolio-react",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../portfolio", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

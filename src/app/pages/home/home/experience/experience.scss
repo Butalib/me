@@ -1,0 +1,39 @@
+.experience {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--gutter);
+  border-block: var(--border-thin) solid var(--color-line);
+}
+
+.experience__heading {
+  max-inline-size: 14ch;
+  font-size: var(--text-section);
+}
+
+.experience__duration {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 500;
+}
+
+.experience__summary {
+  max-inline-size: var(--measure);
+  margin-block: var(--space-3);
+}
+
+.experience__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--touch-target);
+  color: var(--color-link);
+  font-weight: 500;
+  text-underline-offset: 0.35em;
+}
+
+@media (min-width: 60rem) {
+  .experience {
+    grid-template-columns: 2fr 3fr;
+  }
+}

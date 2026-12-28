@@ -1,0 +1,25 @@
+.layout__skip {
+  position: fixed;
+  z-index: 3;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: translateY(-200%);
+}
+
+.layout__skip:focus-visible {
+  transform: none;
+}
+
+.layout__content {
+  padding-block-end: var(--tabs-space);
+}
+
+.layout__content:focus {
+  outline: none;
+}

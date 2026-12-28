@@ -1,0 +1,12 @@
+<!-- skeleton: none (rendered only with a loaded project; the page owns the loading state) -->
+<section class="decisions" aria-labelledby="decisions-heading">
+  <h2 id="decisions-heading" class="decisions__heading"><app-icon name="branch" />{{ copy.decisionsHeading }}</h2>
+  <ul class="decisions__list">
+    @for (decision of decisions(); track decision.title) {
+      <li>
+        <h3 class="decisions__title">{{ decision.title }}</h3>
+        <p class="decisions__reason">{{ decision.reason }}</p>
+      </li>
+    }
+  </ul>
+</section>

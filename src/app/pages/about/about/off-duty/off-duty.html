@@ -1,0 +1,13 @@
+<!-- skeleton: none (fixed text) -->
+<section class="off-duty" aria-labelledby="off-duty-heading">
+  <h2 id="off-duty-heading" class="off-duty__heading">{{ copy.offDutyHeading }}</h2>
+  <ul>
+    @for (side of copy.offDuty; track side.title) {
+      <li class="off-duty__lane">
+        <app-icon [name]="side.icon" />
+        <h3 class="off-duty__title">{{ side.title }}</h3>
+        <p class="off-duty__text">{{ side.description }}</p>
+      </li>
+    }
+  </ul>
+</section>

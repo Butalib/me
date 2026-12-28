@@ -1,0 +1,35 @@
+import type { IconName } from './icon';
+
+export const TECHNOLOGY_ICONS = {
+  Angular: 'component',
+  TypeScript: 'types',
+  JavaScript: 'braces',
+  HTML5: 'markup',
+  'CSS3 / SCSS': 'brush',
+  'Angular Material / CDK': 'grid',
+  'Tailwind CSS': 'wind',
+  Bootstrap: 'layers',
+  'Chart.js': 'growth',
+  'Signals-based state': 'signal',
+  'RxJS / BehaviorSubject': 'stream',
+  'Reactive Forms': 'form',
+  'REST APIs': 'plug',
+  'Angular HttpClient': 'transfer',
+  'Auth interceptors': 'shield',
+  'JSON Server': 'braces',
+  SSR: 'server',
+  'Ionic / Capacitor': 'phone',
+  Electron: 'window',
+  NestJS: 'module',
+  Express: 'bolt',
+  SQL: 'table',
+  MongoDB: 'database',
+  Git: 'branch',
+  GitHub: 'code',
+  Postman: 'send',
+  'Responsive layouts': 'devices',
+  'Clean code': 'sparkle',
+  'Problem solving': 'puzzle',
+} satisfies Record<string, IconName>;
+
+export type TechnologyName = keyof typeof TECHNOLOGY_ICONS;

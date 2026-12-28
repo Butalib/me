@@ -1,0 +1,18 @@
+.next {
+  padding: var(--space-16) var(--gutter) var(--space-24);
+}
+
+.next__link {
+  --icon-size: var(--icon-size-large);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-block-size: var(--touch-target);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: var(--leading-tight);
+  text-decoration-color: var(--color-mark);
+  text-decoration-thickness: var(--border-strong);
+  text-underline-offset: 0.3em;
+}
