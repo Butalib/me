@@ -13,6 +13,7 @@ import {
 import { LOTUS_LAYERS, type PointerPosition } from '../../../../core/models/home/lotus';
 import type { Theme } from '../../../../core/models/layout/theme';
 import { buildLotus } from '../../../../core/service/lotus-geometry';
+import { LanguageService } from '../../../../core/service/language.service';
 import { ThemeService } from '../../../../core/service/theme.service';
 import { LotusRenderer } from './lotus-renderer';
 
@@ -41,6 +42,7 @@ export class Lotus {
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly destroyRef = inject(DestroyRef);
   private readonly theme = inject(ThemeService).theme;
+  private readonly direction = inject(LanguageService).direction;
   private renderer: LotusRenderer | null = null;
   private frameId = 0;
   private startTime = 0;
@@ -80,6 +82,7 @@ export class Lotus {
         width: canvas.clientWidth,
         height: canvas.clientHeight,
         pixelRatio: Math.min(devicePixelRatio, MAX_PIXEL_RATIO),
+        isMirrored: this.direction() === 'rtl',
       });
       this.drawFrame(performance.now());
     });

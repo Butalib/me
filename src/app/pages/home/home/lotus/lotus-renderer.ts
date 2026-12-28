@@ -14,6 +14,8 @@ export interface LotusCanvas {
   width: number;
   height: number;
   pixelRatio: number;
+  /** Puts the flower on the left, for text that starts from the right. */
+  isMirrored: boolean;
 }
 
 /** Room is the share of the width the flower may take, and the center runs from -1 to 1 across the canvas. */
@@ -63,7 +65,7 @@ export class LotusRenderer {
     this.setNumber('uOnLight', isLight ? 1 : 0);
   }
 
-  resize({ width, height, pixelRatio }: LotusCanvas): void {
+  resize({ width, height, pixelRatio, isMirrored }: LotusCanvas): void {
     const { gl } = this;
     const aspect = width / height;
     const { room, center, height: middle, largestScale } = PLACEMENTS.find(({ fromWidth }) => width >= fromWidth)!;
@@ -72,7 +74,7 @@ export class LotusRenderer {
     gl.canvas.height = height * pixelRatio;
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
     this.setPair('uAspect', [1 / aspect, 1]);
-    this.setPair('uCenter', [center, middle ?? FLOWER.drop * scale]);
+    this.setPair('uCenter', [isMirrored ? -center : center, middle ?? FLOWER.drop * scale]);
     this.setNumber('uScale', scale);
     this.setNumber('uPixelRatio', pixelRatio * Math.max(1, width / FULL_INK_WIDTH));
   }

@@ -4,7 +4,7 @@ import { SharedModule } from '../shared/shared-module';
 import { SkillBoard } from './skills/skill-board/skill-board';
 import { Skills } from './skills/skills';
 
-const routes: Routes = [{ path: '', component: Skills, title: 'Full stack skills, Ahmed Kamal Abotalib' }];
+const routes: Routes = [{ path: '', component: Skills }];
 
 @NgModule({
   declarations: [SkillBoard, Skills],

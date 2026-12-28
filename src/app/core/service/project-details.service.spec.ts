@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { PROJECTS } from '../models/projects/projects';
+import { ARABIC_DETAILS_TEXTS } from '../models/projects/project-details.ar';
 import { SKILL_GROUPS } from '../models/skills/skill-groups';
 import { ProjectDetailsService } from './project-details.service';
 import { ProjectsService } from './projects.service';
@@ -21,6 +22,16 @@ describe('ProjectDetailsService', () => {
       expect(details?.decisions.length).toBeGreaterThan(1);
       expect(details?.structure.length).toBeGreaterThan(1);
       expect(details?.state.flow.length).toBeGreaterThan(1);
+    }
+  });
+
+  it('translates every step, decision and folder', () => {
+    for (const details of findAll()) {
+      const text = details && ARABIC_DETAILS_TEXTS[details.id];
+      expect(text?.demo.length).toBe(details?.demo.length);
+      expect(text?.decisions.length).toBe(details?.decisions.length);
+      expect(text?.purposes.length).toBe(details?.structure.length);
+      expect(text?.state.flow.length).toBe(details?.state.flow.length);
     }
   });
 

@@ -1,4 +1,7 @@
-export const experiencePageCopy = {
+import { experiencePageArabic, roleArabic } from './copy.ar';
+import type { Localized, Translation } from '../shared/language';
+
+export const experiencePageEnglish = {
   heading: 'Products built from the data to the screen.',
   lead: 'Company work at MD Soft, freelance systems, and products of my own.',
   growthHeading: 'Ongoing engineering growth',
@@ -7,7 +10,9 @@ export const experiencePageCopy = {
   nextAction: 'See my skills',
 } as const;
 
-export const roleCopy = {
+export const roleEnglish = {
+  at: 'at',
+  separator: ', ',
   contributions: 'Key contributions',
   responsibilities: 'Responsibilities',
   technologies: 'Technologies',
@@ -19,3 +24,7 @@ export const roleCopy = {
   error: 'The experience could not be loaded. Refresh the page to try again.',
   empty: 'Professional experience will be added here as it grows.',
 } as const;
+
+export const experiencePageCopy: Localized<Translation<typeof experiencePageEnglish>> = { en: experiencePageEnglish, ar: experiencePageArabic };
+
+export const roleCopy: Localized<Translation<typeof roleEnglish>> = { en: roleEnglish, ar: roleArabic };

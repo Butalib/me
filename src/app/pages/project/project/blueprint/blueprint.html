@@ -1,11 +1,11 @@
 <!-- skeleton: none (rendered only with a loaded project; the page owns the loading state) -->
 <section class="blueprint" aria-labelledby="technologies-heading">
-  <h2 id="technologies-heading" class="blueprint__heading"><app-icon name="layers" />{{ copy.technologiesHeading }}</h2>
+  <h2 id="technologies-heading" class="blueprint__heading"><app-icon name="layers" />{{ copy().technologiesHeading }}</h2>
   <app-technology-list [technologies]="details().technologies" />
 </section>
 
 <section class="blueprint" aria-labelledby="structure-heading">
-  <h2 id="structure-heading" class="blueprint__heading"><app-icon name="tree" />{{ copy.structureHeading }}</h2>
+  <h2 id="structure-heading" class="blueprint__heading"><app-icon name="tree" />{{ copy().structureHeading }}</h2>
   <dl class="blueprint__folders">
     @for (folder of details().structure; track folder.path) {
       <div class="blueprint__folder">
@@ -17,10 +17,10 @@
 </section>
 
 <section class="blueprint" aria-labelledby="state-heading">
-  <h2 id="state-heading" class="blueprint__heading"><app-icon name="cycle" />{{ copy.stateHeading }}</h2>
+  <h2 id="state-heading" class="blueprint__heading"><app-icon name="cycle" />{{ copy().stateHeading }}</h2>
   <div>
     <p class="blueprint__summary">{{ details().state.summary }}</p>
-    <ol class="blueprint__flow" [attr.aria-label]="copy.flowLabel">
+    <ol class="blueprint__flow" [attr.aria-label]="copy().flowLabel">
       @for (stop of details().state.flow; track stop; let isLast = $last) {
         <li class="blueprint__stop">
           {{ stop }}

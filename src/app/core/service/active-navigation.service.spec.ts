@@ -10,7 +10,7 @@ describe('ActiveNavigationService', () => {
   async function openPage(url: string): Promise<string | undefined> {
     const navigation = TestBed.inject(ActiveNavigationService);
     await TestBed.inject(Router).navigateByUrl(url);
-    return navigation.activeItem()?.label;
+    return navigation.activeItem()?.label.en;
   }
 
   it('points at the open page', async () => {
@@ -20,6 +20,11 @@ describe('ActiveNavigationService', () => {
 
   it('keeps Projects marked while one project is open', async () => {
     expect(await openPage('/projects/zubair')).toBe('Projects');
+  });
+
+  it('marks the same tab on the Arabic pages', async () => {
+    expect(await openPage('/ar')).toBe('Home');
+    expect(await openPage('/ar/projects/zubair')).toBe('Projects');
   });
 
   it('marks nothing on an unknown page', async () => {

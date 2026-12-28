@@ -1,8 +1,8 @@
 <!-- skeleton: none (hosts the role list, which owns its loading state) -->
-<app-page-intro [heading]="copy.heading" [lead]="copy.lead" />
+<app-page-intro [heading]="copy().heading" [lead]="copy().lead" />
 <app-role [view]="view()" [roles]="roles()" />
 <section class="growth" aria-labelledby="growth-heading">
-  <h2 id="growth-heading" class="growth__heading">{{ copy.growthHeading }}</h2>
-  <p class="growth__text">{{ copy.growth }}</p>
+  <h2 id="growth-heading" class="growth__heading">{{ copy().growthHeading }}</h2>
+  <p class="growth__text">{{ copy().growth }}</p>
 </section>
-<app-next-page [label]="copy.nextAction" path="/skills" />
+<app-next-page [label]="copy().nextAction" path="/skills" />

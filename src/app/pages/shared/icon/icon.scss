@@ -15,6 +15,10 @@
   stroke-linejoin: round;
 }
 
+.icon--directional {
+  scale: var(--reading-direction) 1;
+}
+
 .icon__accent {
   stroke: var(--color-icon-accent);
 }

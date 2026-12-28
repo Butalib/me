@@ -1,8 +1,8 @@
 <!-- skeleton: none (rendered only with a loaded project; the page owns the loading state) -->
 <section class="demo" aria-labelledby="demo-heading">
   <div class="demo__guide">
-    <h2 id="demo-heading" class="demo__heading"><app-icon name="screen" />{{ copy.demoHeading }}</h2>
-    <ol class="demo__steps" [attr.aria-label]="copy.demoSteps">
+    <h2 id="demo-heading" class="demo__heading"><app-icon name="screen" />{{ copy().demoHeading }}</h2>
+    <ol class="demo__steps" [attr.aria-label]="copy().demoSteps">
       @for (step of steps(); track step.title; let index = $index) {
         <li>
           <button
@@ -17,16 +17,16 @@
       }
     </ol>
     <div class="demo__controls">
-      <button type="button" class="demo__control" [attr.aria-label]="copy.previous" (click)="move(-1)">
+      <button type="button" class="demo__control" [attr.aria-label]="copy().previous" (click)="move(-1)">
         <app-icon name="back" />
       </button>
-      <button type="button" class="demo__control" [attr.aria-label]="copy.next" (click)="move(1)">
+      <button type="button" class="demo__control" [attr.aria-label]="copy().next" (click)="move(1)">
         <app-icon name="forward" />
       </button>
     </div>
   </div>
   <figure class="demo__figure">
-    <button type="button" class="demo__enlarge" [attr.aria-label]="copy.enlarge" (click)="viewer.open()">
+    <button type="button" class="demo__enlarge" [attr.aria-label]="copy().enlarge" (click)="viewer.open()">
       <img
         class="demo__screen"
         [src]="activeStep().screen.source"

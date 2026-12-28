@@ -1,4 +1,7 @@
-export const projectsCopy = {
+import { projectArabic, projectsArabic } from './copy.ar';
+import type { Localized, Translation } from '../shared/language';
+
+export const projectsEnglish = {
   heading: 'Projects I built, and what is behind them.',
   lead: 'Open a project to walk through its screens, the decisions behind it, its structure and its state.',
   listHeading: 'All projects',
@@ -7,7 +10,7 @@ export const projectsCopy = {
   nextAction: 'See my skills',
 } as const;
 
-export const projectCopy = {
+export const projectEnglish = {
   allProjects: 'All projects',
   sourceCode: 'Source code',
   live: 'Open the live site',
@@ -27,3 +30,7 @@ export const projectCopy = {
   stateHeading: 'State',
   flowLabel: 'How a change travels',
 } as const;
+
+export const projectsCopy: Localized<Translation<typeof projectsEnglish>> = { en: projectsEnglish, ar: projectsArabic };
+
+export const projectCopy: Localized<Translation<typeof projectEnglish>> = { en: projectEnglish, ar: projectArabic };

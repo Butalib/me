@@ -1,8 +1,8 @@
 <!-- skeleton: none (hosts the skill board, which owns its loading state) -->
-<app-page-intro [heading]="copy.heading" [lead]="copy.lead" />
-<app-skill-board [view]="view()" [groups]="groups()" [projects]="projects" />
+<app-page-intro [heading]="copy().heading" [lead]="copy().lead" />
+<app-skill-board [view]="view()" [groups]="groups()" [projects]="projects()" />
 <section class="practices" aria-labelledby="practices-heading">
-  <h2 id="practices-heading" class="practices__heading">{{ copy.practicesHeading }}</h2>
+  <h2 id="practices-heading" class="practices__heading">{{ copy().practicesHeading }}</h2>
   <app-technology-list [technologies]="practices" />
 </section>
-<app-next-page [label]="copy.nextAction" path="/projects" />
+<app-next-page [label]="copy().nextAction" path="/projects" />

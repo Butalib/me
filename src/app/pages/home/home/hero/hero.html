@@ -7,15 +7,15 @@
 >
   <app-lotus #lotus class="hero__lotus" [pointer]="pointer()" />
   <div class="hero__content">
-    <h1 id="hero-heading" class="hero__heading">{{ copy.heading }}</h1>
+    <h1 id="hero-heading" class="hero__heading">{{ copy().heading }}</h1>
     <div class="hero__aside">
-      <p class="hero__lead">{{ copy.lead }}</p>
+      <p class="hero__lead">{{ copy().lead }}</p>
       <div class="hero__actions">
-        <a class="hero__action hero__action--primary" routerLink="/projects"
-          ><app-icon name="projects" />{{ copy.projectsAction }}</a
+        <a class="hero__action hero__action--primary" [routerLink]="'/projects' | pagePath"
+          ><app-icon name="projects" />{{ copy().projectsAction }}</a
         >
-        <a class="hero__action" routerLink="/contact"><app-icon name="mail" />{{ copy.contactAction }}</a>
-        <a class="hero__action" [href]="cvUrl" download><app-icon name="download" />{{ copy.cvAction }}</a>
+        <a class="hero__action" [routerLink]="'/contact' | pagePath"><app-icon name="mail" />{{ copy().contactAction }}</a>
+        <a class="hero__action" [href]="cvUrl" download><app-icon name="download" />{{ copy().cvAction }}</a>
       </div>
     </div>
   </div>

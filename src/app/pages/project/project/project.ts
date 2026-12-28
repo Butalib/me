@@ -6,6 +6,7 @@ import { projectCopy } from '../../../core/models/projects/copy';
 import type { LoadView } from '../../../core/models/shared/load-view';
 import { ProjectDetailsService } from '../../../core/service/project-details.service';
 import { ProjectsService } from '../../../core/service/projects.service';
+import { LanguageService } from '../../../core/service/language.service';
 
 @Component({
   selector: 'app-project',
@@ -22,7 +23,7 @@ export class Project {
     { initialValue: '' },
   );
 
-  protected readonly copy = projectCopy;
+  protected readonly copy = inject(LanguageService).choose(projectCopy);
   protected readonly project = computed(() => this.projectsService.find(this.projectId()));
   protected readonly details = computed(() => this.detailsService.find(this.projectId()));
   protected readonly nextProject = computed(() => this.projectsService.findNext(this.projectId()));

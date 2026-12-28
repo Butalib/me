@@ -1,6 +1,6 @@
 <!-- skeleton: none (fixed names) -->
 <ul class="technologies">
   @for (technology of technologies(); track technology) {
-    <li class="technologies__item"><app-icon [name]="icons[technology]" />{{ technology }}</li>
+    <li class="technologies__item"><app-icon [name]="icons[technology]" />{{ labels()[technology] ?? technology }}</li>
   }
 </ul>

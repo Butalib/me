@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { projectCopy } from '../../../../core/models/projects/copy';
 import type { ProjectDetails } from '../../../../core/models/projects/project';
+import { LanguageService } from '../../../../core/service/language.service';
 
 @Component({
   selector: 'app-blueprint',
@@ -12,5 +13,5 @@ import type { ProjectDetails } from '../../../../core/models/projects/project';
 export class Blueprint {
   readonly details = input.required<ProjectDetails>();
 
-  protected readonly copy = projectCopy;
+  protected readonly copy = inject(LanguageService).choose(projectCopy);
 }

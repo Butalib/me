@@ -1,5 +1,5 @@
 <!-- skeleton: none (fixed links) -->
-<nav class="navigation" [attr.aria-label]="copy.navigationLabel" [style.--active-tab]="activeIndex()">
+<nav class="navigation" [attr.aria-label]="copy().navigationLabel" [style.--active-tab]="activeIndex()">
   <div class="navigation__surface" [class.navigation__surface--flat]="activeIndex() < 0" aria-hidden="true">
     <div class="navigation__marker">
       <svg class="navigation__curve" viewBox="0 0 88 68">
@@ -10,16 +10,16 @@
     </div>
   </div>
   <ul class="navigation__links">
-    @for (item of navigationItems; track item.label) {
+    @for (item of navigationItems; track item.path) {
       <li>
         <a
           class="navigation__link"
-          [routerLink]="item.path"
+          [routerLink]="item.path | pagePath"
           [class.navigation__link--active]="activeItem() === item"
           [attr.aria-current]="activeItem() === item ? 'page' : null"
           >@if (activeItem() === item) {<span class="navigation__bubble"></span>}<app-icon
             class="navigation__icon"
-            [name]="item.icon" /><span class="navigation__label">{{ item.label }}</span></a
+            [name]="item.icon" /><span class="navigation__label">{{ item.label[language()] }}</span></a
         >
       </li>
     }

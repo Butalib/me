@@ -1,5 +1,5 @@
 <!-- skeleton: none (fixed text) -->
-<app-page-intro [heading]="copy.heading" [lead]="copy.lead" />
+<app-page-intro [heading]="copy().heading" [lead]="copy().lead" />
 
 <section class="about" aria-labelledby="story-heading">
   <picture class="about__photo">
@@ -15,24 +15,24 @@
       src="ahmed/employment-fair-800.webp"
       srcset="ahmed/employment-fair-480.webp 480w, ahmed/employment-fair-800.webp 800w"
       sizes="36vw"
-      [alt]="copy.portrait"
+      [alt]="copy().portrait"
       width="800"
       height="1000"
       decoding="async"
     />
   </picture>
   <div class="about__story">
-    <h2 id="story-heading" class="about__heading">{{ copy.storyHeading }}</h2>
-    @for (paragraph of copy.story; track paragraph) {
+    <h2 id="story-heading" class="about__heading">{{ copy().storyHeading }}</h2>
+    @for (paragraph of copy().story; track paragraph) {
       <p>{{ paragraph }}</p>
     }
   </div>
 </section>
 
 <section class="about" aria-labelledby="principles-heading">
-  <h2 id="principles-heading" class="about__heading">{{ copy.principlesHeading }}</h2>
+  <h2 id="principles-heading" class="about__heading">{{ copy().principlesHeading }}</h2>
   <ul class="about__principles">
-    @for (principle of copy.principles; track principle.title) {
+    @for (principle of copy().principles; track principle.title) {
       <li>
         <h3 class="about__title"><app-icon [name]="principle.icon" />{{ principle.title }}</h3>
         <p class="about__note">{{ principle.description }}</p>
@@ -43,29 +43,29 @@
 
 <section class="about" aria-labelledby="interests-heading">
   <div>
-    <h2 id="interests-heading" class="about__heading">{{ copy.interestsHeading }}</h2>
-    <p class="about__note">{{ copy.interestsLead }}</p>
+    <h2 id="interests-heading" class="about__heading">{{ copy().interestsHeading }}</h2>
+    <p class="about__note">{{ copy().interestsLead }}</p>
   </div>
   <ul class="about__interests">
-    @for (interest of copy.interests; track interest.name) {
+    @for (interest of copy().interests; track interest.name) {
       <li class="about__interest"><app-icon [name]="interest.icon" />{{ interest.name }}</li>
     }
   </ul>
 </section>
 
 <section class="about" aria-labelledby="education-heading">
-  <h2 id="education-heading" class="about__heading">{{ copy.educationHeading }}</h2>
+  <h2 id="education-heading" class="about__heading">{{ copy().educationHeading }}</h2>
   <div>
-    <h3 class="about__title"><app-icon name="education" />{{ copy.education.title }}</h3>
-    <p class="about__note">{{ copy.education.status }}</p>
-    <p class="about__body">{{ copy.education.description }}</p>
+    <h3 class="about__title"><app-icon name="education" />{{ copy().education.title }}</h3>
+    <p class="about__note">{{ copy().education.status }}</p>
+    <p class="about__body">{{ copy().education.description }}</p>
   </div>
 </section>
 
 <section class="about" aria-labelledby="languages-heading">
-  <h2 id="languages-heading" class="about__heading">{{ copy.languagesHeading }}</h2>
+  <h2 id="languages-heading" class="about__heading">{{ copy().languagesHeading }}</h2>
   <dl class="about__languages">
-    @for (language of copy.languages; track language.name) {
+    @for (language of copy().languages; track language.name) {
       <div>
         <dt class="about__title"><app-icon name="speech" />{{ language.name }}</dt>
         <dd class="about__note">{{ language.level }}</dd>
@@ -76,4 +76,4 @@
 
 <app-off-duty />
 
-<app-next-page [label]="copy.nextAction" path="/experience" />
+<app-next-page [label]="copy().nextAction" path="/experience" />

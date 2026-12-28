@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { contactCopy } from '../../../core/models/contact/copy';
 import { profile } from '../../../core/models/profile/profile';
+import { LanguageService } from '../../../core/service/language.service';
 
 @Component({
   selector: 'app-contact',
@@ -10,6 +11,6 @@ import { profile } from '../../../core/models/profile/profile';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact {
-  protected readonly copy = contactCopy;
+  protected readonly copy = inject(LanguageService).choose(contactCopy);
   protected readonly profile = profile;
 }

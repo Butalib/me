@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input, linkedSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { projectCopy } from '../../../../core/models/projects/copy';
 import type { DemoStep } from '../../../../core/models/projects/project';
+import { LanguageService } from '../../../../core/service/language.service';
 
 @Component({
   selector: 'app-demo',
@@ -12,7 +13,7 @@ import type { DemoStep } from '../../../../core/models/projects/project';
 export class Demo {
   readonly steps = input.required<readonly DemoStep[]>();
 
-  protected readonly copy = projectCopy;
+  protected readonly copy = inject(LanguageService).choose(projectCopy);
   protected readonly activeIndex = linkedSignal({ source: this.steps, computation: () => 0 });
   protected readonly activeStep = computed(() => this.steps()[this.activeIndex()]);
 

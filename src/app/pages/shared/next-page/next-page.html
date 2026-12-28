@@ -1,4 +1,4 @@
 <!-- skeleton: none (fixed navigation) -->
-<nav class="next" aria-label="Next page">
-  <a class="next__link" [routerLink]="path()">{{ label() }}<app-icon name="forward" /></a>
+<nav class="next" [attr.aria-label]="copy().nextPageLabel">
+  <a class="next__link" [routerLink]="path() | pagePath">{{ label() }}<app-icon name="forward" /></a>
 </nav>

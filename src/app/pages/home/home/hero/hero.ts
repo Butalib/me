@@ -5,6 +5,7 @@ import type { PointerPosition } from '../../../../core/models/home/lotus';
 import { SoundService } from '../../../../core/service/sound.service';
 
 const MOVEMENT_ZONES = 10;
+import { LanguageService } from '../../../../core/service/language.service';
 
 @Component({
   selector: 'app-hero',
@@ -18,7 +19,7 @@ export class Hero {
   private readonly lotus = viewChild.required('lotus', { read: ElementRef<HTMLElement> });
   private lastZone: number | null = null;
 
-  protected readonly copy = heroCopy;
+  protected readonly copy = inject(LanguageService).choose(heroCopy);
   protected readonly cvUrl = profile.cvUrl;
   protected readonly pointer = signal<PointerPosition | null>(null);
 

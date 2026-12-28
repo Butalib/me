@@ -1,4 +1,5 @@
 import type { IconName } from './icon';
+import type { Localized } from './language';
 
 export const TECHNOLOGY_ICONS = {
   Angular: 'component',
@@ -33,3 +34,14 @@ export const TECHNOLOGY_ICONS = {
 } satisfies Record<string, IconName>;
 
 export type TechnologyName = keyof typeof TECHNOLOGY_ICONS;
+
+/** Names that are ordinary words. The others are product names and stay as they are. */
+export const TECHNOLOGY_LABELS: Localized<Partial<Record<TechnologyName, string>>> = {
+  en: {},
+  ar: {
+    'Signals-based state': 'إدارة الحالة بـ Signals',
+    'Responsive layouts': 'تصميم متجاوب',
+    'Clean code': 'كود نظيف',
+    'Problem solving': 'حل المشكلات',
+  },
+};

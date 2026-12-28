@@ -9,12 +9,12 @@ const PHYSICAL_PROPERTIES = {
   inset: ['top', 'right', 'bottom', 'left'],
   'inset-inline': ['left', 'right'],
   'inset-block': ['top', 'bottom'],
-  'inset-inline-start': ['left'],
-  'inset-inline-end': ['right'],
   'inset-block-start': ['top'],
   'inset-block-end': ['bottom'],
 };
 const WHOLE_VALUE_PROPERTIES = { 'border-block': ['border-top', 'border-bottom'] };
+/** Left and right swap in Arabic, so newer browsers must not see these next to the logical one. */
+const ONE_SIDED_PROPERTIES = { 'inset-inline-start': 'left', 'inset-inline-end': 'right' };
 const MOVEMENT_PROPERTIES = ['translate', 'scale', 'rotate'];
 const VISIBLE_AREA_UNIT = /(\d)[sd](vh|vw)\b/g;
 
@@ -32,6 +32,13 @@ function addPhysical(declaration) {
     properties.forEach((prop, index) => declaration.cloneBefore({ prop, value: values[index] ?? values[index - 2] ?? values[0] }));
   }
   WHOLE_VALUE_PROPERTIES[declaration.prop]?.forEach((prop) => declaration.cloneBefore({ prop }));
+}
+
+function addOneSided(declaration, nodes) {
+  const prop = ONE_SIDED_PROPERTIES[declaration.prop];
+  if (prop) {
+    addWhereUnknown(declaration, { condition: 'inset-inline: 0', prop, value: declaration.value }, nodes);
+  }
 }
 
 /** A value with a variable is only judged when it is used, too late to fall back to an earlier line. */
@@ -71,6 +78,7 @@ const plugin = () => ({
     root.walkDecls((declaration) => declarations.push(declaration));
     declarations.forEach((declaration) => {
       addPhysical(declaration);
+      addOneSided(declaration, { AtRule, Rule, Declaration });
       addWindowUnits(declaration, { AtRule, Rule, Declaration });
       addTransform(declaration, { AtRule, Rule, Declaration });
     });

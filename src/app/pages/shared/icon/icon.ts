@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { ICONS, type IconDrawing, type IconName } from '../../../core/models/shared/icon';
+import { DIRECTIONAL_ICONS, ICONS, type IconDrawing, type IconName } from '../../../core/models/shared/icon';
 
 @Component({
   selector: 'app-icon',
@@ -12,5 +12,6 @@ import { ICONS, type IconDrawing, type IconName } from '../../../core/models/sha
 export class Icon {
   readonly name = input.required<IconName>();
 
+  protected readonly isDirectional = computed(() => DIRECTIONAL_ICONS.includes(this.name()));
   protected readonly drawing = computed<IconDrawing>(() => ICONS[this.name()]);
 }

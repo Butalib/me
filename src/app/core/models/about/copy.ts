@@ -1,4 +1,7 @@
-export const aboutCopy = {
+import { aboutArabic } from './copy.ar';
+import type { Localized, Translation } from '../shared/language';
+
+export const aboutEnglish = {
   heading: 'I build full stack systems that stay understandable.',
   lead: 'I am a full stack developer who turns product requirements into working products: Angular interfaces, NestJS and Express APIs, and SQL and MongoDB databases.',
   portrait: 'Ahmed Kamal smiling at the ITIDA Employment Fair, in front of the Creativa building.',
@@ -73,3 +76,5 @@ export const aboutCopy = {
   ],
   nextAction: 'See my experience',
 } as const;
+
+export const aboutCopy: Localized<Translation<typeof aboutEnglish>> = { en: aboutEnglish, ar: aboutArabic };

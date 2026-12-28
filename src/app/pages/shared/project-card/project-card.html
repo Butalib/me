@@ -13,7 +13,7 @@
     />
     <div class="card__details">
       <h3 class="card__title">
-        <a class="card__link" [routerLink]="['/projects', project.id]">{{ project.title }}</a>
+        <a class="card__link" [routerLink]="'/projects/' + project.id | pagePath">{{ project.title }}</a>
       </h3>
       <p class="card__category"><app-icon [name]="project.icon" />{{ project.category }}</p>
       @if (project.madeFor) {

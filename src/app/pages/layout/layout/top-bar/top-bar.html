@@ -1,13 +1,16 @@
 <!-- skeleton: none (fixed navigation and controls) -->
 <header class="bar">
-  <a class="bar__brand" routerLink="/" [attr.aria-label]="copy.homeLabel">
+  <a class="bar__brand" [routerLink]="'/' | pagePath" [attr.aria-label]="copy().homeLabel">
     <img class="bar__photo" src="ahmed/portrait-144.webp" alt="" width="144" height="144" />
-    {{ copy.brand }}
+    <span class="bar__name">{{ copy().brand }}</span>
   </a>
 
   <app-navigation />
 
   <div class="bar__tools">
+    <a class="bar__tool bar__tool--language" [routerLink]="otherLanguagePath()" [attr.aria-label]="copy().otherLanguageLabel">{{
+      copy().otherLanguage
+    }}</a>
     <button type="button" class="bar__tool" [attr.aria-label]="themeLabel()" (click)="toggleTheme()">
       <app-icon [name]="isLight() ? 'moon' : 'sun'" />
     </button>

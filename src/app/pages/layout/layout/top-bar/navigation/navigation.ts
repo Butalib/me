@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { layoutCopy } from '../../../../../core/models/layout/copy';
 import { NAVIGATION_ITEMS } from '../../../../../core/models/layout/navigation';
 import { ActiveNavigationService } from '../../../../../core/service/active-navigation.service';
+import { LanguageService } from '../../../../../core/service/language.service';
 
 /** Tabs at the bottom on phones and tablets, a row of links in the top bar on desktop. */
 @Component({
@@ -12,7 +13,8 @@ import { ActiveNavigationService } from '../../../../../core/service/active-navi
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Navigation {
-  protected readonly copy = layoutCopy;
+  protected readonly language = inject(LanguageService).language;
+  protected readonly copy = inject(LanguageService).choose(layoutCopy);
   protected readonly navigationItems = NAVIGATION_ITEMS;
   protected readonly activeItem = inject(ActiveNavigationService).activeItem;
   protected readonly activeIndex = computed(() =>

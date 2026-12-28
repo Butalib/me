@@ -1,20 +1,20 @@
 <!-- skeleton: none (shows a screen the page has already loaded) -->
 <dialog
   class="viewer"
-  [attr.aria-label]="copy.viewerLabel"
-  (keydown.arrowleft)="moved.emit(-1)"
-  (keydown.arrowright)="moved.emit(1)"
+  [attr.aria-label]="copy().viewerLabel"
+  (keydown.arrowleft)="moveTowards(-1)"
+  (keydown.arrowright)="moveTowards(1)"
   #dialog
 >
   <header class="viewer__bar">
     <p class="viewer__title">{{ step().title }}</p>
-    <button type="button" class="viewer__control" [attr.aria-label]="copy.previous" (click)="moved.emit(-1)">
+    <button type="button" class="viewer__control" [attr.aria-label]="copy().previous" (click)="moved.emit(-1)">
       <app-icon name="back" />
     </button>
-    <button type="button" class="viewer__control" [attr.aria-label]="copy.next" (click)="moved.emit(1)">
+    <button type="button" class="viewer__control" [attr.aria-label]="copy().next" (click)="moved.emit(1)">
       <app-icon name="forward" />
     </button>
-    <button type="button" class="viewer__control viewer__control--close" autofocus [attr.aria-label]="copy.close" (click)="close()">
+    <button type="button" class="viewer__control viewer__control--close" autofocus [attr.aria-label]="copy().close" (click)="close()">
       <app-icon name="close" />
     </button>
   </header>

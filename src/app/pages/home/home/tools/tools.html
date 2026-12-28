@@ -1,8 +1,8 @@
 <!-- skeleton: none (fixed names) -->
 <section class="tools" aria-labelledby="tools-heading">
-  <h2 id="tools-heading" class="tools__heading">{{ copy.heading }}</h2>
+  <h2 id="tools-heading" class="tools__heading">{{ copy().heading }}</h2>
   <div class="tools__skills">
     <app-technology-list [technologies]="skills" />
-    <a class="tools__all" routerLink="/skills"><app-icon name="sliders" />{{ copy.allAction }}</a>
+    <a class="tools__all" [routerLink]="'/skills' | pagePath"><app-icon name="sliders" />{{ copy().allAction }}</a>
   </div>
 </section>

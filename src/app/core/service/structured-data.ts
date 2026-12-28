@@ -1,5 +1,6 @@
 import { profile } from '../models/profile/profile';
-import { SITE_NAME, type PageMeta } from '../models/shared/page-meta';
+import { buildPath } from '../models/shared/language';
+import { META_TEXTS, SITE_NAME, type PageMeta } from '../models/shared/page-meta';
 
 type SchemaNode = Record<string, unknown>;
 
@@ -8,7 +9,7 @@ export function buildStructuredData(origin: string, page: PageMeta): SchemaNode 
   const nodes = [describePerson(origin), describeSite(origin), describePage(origin, page)];
   return {
     '@context': 'https://schema.org',
-    '@graph': page.path.startsWith('/projects/') ? [...nodes, describeTrail(origin, page)] : nodes,
+    '@graph': page.pagePath.startsWith('/projects/') ? [...nodes, describeTrail(origin, page)] : nodes,
   };
 }
 
@@ -33,28 +34,31 @@ function describeSite(origin: string): SchemaNode {
     '@id': `${origin}/#website`,
     name: SITE_NAME,
     url: `${origin}/`,
-    inLanguage: 'en',
+    inLanguage: ['en', 'ar'],
     publisher: { '@id': `${origin}/#person` },
   };
 }
 
 function describePage(origin: string, page: PageMeta): SchemaNode {
+  const isAbout = page.pagePath === '/about';
+  const address = origin + buildPath(page.pagePath, page.language);
   return {
-    '@type': page.path === '/about' ? 'ProfilePage' : 'WebPage',
-    '@id': origin + page.path,
-    url: origin + page.path,
+    '@type': isAbout ? 'ProfilePage' : 'WebPage',
+    '@id': address,
+    url: address,
+    inLanguage: page.language,
     name: page.title,
     description: page.description,
     primaryImageOfPage: origin + page.image,
     isPartOf: { '@id': `${origin}/#website` },
-    [page.path === '/about' ? 'mainEntity' : 'about']: { '@id': `${origin}/#person` },
+    [isAbout ? 'mainEntity' : 'about']: { '@id': `${origin}/#person` },
   };
 }
 
 function describeTrail(origin: string, page: PageMeta): SchemaNode {
   const trail = [
-    { name: 'Projects', item: `${origin}/projects` },
-    { name: page.title, item: origin + page.path },
+    { name: META_TEXTS[page.language].pages['/projects'].title, item: origin + buildPath('/projects', page.language) },
+    { name: page.title, item: origin + buildPath(page.pagePath, page.language) },
   ];
   return {
     '@type': 'BreadcrumbList',

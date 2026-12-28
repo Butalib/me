@@ -61,6 +61,11 @@
   cursor: pointer;
 }
 
+.bar__tool--language {
+  font-weight: 500;
+  text-decoration: none;
+}
+
 .bar__tool:hover {
   color: var(--color-text);
 }
@@ -87,6 +92,13 @@
 .bar__strings--muted i {
   rotate: 90deg;
   opacity: 0.6;
+}
+
+/* The photo alone leads home when three tools leave no room for the name. */
+@media (max-width: 22.49rem) {
+  .bar__name {
+    display: none;
+  }
 }
 
 @media (min-width: 64rem) {

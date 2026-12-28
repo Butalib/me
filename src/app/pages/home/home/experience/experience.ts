@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { experienceCopy } from '../../../../core/models/home/copy';
+import { LanguageService } from '../../../../core/service/language.service';
 
 @Component({
   selector: 'app-experience',
@@ -9,5 +10,5 @@ import { experienceCopy } from '../../../../core/models/home/copy';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Experience {
-  protected readonly copy = experienceCopy;
+  protected readonly copy = inject(LanguageService).choose(experienceCopy);
 }

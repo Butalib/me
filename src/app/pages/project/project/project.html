@@ -8,19 +8,19 @@
       </header>
     }
     @case ('error') {
-      <p class="project" role="alert">{{ copy.error }}</p>
+      <p class="project" role="alert">{{ copy().error }}</p>
     }
     @case ('empty') {
       <header class="project">
-        <h1 class="project__heading">{{ copy.missing }}</h1>
-        <a class="project__link" routerLink="/projects"><app-icon name="back" />{{ copy.allProjects }}</a>
+        <h1 class="project__heading">{{ copy().missing }}</h1>
+        <a class="project__link" [routerLink]="'/projects' | pagePath"><app-icon name="back" />{{ copy().allProjects }}</a>
       </header>
     }
     @case ('content') {
       @if (project(); as project) {
         @if (details(); as details) {
           <header class="project">
-            <a class="project__link" routerLink="/projects"><app-icon name="back" />{{ copy.allProjects }}</a>
+            <a class="project__link" [routerLink]="'/projects' | pagePath"><app-icon name="back" />{{ copy().allProjects }}</a>
             <h1 class="project__heading">{{ project.title }}</h1>
             <p class="project__summary">{{ project.summary }}</p>
             <ul class="project__facts">
@@ -35,17 +35,17 @@
               @if (details.liveUrl) {
                 <li>
                   <a class="project__link" [href]="details.liveUrl" target="_blank" rel="noopener noreferrer"
-                    ><app-icon name="external" />{{ copy.live }}</a
+                    ><app-icon name="external" />{{ copy().live }}</a
                   >
                 </li>
               }
               <li>
                 @if (details.sourceCodeUrl) {
                   <a class="project__link" [href]="details.sourceCodeUrl" target="_blank" rel="noopener noreferrer"
-                    ><app-icon name="code" />{{ copy.sourceCode }}</a
+                    ><app-icon name="code" />{{ copy().sourceCode }}</a
                   >
                 } @else {
-                  <span class="project__fact"><app-icon name="lock" />{{ copy.private }}</span>
+                  <span class="project__fact"><app-icon name="lock" />{{ copy().private }}</span>
                 }
               </li>
             </ul>

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { heroCopy } from '../../../core/models/home/copy';
 import { ProjectsService } from '../../../core/service/projects.service';
+import { LanguageService } from '../../../core/service/language.service';
 
 @Component({
   selector: 'app-home',
@@ -13,5 +14,5 @@ export class Home {
 
   protected readonly projects = this.projectsService.featured;
   protected readonly projectsView = this.projectsService.view;
-  protected readonly contactLabel = heroCopy.contactAction;
+  protected readonly copy = inject(LanguageService).choose(heroCopy);
 }

@@ -17,35 +17,35 @@
       </article>
     }
     @case ('error') {
-      <p class="role" role="alert">{{ copy.error }}</p>
+      <p class="role" role="alert">{{ copy().error }}</p>
     }
     @case ('empty') {
-      <p class="role">{{ copy.empty }}</p>
+      <p class="role">{{ copy().empty }}</p>
     }
     @case ('content') {
       @for (role of roles(); track role.id) {
         <article class="role" [attr.aria-labelledby]="role.id">
           <div class="role__identity">
-            <h2 class="role__title" [id]="role.id">{{ role.title }} at {{ role.company }}</h2>
+            <h2 class="role__title" [id]="role.id">{{ role.title }} {{ copy().at }} {{ role.company }}</h2>
             <dl class="role__facts">
               <div>
-                <dt><app-icon name="clock" />{{ copy.period }}</dt>
+                <dt><app-icon name="clock" />{{ copy().period }}</dt>
                 <dd>{{ role.period }}</dd>
               </div>
               <div>
-                <dt><app-icon name="code" />{{ copy.field }}</dt>
+                <dt><app-icon name="code" />{{ copy().field }}</dt>
                 <dd>{{ role.field }}</dd>
               </div>
               <div>
-                <dt><app-icon name="pin" />{{ copy.location }}</dt>
+                <dt><app-icon name="pin" />{{ copy().location }}</dt>
                 <dd>{{ role.location }}</dd>
               </div>
             </dl>
-            <h3 class="role__subheading">{{ copy.projects }}</h3>
+            <h3 class="role__subheading">{{ copy().projects }}</h3>
             <ul class="role__projects">
               @for (project of role.projects; track project.id) {
                 <li>
-                  <a class="role__project" [routerLink]="['/projects', project.id]">{{ project.name }}</a>
+                  <a class="role__project" [routerLink]="'/projects/' + project.id | pagePath">{{ project.name }}</a>
                 </li>
               }
             </ul>
@@ -56,7 +56,7 @@
               <p>{{ role.environment }}</p>
             </div>
             <section>
-              <h3 class="role__subheading">{{ copy.contributions }}</h3>
+              <h3 class="role__subheading">{{ copy().contributions }}</h3>
               <ul class="role__contributions">
                 @for (contribution of role.contributions; track contribution) {
                   <li>{{ contribution }}</li>
@@ -64,7 +64,7 @@
               </ul>
             </section>
             <section>
-              <h3 class="role__subheading">{{ copy.responsibilities }}</h3>
+              <h3 class="role__subheading">{{ copy().responsibilities }}</h3>
               <ul class="role__responsibilities">
                 @for (responsibility of role.responsibilities; track responsibility) {
                   <li>{{ responsibility }}</li>
@@ -72,12 +72,12 @@
               </ul>
             </section>
             <section>
-              <h3 class="role__subheading">{{ copy.technologies }}</h3>
+              <h3 class="role__subheading">{{ copy().technologies }}</h3>
               <p>{{ role.technologies.join(', ') }}</p>
             </section>
             <section>
-              <h3 class="role__subheading">{{ copy.practices }}</h3>
-              <p>{{ role.practices.join(', ') }}</p>
+              <h3 class="role__subheading">{{ copy().practices }}</h3>
+              <p>{{ role.practices.join(copy().separator) }}</p>
             </section>
           </div>
         </article>

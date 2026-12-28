@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
 import { layoutCopy } from '../../../core/models/layout/copy';
 import { InteractionSoundService } from '../../../core/service/interaction-sound.service';
+import { LanguageService } from '../../../core/service/language.service';
 
 @Component({
   selector: 'app-layout',
@@ -10,7 +11,7 @@ import { InteractionSoundService } from '../../../core/service/interaction-sound
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Layout {
-  protected readonly copy = layoutCopy;
+  protected readonly copy = inject(LanguageService).choose(layoutCopy);
 
   constructor() {
     const interactionSound = inject(InteractionSoundService);

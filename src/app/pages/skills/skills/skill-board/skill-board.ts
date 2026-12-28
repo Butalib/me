@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import type { LoadView } from '../../../../core/models/shared/load-view';
 import { skillBoardCopy } from '../../../../core/models/skills/copy';
-import { TECHNOLOGY_ICONS } from '../../../../core/models/shared/technology';
+import { TECHNOLOGY_ICONS, TECHNOLOGY_LABELS } from '../../../../core/models/shared/technology';
 import type { Skill, SkillGroup, SkillProject } from '../../../../core/models/skills/skill';
+import { LanguageService } from '../../../../core/service/language.service';
 
 @Component({
   selector: 'app-skill-board',
@@ -16,14 +17,15 @@ export class SkillBoard {
   readonly groups = input.required<readonly SkillGroup[]>();
   readonly projects = input.required<readonly SkillProject[]>();
 
-  protected readonly copy = skillBoardCopy;
+  protected readonly copy = inject(LanguageService).choose(skillBoardCopy);
+  protected readonly labels = inject(LanguageService).choose(TECHNOLOGY_LABELS);
   protected readonly icons = TECHNOLOGY_ICONS;
   protected readonly skeletonItems = [1, 2, 3, 4, 5];
   protected readonly selectedProject = signal<SkillProject | null>(null);
   protected readonly usedSkills = computed(() => this.listUsedSkills(this.selectedProject()));
   protected readonly summary = computed(() => {
     const project = this.selectedProject();
-    return project ? `${project.name} uses ${this.usedSkills().size} of these skills.` : this.copy.hint;
+    return project ? this.copy().describeProject(project.name, this.usedSkills().size) : this.copy().hint;
   });
 
   protected toggleProject(project: SkillProject): void {
@@ -31,10 +33,7 @@ export class SkillBoard {
   }
 
   protected describeUsage({ usedIn }: Skill): string {
-    if (usedIn.length === 0) {
-      return '';
-    }
-    return usedIn.length === 1 ? this.copy.oneProject : `${usedIn.length} ${this.copy.manyProjects}`;
+    return usedIn.length > 0 ? this.copy().countProjects(usedIn.length) : '';
   }
 
   private listUsedSkills(project: SkillProject | null): ReadonlySet<string> {

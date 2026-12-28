@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { layoutCopy } from '../../../core/models/layout/copy';
+import { LanguageService } from '../../../core/service/language.service';
 
 @Component({
   selector: 'app-next-page',
@@ -10,4 +12,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 export class NextPage {
   readonly label = input.required<string>();
   readonly path = input.required<string>();
+
+  protected readonly copy = inject(LanguageService).choose(layoutCopy);
 }

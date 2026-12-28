@@ -50,7 +50,7 @@
 
   .navigation__marker {
     inline-size: calc(100% / 6);
-    transform: translateX(calc(var(--active-tab) * 100%));
+    transform: translateX(calc(var(--active-tab) * var(--reading-direction) * 100%));
     transition: transform var(--duration-bubble) var(--ease-settle);
   }
 

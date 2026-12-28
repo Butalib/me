@@ -78,3 +78,6 @@ export const ICONS = {
 } satisfies Record<string, IconDrawing>;
 
 export type IconName = keyof typeof ICONS;
+
+/** These point along the line, so they turn around in Arabic. */
+export const DIRECTIONAL_ICONS: readonly IconName[] = ['forward', 'back'];

@@ -1,5 +1,5 @@
 <!-- skeleton: none (fixed drawing) -->
-<svg class="icon" viewBox="0 0 24 24" focusable="false">
+<svg class="icon" [class.icon--directional]="isDirectional()" viewBox="0 0 24 24" focusable="false">
   <path [attr.d]="drawing().base" />
   @if (drawing().accent; as accent) {
     <path class="icon__accent" [attr.d]="accent" />

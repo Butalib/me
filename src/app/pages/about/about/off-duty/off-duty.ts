@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { aboutCopy } from '../../../../core/models/about/copy';
+import { LanguageService } from '../../../../core/service/language.service';
 
 @Component({
   selector: 'app-off-duty',
@@ -9,5 +10,5 @@ import { aboutCopy } from '../../../../core/models/about/copy';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OffDuty {
-  protected readonly copy = aboutCopy;
+  protected readonly copy = inject(LanguageService).choose(aboutCopy);
 }

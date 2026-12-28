@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { notFoundCopy } from '../../../core/models/layout/copy';
+import { LanguageService } from '../../../core/service/language.service';
 
 @Component({
   selector: 'app-not-found',
@@ -9,5 +10,5 @@ import { notFoundCopy } from '../../../core/models/layout/copy';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFound {
-  protected readonly copy = notFoundCopy;
+  protected readonly copy = inject(LanguageService).choose(notFoundCopy);
 }
