@@ -1,21 +1,22 @@
+/* On phones and tablets the lotus has its own row above the text. Next to the text there is no room for it. */
 .hero {
   position: relative;
   display: grid;
-  align-content: end;
-  min-block-size: max(100dvh - var(--tabs-space), var(--hero-min-size));
-  padding: var(--gutter);
+  grid-template-rows: minmax(var(--lotus-min-size), 1fr) auto;
+  min-block-size: calc(100svh - var(--tabs-space));
+  padding: var(--bar-block-size) var(--gutter) 0;
   overflow: hidden;
 }
 
 .hero__lotus {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  margin-inline: calc(var(--gutter) * -1);
 }
 
 .hero__content {
   position: relative;
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-3);
   pointer-events: none;
 }
 
@@ -26,19 +27,19 @@
 
 .hero__aside {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-4);
 }
 
 .hero__lead {
-  max-inline-size: 32ch;
-  font-size: var(--text-lead);
+  max-inline-size: 42ch;
+  line-height: 1.5;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   pointer-events: auto;
-  gap: var(--space-3) var(--space-6);
+  gap: var(--space-2) var(--space-4);
 }
 
 .hero__action {
@@ -62,4 +63,34 @@
 
 .hero__action--primary:active {
   translate: 0 1px;
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-rows: auto;
+    align-content: end;
+    min-block-size: max(100dvh, var(--hero-min-size));
+    padding: var(--gutter);
+  }
+
+  .hero__lotus {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .hero__content,
+  .hero__aside {
+    gap: var(--space-6);
+  }
+
+  .hero__lead {
+    max-inline-size: 32ch;
+    font-size: var(--text-lead);
+    line-height: inherit;
+  }
+
+  .hero__actions {
+    gap: var(--space-3) var(--space-6);
+  }
 }

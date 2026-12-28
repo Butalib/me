@@ -5,7 +5,7 @@
   (pointermove)="followPointer($event)"
   (pointerleave)="releasePointer()"
 >
-  <app-lotus class="hero__lotus" [pointer]="pointer()" />
+  <app-lotus #lotus class="hero__lotus" [pointer]="pointer()" />
   <div class="hero__content">
     <h1 id="hero-heading" class="hero__heading">{{ copy.heading }}</h1>
     <div class="hero__aside">

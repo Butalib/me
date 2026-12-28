@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { heroCopy } from '../../../../core/models/home/copy';
 import { profile } from '../../../../core/models/profile/profile';
 import type { PointerPosition } from '../../../../core/models/home/lotus';
@@ -15,6 +15,7 @@ const MOVEMENT_ZONES = 10;
 })
 export class Hero {
   private readonly sound = inject(SoundService);
+  private readonly lotus = viewChild.required('lotus', { read: ElementRef<HTMLElement> });
   private lastZone: number | null = null;
 
   protected readonly copy = heroCopy;
@@ -22,7 +23,7 @@ export class Hero {
   protected readonly pointer = signal<PointerPosition | null>(null);
 
   protected followPointer(event: PointerEvent): void {
-    const bounds = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const bounds = this.lotus().nativeElement.getBoundingClientRect();
     const horizontal = (event.clientX - bounds.left) / bounds.width;
     const vertical = (event.clientY - bounds.top) / bounds.height;
     this.pointer.set({ x: horizontal * 2 - 1, y: 1 - vertical * 2 });

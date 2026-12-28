@@ -21,8 +21,10 @@ const BLOOM_SECONDS = 1.3;
 const FIRST_BLOOM = 0.35;
 const POINTER_EASE = 0.12;
 const MAX_PIXEL_RATIO = 1.25;
+/** From this width the lotus shares its canvas with the text, as in hero.scss. */
+const BESIDE_TEXT_QUERY = '(min-width: 64rem)';
 const COMPACT_WIDTH = 768;
-const COMPACT_POINTS_PER_PETAL = 900;
+const COMPACT_POINTS_PER_PETAL = 700;
 const REGULAR_POINTS_PER_PETAL = 2400;
 
 @Component({
@@ -75,7 +77,12 @@ export class Lotus {
 
   private watchSize(canvas: HTMLCanvasElement): void {
     const observer = new ResizeObserver(() => {
-      this.renderer?.resize(canvas.clientWidth, canvas.clientHeight, Math.min(devicePixelRatio, MAX_PIXEL_RATIO));
+      this.renderer?.resize({
+        width: canvas.clientWidth,
+        height: canvas.clientHeight,
+        pixelRatio: Math.min(devicePixelRatio, MAX_PIXEL_RATIO),
+        isBesideText: matchMedia(BESIDE_TEXT_QUERY).matches,
+      });
       this.drawFrame(performance.now());
     });
     observer.observe(canvas);

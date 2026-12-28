@@ -6,6 +6,21 @@ import { LOTUS_FRAGMENT_SHADER, LOTUS_VERTEX_SHADER } from './lotus-shaders';
 const VALUES_PER_POINT = 4;
 const WIDE_ASPECT = 1.1;
 
+/** Measured from the drawing: how much of half a canvas the open flower takes at scale 1. */
+const FLOWER = { halfWidth: 1.34, halfHeight: 0.8, drop: 0.12 };
+
+export interface LotusCanvas {
+  width: number;
+  height: number;
+  pixelRatio: number;
+  isBesideText: boolean;
+}
+
+interface LotusPlacement {
+  center: [number, number];
+  scale: number;
+}
+
 export interface LotusFrame {
   time: number;
   bloom: number;
@@ -35,16 +50,17 @@ export class LotusRenderer {
     this.setNumber('uOnLight', isLight ? 1 : 0);
   }
 
-  resize(width: number, height: number, pixelRatio: number): void {
+  resize({ width, height, pixelRatio, isBesideText }: LotusCanvas): void {
     const { gl } = this;
     const aspect = width / height;
     const isWide = aspect > WIDE_ASPECT;
+    const { center, scale } = isBesideText ? placeBesideText(isWide) : fitCanvas(aspect, isWide);
     gl.canvas.width = width * pixelRatio;
     gl.canvas.height = height * pixelRatio;
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
     this.setPair('uAspect', isWide ? [1 / aspect, 1] : [1, aspect]);
-    this.setPair('uCenter', isWide ? [0.44, 0.18] : [0, 0.34]);
-    this.setNumber('uScale', isWide ? 0.7 : 0.72);
+    this.setPair('uCenter', center);
+    this.setNumber('uScale', scale);
     this.setNumber('uPixelRatio', pixelRatio);
   }
 
@@ -64,4 +80,16 @@ export class LotusRenderer {
   private setPair(name: string, value: [number, number]): void {
     this.gl.uniform2f(this.gl.getUniformLocation(this.program, name), ...value);
   }
+}
+
+function placeBesideText(isWide: boolean): LotusPlacement {
+  return isWide ? { center: [0.44, 0.18], scale: 0.7 } : { center: [0, 0.34], scale: 0.72 };
+}
+
+/** The whole flower, as large as the canvas allows and in its middle. */
+function fitCanvas(aspect: number, isWide: boolean): LotusPlacement {
+  const across = isWide ? 1 / aspect : 1;
+  const upright = isWide ? 1 : aspect;
+  const scale = Math.min(1 / (FLOWER.halfWidth * across), 1 / (FLOWER.halfHeight * upright));
+  return { center: [0, FLOWER.drop * scale * upright], scale };
 }
