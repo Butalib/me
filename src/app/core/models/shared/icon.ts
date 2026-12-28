@@ -14,6 +14,7 @@ export const ICONS = {
   mail: { base: 'M3.5 6h17v12.5h-17z', accent: 'm4 7 8 6.5L20 7' },
   forward: { base: 'M5 12h14', accent: 'm13 6 6 6-6 6' },
   back: { base: 'M19 12H5', accent: 'm11 6-6 6 6 6' },
+  up: { base: 'M12 19V5', accent: 'm6 11 6-6 6 6' },
   external: { base: 'M10 5H5v14h14v-5', accent: 'M14 4.5h5.5V10M19 5l-8 8' },
   code: { base: 'm8 7-5 5 5 5M16 7l5 5-5 5', accent: 'm13.5 5-3 14' },
   lock: { base: 'M6 11h12v9H6z', accent: 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3' },

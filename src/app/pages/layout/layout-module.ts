@@ -4,6 +4,7 @@ import { BackgroundModule } from '../shared/background/background-module';
 import { IconModule } from '../shared/icon/icon-module';
 import { PagePathModule } from '../shared/page-path/page-path-module';
 import { Layout } from './layout/layout';
+import { ToTop } from './layout/to-top/to-top';
 import { Navigation } from './layout/top-bar/navigation/navigation';
 import { TopBar } from './layout/top-bar/top-bar';
 
@@ -60,7 +61,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [Layout, Navigation, TopBar],
+  declarations: [Layout, Navigation, ToTop, TopBar],
   imports: [RouterModule.forChild(routes), BackgroundModule, IconModule, PagePathModule],
 })
 export class LayoutModule {}

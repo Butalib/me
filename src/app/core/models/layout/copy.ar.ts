@@ -5,6 +5,7 @@ export const layoutArabic: Translation<typeof layoutEnglish> = {
   skipLink: 'روح للمحتوى',
   navigationLabel: 'القايمة الرئيسية',
   nextPageLabel: 'الصفحة اللي بعدها',
+  toTopLabel: 'اطلع لأول الصفحة',
   brand: 'أحمد كمال',
   homeLabel: 'أحمد كمال، الصفحة الرئيسية',
   soundOn: 'الصوت شغال',

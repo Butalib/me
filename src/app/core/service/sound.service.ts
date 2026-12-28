@@ -1,13 +1,5 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
-import {
-  CUE_NOTES,
-  MOVEMENT_NOTE,
-  PENTATONIC_SCALE,
-  SOUND_STORAGE_KEY,
-  type Note,
-  type SoundCue,
-} from '../models/sound/sound-cue';
-import { AmbientMelodyService } from './ambient-melody.service';
+import { Injectable, inject, signal } from '@angular/core';
+import { CUE_NOTES, SOUND_STORAGE_KEY, type Note, type SoundCue } from '../models/sound/sound-cue';
 import { PreferenceStorageService } from './preference-storage.service';
 
 const ATTACK_SECONDS = 0.004;
@@ -16,86 +8,38 @@ const OVERTONE_RATIO = 5.4;
 const OVERTONE_GAIN = 0.18;
 const OVERTONE_DECAY = 0.35;
 
+/** Short sounds that answer a press. Nothing plays by itself. */
 @Injectable({ providedIn: 'root' })
 export class SoundService {
   private readonly storage = inject(PreferenceStorageService);
-  private readonly melody = inject(AmbientMelodyService);
   private readonly isWanted = signal(this.storage.read(SOUND_STORAGE_KEY) !== 'false');
-  private readonly isRunning = signal(false);
   private context: AudioContext | null = null;
 
-  /** What the visitor chose. It stays on while the browser holds the sound back until the first press. */
   readonly isOn = this.isWanted.asReadonly();
-  readonly isPlaying = computed(() => this.isWanted() && this.isRunning());
 
-  /** Plays at once where the browser allows it. Where it does not, the next press or key calls this again. */
-  start(): void {
+  toggle(): void {
+    if (this.isWanted()) {
+      this.play('switchOff');
+      this.setWanted(false);
+    } else {
+      this.setWanted(true);
+      this.play('switchOn');
+    }
+  }
+
+  /** The browser allows sound only after a press, so the audio opens with the first cue. */
+  play(cue: SoundCue): void {
     if (!this.isWanted() || typeof AudioContext === 'undefined') {
       return;
     }
-    this.context ??= this.openContext();
-    if (this.isRunning()) {
-      this.melody.play(this.context);
-    } else {
-      void this.context.resume();
-    }
-  }
-
-  pause(): void {
-    void this.context?.suspend();
-  }
-
-  toggle(): void {
-    if (this.isPlaying()) {
-      this.turnOff();
-    } else {
-      this.turnOn();
-    }
-  }
-
-  play(cue: SoundCue): void {
-    if (this.isPlaying()) {
-      this.playNotes(CUE_NOTES[cue]);
-    }
-  }
-
-  playMovement(position: number): void {
-    const step = Math.min(PENTATONIC_SCALE.length - 1, Math.floor(position * PENTATONIC_SCALE.length));
-    if (this.isPlaying()) {
-      this.playNote({ ...MOVEMENT_NOTE, frequency: PENTATONIC_SCALE[Math.max(0, step)] });
-    }
-  }
-
-  private turnOn(): void {
-    this.setWanted(true);
-    this.start();
-    this.playNotes(CUE_NOTES.switchOn);
-  }
-
-  private turnOff(): void {
-    this.play('switchOff');
-    if (this.context) {
-      this.melody.stop(this.context);
-    }
-    this.setWanted(false);
+    this.context ??= new AudioContext();
+    void this.context.resume();
+    this.playNotes(CUE_NOTES[cue]);
   }
 
   private setWanted(isWanted: boolean): void {
     this.isWanted.set(isWanted);
     this.storage.write(SOUND_STORAGE_KEY, String(isWanted));
-  }
-
-  private openContext(): AudioContext {
-    const context = new AudioContext();
-    context.addEventListener('statechange', () => this.followState(context));
-    return context;
-  }
-
-  private followState(context: AudioContext): void {
-    this.isRunning.set(context.state === 'running');
-    if (this.isPlaying()) {
-      this.melody.play(context);
-    }
   }
 
   private playNotes(notes: readonly Note[]): void {

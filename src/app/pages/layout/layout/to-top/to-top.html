@@ -1,0 +1,7 @@
+<!-- skeleton: none (fixed control) -->
+<span #firstScreen class="to-top__first-screen" aria-hidden="true"></span>
+@if (isPastFirstScreen()) {
+  <button type="button" class="to-top" [attr.aria-label]="copy().toTopLabel" (click)="pressed.emit()">
+    <app-icon name="up" />
+  </button>
+}

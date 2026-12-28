@@ -62,8 +62,14 @@ html {
   }
 }
 
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
 body {
   margin: 0;
+  caret-color: var(--color-link);
   background: var(--color-page);
   color: var(--color-text);
   font-family: var(--font-base);

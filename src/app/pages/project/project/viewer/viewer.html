@@ -2,6 +2,7 @@
 <dialog
   class="viewer"
   [attr.aria-label]="copy().viewerLabel"
+  (click)="closeOutside($event)"
   (keydown.arrowleft)="moveTowards(-1)"
   (keydown.arrowright)="moveTowards(1)"
   #dialog
@@ -18,7 +19,7 @@
       <app-icon name="close" />
     </button>
   </header>
-  <div class="viewer__stage" (click)="closeOutside($event)">
+  <div class="viewer__stage">
     <img
       class="viewer__screen"
       [src]="step().screen.source"

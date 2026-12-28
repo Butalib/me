@@ -77,17 +77,17 @@
 
 @media (min-width: 60rem) {
   .viewer__stage {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     justify-items: center;
     padding: 0 var(--gutter) var(--space-6);
     overflow: hidden;
   }
 
   .viewer__screen {
+    /* The box is exactly as large as the picture, so the empty space beside it is not part of it. */
     inline-size: auto;
     max-inline-size: 100%;
-    block-size: 100%;
-    min-block-size: 0;
-    object-fit: contain;
+    max-block-size: 100%;
   }
 }
 

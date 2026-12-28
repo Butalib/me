@@ -31,6 +31,13 @@ describe('Viewer', () => {
     expect(dialog.hasAttribute('open')).toBe(false);
   });
 
+  it('closes from the title bar, not from the arrows in it', () => {
+    dialog.querySelector<HTMLElement>('.viewer__control')?.click();
+    expect(dialog.hasAttribute('open')).toBe(true);
+    dialog.querySelector<HTMLElement>('.viewer__title')?.click();
+    expect(dialog.hasAttribute('open')).toBe(false);
+  });
+
   it('asks for the next and the previous screen', () => {
     const moves: number[] = [];
     fixture.componentInstance.moved.subscribe((step) => moves.push(step));

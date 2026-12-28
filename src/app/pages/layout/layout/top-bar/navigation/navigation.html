@@ -15,6 +15,7 @@
         <a
           class="navigation__link"
           [routerLink]="item.path | pagePath"
+          (click)="scrollIfOpen(item)"
           [class.navigation__link--active]="activeItem() === item"
           [attr.aria-current]="activeItem() === item ? 'page' : null"
           >@if (activeItem() === item) {<span class="navigation__bubble"></span>}<app-icon

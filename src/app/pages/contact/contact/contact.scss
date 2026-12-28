@@ -35,9 +35,8 @@
 }
 
 .contact__ways {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-12);
+  display: grid;
+  gap: var(--space-3);
 }
 
 .contact__label {
@@ -76,6 +75,8 @@
   }
 
   .contact__ways {
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-6) var(--space-16);
   }
 }

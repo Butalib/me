@@ -3,6 +3,8 @@ import { projectCopy } from '../../../../core/models/projects/copy';
 import type { DemoStep } from '../../../../core/models/projects/project';
 import { LanguageService } from '../../../../core/service/language.service';
 
+const KEEPS_OPEN_SELECTOR = 'img, button';
+
 @Component({
   selector: 'app-viewer',
   standalone: false,
@@ -32,8 +34,9 @@ export class Viewer {
     this.dialog().nativeElement.close();
   }
 
+  /** Everything around the picture closes it, the title bar included. */
   protected closeOutside(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
+    if (event.target instanceof Element && !event.target.closest(KEEPS_OPEN_SELECTOR)) {
       this.close();
     }
   }

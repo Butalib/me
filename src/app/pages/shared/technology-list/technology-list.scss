@@ -1,13 +1,31 @@
 .technologies {
-  --icon-size: var(--icon-size-large);
-
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: var(--space-6);
+  gap: var(--space-4) var(--space-2);
 }
 
 .technologies__item {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+/* Short names side by side keep the page short on phones. Below this width the longest one does not fit. */
+@media (min-width: 22rem) {
+  .technologies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 40rem) {
+  .technologies {
+    --icon-size: var(--icon-size-large);
+
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .technologies__item {
+    gap: var(--space-3);
+  }
 }

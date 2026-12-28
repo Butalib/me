@@ -5,6 +5,7 @@ export const layoutEnglish = {
   skipLink: 'Skip to content',
   navigationLabel: 'Main',
   nextPageLabel: 'Next page',
+  toTopLabel: 'Back to the top',
   brand: 'Ahmed Kamal',
   homeLabel: 'Ahmed Kamal, home',
   soundOn: 'Sound on',

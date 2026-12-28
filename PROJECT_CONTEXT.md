@@ -26,10 +26,11 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 - Skill files: `/skills/ai` shows `.agents/skills/*/SKILL.md` as they are, through the `.md` text loader in `angular.json`, `skill-files.service.ts` and `markdown.ts`
 - Theme: opens with the device theme, the top bar button switches it, stored under `portfolio-theme` (`theme.service.ts`; first paint in `src/index.html`)
 - Background: `src/app/pages/shared/background` draws, `background-state.service.ts` holds what the visitor did; no page or theme code touches either
-- Sound: `ambient-melody.service.ts` loops a buffer from `render-melody.ts`; starts on opening or on the first press
+- Sound: `sound.service.ts` answers a press and nothing else, on the owner's request; there is no music
 - Search: `page-meta.service.ts` and `structured-data.ts`; the domain lives in `src/site.config.json`; `scripts/prepare-hosting.mjs` writes `sitemap.xml`, `robots.txt` and `404.html`
 - Languages: English at `/`, Arabic at `/ar`; the address decides (`language.service.ts`). A script in `src/index.html` sends Arabic devices from English addresses to `/ar`, unless `portfolio-language` holds a choice; `/ar` never redirects. English text is in `copy.ts`, Arabic beside it in `*.ar.ts`, and the types require both. Links in templates use the `pagePath` pipe. Titles and descriptions for both are in `models/shared/page-meta.ts`
 - Navigation: `src/app/pages/layout/layout/top-bar/navigation`: tabs under 64rem, wider from 48rem, links in the top bar from 64rem
+- Back to the top: the open tab under 64rem, the button in `src/app/pages/layout/layout/to-top` from 64rem
 
 ## Migration source (React, `D:/project/cv/portfolio`; paths in this section are relative to it)
 - Framework: React `^19.0.1`, React Router `^7.18.7`, Vite `^8.3.0` (`package.json`)
