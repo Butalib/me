@@ -1,27 +1,20 @@
-import { MAX_RIPPLES, type Ripple } from '../../../../core/models/layout/water';
-import { createWebglProgram } from '../../../../core/service/webgl-program';
-import { WATER_FRAGMENT_SHADER, WATER_VERTEX_SHADER } from './water-shaders';
+import { MAX_RIPPLES, type BackgroundFrame } from '../../../core/models/shared/background';
+import { createWebglProgram } from '../../../core/service/webgl-program';
+import { BACKGROUND_FRAGMENT_SHADER, BACKGROUND_VERTEX_SHADER } from './background-shaders';
 
 const SPACING = 22;
 const ROW_PAIR = SPACING * 2;
 const DRIFT_SHARE = 0.3;
 const VALUES_PER_RIPPLE = 4;
 
-export interface WaterFrame {
-  now: number;
-  ripples: readonly Ripple[];
-  pointer: { x: number; y: number; force: number };
-  scrollOffset: number;
-}
-
-export class WaterRenderer {
+export class BackgroundRenderer {
   private readonly program: WebGLProgram;
   private readonly rippleValues = new Float32Array(MAX_RIPPLES * VALUES_PER_RIPPLE);
   private readonly locations = new Map<string, WebGLUniformLocation | null>();
   private pointCount = 0;
 
   constructor(private readonly gl: WebGLRenderingContext) {
-    this.program = createWebglProgram(gl, WATER_VERTEX_SHADER, WATER_FRAGMENT_SHADER);
+    this.program = createWebglProgram(gl, BACKGROUND_VERTEX_SHADER, BACKGROUND_FRAGMENT_SHADER);
     gl.useProgram(this.program);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     const location = gl.getAttribLocation(this.program, 'aPosition');
@@ -43,7 +36,7 @@ export class WaterRenderer {
     gl.uniform1f(this.locate('uPixelRatio'), pixelRatio);
   }
 
-  draw({ now, ripples, pointer, scrollOffset }: WaterFrame): void {
+  draw({ now, ripples, pointer, scrollOffset }: BackgroundFrame): void {
     const { gl } = this;
     this.rippleValues.fill(0);
     ripples.forEach(({ x, y, startTime, strength }, index) =>

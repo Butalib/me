@@ -1,6 +1,6 @@
 export const contactCopy = {
   heading: "Let's build something useful.",
-  lead: 'Open to junior frontend opportunities, Angular collaborations, and product conversations.',
+  lead: 'Open to full stack roles, freelance projects, and product conversations.',
   portrait: 'Ahmed at the gym, in front of a wall painting of a bodybuilder',
   email: 'Email',
   phone: 'Phone',

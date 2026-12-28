@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Ahmed Kamal Abotalib',
-  role: 'Junior Frontend Developer',
+  role: 'Full Stack Developer',
   availability: 'Open to opportunities',
   location: 'Meet Ghamr, Mansoura, Egypt',
   email: 'butalib17@gmail.com',

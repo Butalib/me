@@ -68,7 +68,7 @@ export const ICONS = {
     base: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
     accent: 'M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
   },
-  moon: { base: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z', accent: 'M17 4v4M15 6h4' },
+  moon: { base: 'M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z', accent: 'M17 4v4M15 6h4' },
   close: { base: 'M6 6 18 18', accent: 'M18 6 6 18' },
   enlarge: { base: 'M9 4.5H4.5V9M15 19.5h4.5V15', accent: 'M15 4.5h4.5V9M9 19.5H4.5V15' },
   download: { base: 'M4.5 15v4.5h15V15', accent: 'M12 4v11M7.5 11l4.5 4.5 4.5-4.5' },

@@ -12,7 +12,9 @@ const routes: Routes = [{ path: '', component: Project, title: createTitle }];
 
 function createTitle(route: ActivatedRouteSnapshot): string {
   const project = inject(ProjectsService).find(route.paramMap.get('projectId') ?? '');
-  return `${project?.title ?? 'Project not found'}, Ahmed Kamal Abotalib`;
+  return project
+    ? `${project.title}, ${project.category.toLowerCase()} by Ahmed Kamal Abotalib`
+    : 'Project not found, Ahmed Kamal Abotalib';
 }
 
 @NgModule({

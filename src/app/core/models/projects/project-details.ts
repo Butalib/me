@@ -112,7 +112,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
   },
   {
     id: 'qimmat-dhofar',
-    role: 'Frontend Engineer',
+    role: 'Angular developer',
     status: 'Working admin app connected to a REST API. The screens here use sample data.',
     sourceCodeUrl: 'https://github.com/Butalib/elmansory',
     liveUrl: null,
@@ -285,7 +285,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
   },
   {
     id: 'learnova',
-    role: 'Frontend engineer',
+    role: 'Angular developer',
     status: 'The public site is built. The student, teacher and admin apps are still scaffolds.',
     sourceCodeUrl: null,
     liveUrl: null,
@@ -664,7 +664,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
   },
   {
     id: 'hotel',
-    role: 'Frontend Engineer',
+    role: 'Web developer',
     status: 'Finished and live. The page presents the app; the app itself is a separate product.',
     sourceCodeUrl: 'https://github.com/Butalib/Hotel-Fnadeq',
     liveUrl: 'https://butalib.github.io/Hotel-Fnadeq/',

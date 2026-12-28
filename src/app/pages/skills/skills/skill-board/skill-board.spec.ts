@@ -24,12 +24,19 @@ describe('SkillBoard', () => {
   }
 
   const listUsed = (): string[] =>
-    Array.from(element.querySelectorAll('.board__skill--used'), (skill) => skill.textContent?.trim() ?? '');
+    Array.from(element.querySelectorAll('.board__skill--used .board__name'), (skill) => skill.textContent?.trim() ?? '');
 
   it('marks only the skills the picked project uses', async () => {
     await pick('Nusq');
     expect(listUsed()).toEqual(['Angular', 'TypeScript', 'HTML5', 'CSS3 / SCSS', 'JavaScript', 'Ionic / Capacitor']);
     expect(element.textContent).toContain('Nusq uses 6 of these skills.');
+  });
+
+  it('says how many projects use a skill, and nothing when none do', () => {
+    const rows = Array.from(element.querySelectorAll('.board__skill'), (row) => row.textContent?.trim());
+    expect(rows).toContain('Electron1 project');
+    expect(rows).toContain('Angular9 projects');
+    expect(rows).toContain('Express');
   });
 
   it('clears the marks when the same project is picked again', async () => {

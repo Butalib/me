@@ -2,7 +2,10 @@ import { DOCUMENT, DestroyRef, Injectable, inject } from '@angular/core';
 import { fromEvent } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SoundService } from './sound.service';
+import { whenIdle } from './when-idle';
 
+/** Preparing audio is slow on a cold browser, so the drawings go first. */
+const OPENING_DELAY_MILLISECONDS = 600;
 const CONTROL_SELECTOR = 'a, button';
 const SELF_VOICED_SELECTOR = '[data-self-voiced]';
 
@@ -14,8 +17,9 @@ export class InteractionSoundService {
   private hoveredControl: Element | null = null;
 
   start(): void {
-    this.listen('pointerdown', () => this.sound.unlock());
-    this.listen('keydown', () => this.sound.unlock());
+    void whenIdle().then(() => setTimeout(() => this.sound.start(), OPENING_DELAY_MILLISECONDS));
+    ['pointerdown', 'pointerup', 'keydown'].forEach((name) => this.listen(name, (event) => this.startFrom(event)));
+    this.listen('visibilitychange', () => this.followVisibility());
     this.listen('click', (event) => this.playPress(event));
     this.listen('pointerover', (event) => this.playHover(event));
   }
@@ -24,6 +28,21 @@ export class InteractionSoundService {
     fromEvent(this.document, eventName, { passive: true })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(handler);
+  }
+
+  /** The sound button decides for itself, so pressing it must not start the sound first. */
+  private startFrom(event: Event): void {
+    if (!this.findControl(event)?.matches(SELF_VOICED_SELECTOR)) {
+      this.sound.start();
+    }
+  }
+
+  private followVisibility(): void {
+    if (this.document.hidden) {
+      this.sound.pause();
+    } else {
+      this.sound.start();
+    }
   }
 
   private playPress(event: Event): void {

@@ -1,5 +1,26 @@
 @use './styles/tokens';
 
+/* Device fonts stretched to the width of the site fonts, so text does not move when those arrive. */
+@font-face {
+  font-family: 'Alexandria Fallback';
+  font-weight: 300 400;
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  size-adjust: 110%;
+}
+
+@font-face {
+  font-family: 'Alexandria Fallback';
+  font-weight: 500;
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  size-adjust: 114%;
+}
+
+@font-face {
+  font-family: 'Marcellus Fallback';
+  src: local('Georgia'), local('Noto Serif'), local('Liberation Serif');
+  size-adjust: 102%;
+}
+
 *,
 *::before,
 *::after {

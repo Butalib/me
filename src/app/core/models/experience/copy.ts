@@ -1,6 +1,6 @@
 export const experiencePageCopy = {
-  heading: 'Frontend work shaped by product requirements.',
-  lead: 'Training at a software company, supported by freelance work and products of my own.',
+  heading: 'Products built from the data to the screen.',
+  lead: 'Company work at MD Soft, freelance systems, and products of my own.',
   growthHeading: 'Ongoing engineering growth',
   growth:
     'Outside formal roles, I continue refining my fundamentals through hands-on system design practice, reading architecture and database engineering literature, and revisiting earlier engineering decisions in practical builds.',

@@ -23,19 +23,19 @@ export interface WorkRole {
 
 export const WORK_ROLES: readonly WorkRole[] = [
   {
-    id: 'md-soft-frontend-engineer',
-    title: 'Frontend Engineer',
+    id: 'md-soft-software-engineer',
+    title: 'Software Engineer',
     company: 'MD Soft',
     period: 'July to December 2026',
     field: 'Software development',
     location: 'Egypt',
     summary:
-      'Trained at the company on four projects: the admin dashboard of قمة ظفار, the Zubair store, the Tasky task app and a landing page for a hotel app.',
-    environment: 'Collaborative Git-based frontend workflow with Angular Material and shared feature modules.',
+      'Built four products during a training period at the company: the admin dashboard of قمة ظفار, the Zubair store, the Tasky task app and a landing page for a hotel app. The work ran from connecting the API to finishing the screen, and to changing the structure when the requirements changed.',
+    environment: 'Teamwork through Git on a modular codebase, with shared feature modules and Angular Material.',
     contributions: [
-      'Centralized CRUD behavior through GenericCrudService and ApiDataService.',
-      'Restructured order state around a BehaviorSubject source of truth after a requirements change.',
-      'Moved orders from a modal flow to a routed page for a clearer lifecycle.',
+      'Created one data layer, GenericCrudService and ApiDataService, that the feature modules share.',
+      'Ended stale screens after a change by giving orders one source of truth with BehaviorSubject.',
+      'Moved orders from a pop-up to a page of their own when the requirements changed.',
     ],
     responsibilities: [
       'Built feature modules for dashboards, students, teachers, subjects, reservations, orders, products, and notifications.',

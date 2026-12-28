@@ -1,7 +1,7 @@
 <!-- skeleton: none (fixed navigation and controls) -->
 <header class="bar">
   <a class="bar__brand" routerLink="/" [attr.aria-label]="copy.homeLabel">
-    <img class="bar__photo" src="ahmed/avatar-96.webp" alt="" width="96" height="96" />
+    <img class="bar__photo" src="ahmed/avatar-144.webp" alt="" width="144" height="144" />
     {{ copy.brand }}
   </a>
 
@@ -12,7 +12,7 @@
       <app-icon [name]="isLight() ? 'moon' : 'sun'" />
     </button>
     <button type="button" class="bar__tool" data-self-voiced [attr.aria-label]="soundLabel()" (click)="toggleSound()">
-      <span class="bar__strings" [class.bar__strings--muted]="!isSoundEnabled()" aria-hidden="true">
+      <span class="bar__strings" [class.bar__strings--muted]="!isSoundPlaying()" aria-hidden="true">
         <i></i><i></i><i></i><i></i>
       </span>
       <span class="bar__sound-label">{{ soundLabel() }}</span>

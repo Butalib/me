@@ -1,11 +1,11 @@
 export const aboutCopy = {
-  heading: 'I build frontend systems that stay understandable.',
-  lead: 'I am an Angular-focused frontend developer who turns product requirements into modular interfaces, clear state flows, and maintainable user journeys.',
+  heading: 'I build full stack systems that stay understandable.',
+  lead: 'I am a full stack developer who turns product requirements into working products: Angular interfaces, NestJS and Express APIs, and SQL and MongoDB databases.',
   portrait: 'Ahmed Kamal smiling at the ITIDA Employment Fair, in front of the Creativa building.',
   storyHeading: 'Professional direction',
   story: [
-    'I focus on Angular applications where the user experience depends on more than screens: reliable API communication, predictable state, and components with clear responsibilities.',
-    'My work spans education, healthcare, commerce, and operational interfaces. Each project has strengthened how I think about feature boundaries, reusable UI, and change-friendly architecture.',
+    'I work across the whole application, because the experience depends on more than screens: reliable APIs, predictable state, and parts with clear responsibilities.',
+    'My work spans education, healthcare, commerce and operations. For the pharmacy system I built every part: the screens, the NestJS API, the MongoDB transactions and the desktop app that runs them without internet.',
     'I keep growing through hands-on builds, studying patterns, and revisiting earlier decisions with stronger product and engineering judgment.',
   ],
   principlesHeading: 'Engineering mindset',
@@ -40,7 +40,7 @@ export const aboutCopy = {
     { icon: 'plug', name: 'REST API integration' },
     { icon: 'server', name: 'Server-side rendering' },
     { icon: 'grid', name: 'Reusable UI systems' },
-    { icon: 'idea', name: 'Product-focused frontend engineering' },
+    { icon: 'idea', name: 'Product-focused engineering' },
   ],
   educationHeading: 'Education',
   education: {

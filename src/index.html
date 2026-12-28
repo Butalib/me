@@ -2,20 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Ahmed Kamal Abotalib, Angular frontend developer</title>
+  <title>Ahmed Kamal Abotalib, full stack developer in Egypt</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Ahmed Kamal Abotalib builds modular Angular applications with TypeScript, REST APIs, RxJS, and maintainable UI architecture.">
+  <meta name="description" content="Portfolio of Ahmed Kamal Abotalib, a full stack developer in Egypt who builds web applications with Angular, NestJS, SQL and MongoDB.">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#000000">
   <script>
-    try {
-      if (localStorage.getItem('portfolio-theme') === 'light') {
+    (() => {
+      let choice = '';
+      try {
+        choice = localStorage.getItem('portfolio-theme');
+      } catch {}
+      const isDeviceLight = matchMedia('(prefers-color-scheme: light)').matches;
+      if (choice === 'light' || (choice !== 'dark' && isDeviceLight)) {
         document.documentElement.dataset.theme = 'light';
         document.querySelector('meta[name="theme-color"]').content = '#ffffff';
       }
-    } catch {}
+    })();
   </script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ahmed Kamal Abotalib">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="lotus.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..500&family=Marcellus&display=swap" rel="stylesheet">

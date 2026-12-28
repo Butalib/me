@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 import type { LoadView } from '../../../../core/models/shared/load-view';
 import { skillBoardCopy } from '../../../../core/models/skills/copy';
 import { TECHNOLOGY_ICONS } from '../../../../core/models/shared/technology';
-import type { SkillGroup, SkillProject } from '../../../../core/models/skills/skill';
+import type { Skill, SkillGroup, SkillProject } from '../../../../core/models/skills/skill';
 
 @Component({
   selector: 'app-skill-board',
@@ -28,6 +28,13 @@ export class SkillBoard {
 
   protected toggleProject(project: SkillProject): void {
     this.selectedProject.update((selected) => (selected === project ? null : project));
+  }
+
+  protected describeUsage({ usedIn }: Skill): string {
+    if (usedIn.length === 0) {
+      return '';
+    }
+    return usedIn.length === 1 ? this.copy.oneProject : `${usedIn.length} ${this.copy.manyProjects}`;
   }
 
   private listUsedSkills(project: SkillProject | null): ReadonlySet<string> {

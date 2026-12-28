@@ -15,7 +15,7 @@ import { ThemeService } from '../../../../core/service/theme.service';
 import { whenIdle } from '../../../../core/service/when-idle';
 import type { LotusRenderer } from './lotus-renderer';
 
-const BLOOM_SECONDS = 3.2;
+const BLOOM_SECONDS = 1.6;
 const POINTER_EASE = 0.12;
 const MAX_PIXEL_RATIO = 1.25;
 const COMPACT_WIDTH = 768;

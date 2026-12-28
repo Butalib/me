@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { BackgroundModule } from '../shared/background/background-module';
 import { IconModule } from '../shared/icon/icon-module';
 import { Layout } from './layout/layout';
 import { Navigation } from './layout/top-bar/navigation/navigation';
 import { TopBar } from './layout/top-bar/top-bar';
-import { Water } from './layout/water/water';
 
 const routes: Routes = [
   {
@@ -41,6 +41,10 @@ const routes: Routes = [
         loadChildren: () => import('../contact/contact-module').then((module) => module.ContactModule),
       },
       {
+        path: '404',
+        loadChildren: () => import('../not-found/not-found-module').then((module) => module.NotFoundModule),
+      },
+      {
         path: '**',
         loadChildren: () => import('../not-found/not-found-module').then((module) => module.NotFoundModule),
       },
@@ -49,7 +53,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [Layout, Navigation, TopBar, Water],
-  imports: [RouterModule.forChild(routes), IconModule],
+  declarations: [Layout, Navigation, TopBar],
+  imports: [RouterModule.forChild(routes), BackgroundModule, IconModule],
 })
 export class LayoutModule {}

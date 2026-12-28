@@ -5,7 +5,7 @@ import {
   TRAIL_SPACING,
   TRAIL_STRENGTH,
   type Ripple,
-} from '../models/layout/water';
+} from '../models/shared/background';
 
 export class RippleTrail {
   private ripples: Ripple[] = [];

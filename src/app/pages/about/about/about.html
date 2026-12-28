@@ -2,16 +2,25 @@
 <app-page-intro [heading]="copy.heading" [lead]="copy.lead" />
 
 <section class="about" aria-labelledby="story-heading">
-  <img
-    class="about__portrait"
-    src="ahmed/employment-fair-960.webp"
-    srcset="ahmed/employment-fair-480.webp 480w, ahmed/employment-fair-960.webp 960w"
-    sizes="(min-width: 48rem) 36vw, 92vw"
-    [alt]="copy.portrait"
-    width="960"
-    height="1200"
-    decoding="async"
-  />
+  <picture class="about__photo">
+    <source
+      media="(width < 48rem)"
+      srcset="ahmed/employment-fair-wide-480.webp 480w, ahmed/employment-fair-wide-800.webp 800w"
+      sizes="92vw"
+      width="800"
+      height="600"
+    />
+    <img
+      class="about__portrait"
+      src="ahmed/employment-fair-800.webp"
+      srcset="ahmed/employment-fair-480.webp 480w, ahmed/employment-fair-800.webp 800w"
+      sizes="36vw"
+      [alt]="copy.portrait"
+      width="800"
+      height="1000"
+      decoding="async"
+    />
+  </picture>
   <div class="about__story">
     <h2 id="story-heading" class="about__heading">{{ copy.storyHeading }}</h2>
     @for (paragraph of copy.story; track paragraph) {

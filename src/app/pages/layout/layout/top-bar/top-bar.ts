@@ -15,9 +15,9 @@ export class TopBar {
   private readonly theme = inject(ThemeService);
 
   protected readonly copy = layoutCopy;
-  protected readonly isSoundEnabled = this.sound.isEnabled;
+  protected readonly isSoundPlaying = this.sound.isPlaying;
   protected readonly soundLabel = computed(() =>
-    this.isSoundEnabled() ? this.copy.soundOn : this.copy.soundOff,
+    this.isSoundPlaying() ? this.copy.soundOn : this.copy.soundOff,
   );
   protected readonly isLight = computed(() => this.theme.theme() === 'light');
   protected readonly themeLabel = computed(() => (this.isLight() ? this.copy.useDark : this.copy.useLight));

@@ -9,13 +9,21 @@
   font-size: var(--text-section);
 }
 
+.about__photo {
+  display: contents;
+}
+
+/* Otherwise it takes a grid cell of its own and pushes the photo out of place. */
+.about__photo source {
+  display: none;
+}
+
 .about__portrait {
   display: block;
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: 50% 54%;
   border-radius: var(--radius-control);
 }
 

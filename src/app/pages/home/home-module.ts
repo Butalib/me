@@ -8,7 +8,7 @@ import { Home } from './home/home';
 import { Lotus } from './home/lotus/lotus';
 import { Tools } from './home/tools/tools';
 
-const routes: Routes = [{ path: '', component: Home }];
+const routes: Routes = [{ path: '', component: Home, title: 'Ahmed Kamal Abotalib, full stack developer in Egypt' }];
 
 @NgModule({
   declarations: [Home, Hero, Lotus, Featured, Tools, Experience],

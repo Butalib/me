@@ -1,6 +1,6 @@
-import { MAX_RIPPLES } from '../../../../core/models/layout/water';
+import { MAX_RIPPLES } from '../../../core/models/shared/background';
 
-export const WATER_VERTEX_SHADER = `
+export const BACKGROUND_VERTEX_SHADER = `
 attribute vec2 aPosition;
 uniform vec2 uSize;
 uniform float uPixelRatio;
@@ -13,7 +13,7 @@ varying float vAlpha;
 const vec3 BURGUNDY = vec3(0.62, 0.16, 0.30);
 const vec3 BLUE = vec3(0.17, 0.40, 1.0);
 const float SPEED = 270.0;
-const float CREST_WIDTH = 34.0;
+const float CREST_WIDTH = 30.0;
 
 void main() {
   vec2 point = vec2(aPosition.x, aPosition.y - uDrift);
@@ -36,13 +36,13 @@ void main() {
 
   vec2 screen = (point + shift) / uSize * 2.0 - 1.0;
   gl_Position = vec4(screen.x, -screen.y, 0.0, 1.0);
-  gl_PointSize = (1.5 + energy * 1.7) * uPixelRatio;
+  gl_PointSize = (1.5 + min(crest * 1.35 + glow, 1.7)) * uPixelRatio;
   vColor = mix(BLUE, BURGUNDY, smoothstep(0.12, 0.7, crest));
   vAlpha = 0.42 + energy * 0.58;
 }
 `;
 
-export const WATER_FRAGMENT_SHADER = `
+export const BACKGROUND_FRAGMENT_SHADER = `
 precision mediump float;
 varying vec3 vColor;
 varying float vAlpha;

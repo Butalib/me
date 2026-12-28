@@ -14,6 +14,7 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 ## Commands
 - Build: `npm run build`; test: `npm test`; serve: `npm start` (`package.json`)
 - Lint: none (`package.json`)
+- Hosting: Cloudflare Workers static assets, built from `github.com/Butalib/me` (`wrangler.jsonc`, `public/_headers`)
 
 ## Structure
 - App root: `src/app`, root module `src/app/app-module.ts`, routes `src/app/app-routing-module.ts`
@@ -21,6 +22,11 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 - `src/app/pages/`: `layout`, `home`, `projects`, `project`, `about`, `experience`, `skills`, `contact`, `not-found`, `shared`: one module each; `shared/icon` has its own module
 - `public/projects`, `public/ahmed`: screenshots and photos in two widths
 - Tokens: `src/styles/tokens.scss`; skeleton: `src/app/pages/shared/skeleton/skeleton.ts`
+- Theme: opens with the device theme, the top bar button switches it, stored under `portfolio-theme` (`theme.service.ts`; first paint in `src/index.html`)
+- Background: `src/app/pages/shared/background` draws, `background-state.service.ts` holds what the visitor did; no page or theme code touches either
+- Sound: `ambient-melody.service.ts` loops a buffer from `render-melody.ts`; starts on opening or on the first press
+- Search: `page-meta.service.ts` and `structured-data.ts`; the domain lives in `src/site.config.json`; `scripts/prepare-hosting.mjs` writes `sitemap.xml`, `robots.txt` and `404.html`
+- Navigation: `src/app/pages/layout/layout/top-bar/navigation`: tabs under 64rem, wider from 48rem, links in the top bar from 64rem
 
 ## Migration source (React, `D:/project/cv/portfolio`; paths in this section are relative to it)
 - Framework: React `^19.0.1`, React Router `^7.18.7`, Vite `^8.3.0` (`package.json`)

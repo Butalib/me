@@ -102,6 +102,7 @@
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 1440 / 840;
+  border: var(--border-thin) solid var(--color-line);
   border-radius: var(--radius-control);
   background: var(--color-raised);
 }

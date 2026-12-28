@@ -1,4 +1,4 @@
-import { MAX_RIPPLES, PRESS_STRENGTH, RIPPLE_LIFE_MILLISECONDS, TRAIL_SPACING } from '../models/layout/water';
+import { MAX_RIPPLES, PRESS_STRENGTH, RIPPLE_LIFE_MILLISECONDS, TRAIL_SPACING } from '../models/shared/background';
 import { RippleTrail } from './ripple-trail';
 
 describe('RippleTrail', () => {

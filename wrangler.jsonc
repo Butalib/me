@@ -1,0 +1,12 @@
+{
+  // The name of the Worker in the Cloudflare dashboard.
+  "name": "me",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    // Angular puts the site one level deeper than dist/portfolio-angular.
+    "directory": "./dist/portfolio-angular/browser",
+    "not_found_handling": "404-page",
+    // The canonical links have no slash at the end.
+    "html_handling": "drop-trailing-slash"
+  }
+}

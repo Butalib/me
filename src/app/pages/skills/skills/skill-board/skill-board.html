@@ -1,7 +1,9 @@
 <section class="board" aria-labelledby="board-heading" [attr.aria-busy]="view() === 'loading'">
   <div class="board__picker">
-    <h2 id="board-heading" class="board__heading">{{ copy.heading }}</h2>
-    <p class="board__summary" aria-live="polite">{{ summary() }}</p>
+    <div>
+      <h2 id="board-heading" class="board__heading">{{ copy.heading }}</h2>
+      <p class="board__summary" aria-live="polite">{{ summary() }}</p>
+    </div>
     <ul class="board__projects" [attr.aria-label]="copy.projectsLabel">
       @for (project of projects(); track project.id) {
         <li>
@@ -39,9 +41,11 @@
             <h3 class="board__group" [id]="group.id">{{ group.name }}</h3>
             <ul class="board__skills">
               @for (skill of group.skills; track skill.name) {
-                <li class="board__skill" [class.board__skill--used]="usedSkills().has(skill.name)"
-                  ><app-icon [name]="icons[skill.name]" />{{ skill.name }}</li
-                >
+                <li class="board__skill" [class.board__skill--used]="usedSkills().has(skill.name)">
+                  <app-icon [name]="icons[skill.name]" />
+                  <span class="board__name">{{ skill.name }}</span>
+                  <span class="board__usage">{{ describeUsage(skill) }}</span>
+                </li>
               }
             </ul>
           </section>

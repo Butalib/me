@@ -1,60 +1,91 @@
-# PortfolioAngular
+# Ahmed Kamal Abotalib, portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+My portfolio site, built with Angular. I am a full stack developer working with Angular, NestJS, Express, SQL and MongoDB. It shows the projects I worked on, with their screens, the decisions behind them, their structure and their state.
 
-## Development server
+![Home page with a lotus drawn in points of light](docs/home.webp)
 
-To start a local development server, run:
+## Projects on the site
 
-```bash
-ng serve
-```
+| Project | What it is | Made for |
+| --- | --- | --- |
+| Pharmacy POS | Point of sale that runs a pharmacy without internet | Freelance work |
+| قمة ظفار | Admin dashboard for an education store | MD Soft |
+| Zubair | Arabic care store with a five-step cart | MD Soft |
+| [Cinemaverse](https://butalib.github.io/cinmaVerse/) | Cinema booking for visitors and staff | |
+| Learnova | Public site of an education platform, in progress | |
+| Dr. Makram clinic | Arabic website for an orthopedic clinic | Freelance work |
+| [Hotel (فنادق)](https://butalib.github.io/Hotel-Fnadeq/) | Arabic landing page for a hotel management app | MD Soft |
+| Gelokit Admin | Dashboard for reviewing recipes | |
+| Nusq | Browser tool that fixes text mixing Arabic and English | Freelance work |
+| Tasky | Task list with login, search and filters | MD Soft |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## What the site does
 
-## Code scaffolding
+- Every page has its own address: Home, Projects, a page for each project, About, Experience, Skills and Contact.
+- Project screens open in a full-size viewer that works with the arrow keys and Escape.
+- The Skills page marks which skills each project uses.
+- Navigation has three layouts: tabs for phones, wider tabs for tablets, and a top bar for desktop.
+- Dark and light themes. The site opens with the theme of the device, and a button switches it.
+- A quiet looping melody and light interface sounds, computed on the device, with a button to turn them off. Browsers that block sound on opening play it from the first press.
+- The lotus and the water background are drawn with WebGL and load after the page is readable. They respect the reduced motion setting.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run it
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+You need npm and Node.js 22.22.3, 24.15 or 26 and later.
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+Then open `http://localhost:4200`.
 
-For end-to-end (e2e) testing, run:
+| Command | What it does |
+| --- | --- |
+| `npm start` | Runs the site locally and reloads on changes |
+| `npm test -- --watch=false` | Runs the unit tests once |
+| `npm run build` | Builds the site and prerenders every page |
 
-```bash
-ng e2e
+The build output is in `dist/portfolio-angular/browser`. It is plain static files, so any static host can serve it.
+
+## Hosting
+
+The site runs on Cloudflare Workers, which builds it from GitHub. `wrangler.jsonc` tells Cloudflare which folder to serve. In the dashboard, under Settings, Build:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+## Connect a domain
+
+1. Write the address in `src/site.config.json`, without a slash at the end, for example `{ "origin": "https://your-domain.com" }`.
+2. Run `npm run build`. This adds the canonical links, the sharing pictures, the data for search engines, `sitemap.xml` and `robots.txt`.
+3. Push to GitHub. Cloudflare builds and deploys the site.
+4. Add the domain to Google Search Console and submit `https://your-domain.com/sitemap.xml`.
+
+## Built with
+
+Angular 22 with NgModules and signals, TypeScript in strict mode, SCSS, WebGL and Vitest.
+
+## Structure
+
+```text
+src/app/
+  core/
+    models/<page>/     types and page text
+    service/           theme, sound, page meta, navigation, projects, skills, drawing
+  pages/
+    <page>/            one lazy module per page
+    layout/            top bar and tabs
+    shared/            background, icons, project card, page intro
+src/styles/tokens.scss colours, sizes and type for both themes
+src/site.config.json   the address of the live site
+wrangler.jsonc         which folder Cloudflare serves
+scripts/               writes the sitemap and robots.txt after a build
+public/                photos, project screens, sharing pictures and the CV
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+To add a project, put its card in `core/models/projects/projects.ts`, its details in `project-details.ts`, and its screens in `public/projects` as `<name>-1440.webp` and `<name>-720.webp`.
 
-## Additional Resources
+## Contact
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-"# me" 
+[LinkedIn](https://www.linkedin.com/in/butalib/), [GitHub](https://github.com/Butalib)
