@@ -22,6 +22,7 @@
 
 .visit__photo {
   display: block;
+  justify-self: center;
   inline-size: 100%;
   max-inline-size: var(--visit-photo-size);
   block-size: auto;

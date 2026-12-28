@@ -31,6 +31,7 @@
 
 .off-duty__photo {
   grid-column: 1 / -1;
+  justify-self: center;
   inline-size: 100%;
   max-inline-size: var(--lane-photo-size);
   block-size: auto;

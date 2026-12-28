@@ -8,6 +8,7 @@
 /* The frame takes the shape of the photo, so nothing is cut from it. */
 .contact__portrait {
   display: block;
+  justify-self: center;
   inline-size: var(--portrait-size);
   max-inline-size: 100%;
   block-size: auto;
