@@ -21,9 +21,9 @@ function describePerson(origin: string): SchemaNode {
     alternateName: 'Ahmed Kamal',
     jobTitle: profile.role,
     url: `${origin}/`,
-    image: `${origin}/ahmed/gym-960.webp`,
+    image: `${origin}/ahmed/portrait-720.webp`,
     address: { '@type': 'PostalAddress', addressLocality: 'Meet Ghamr', addressCountry: 'EG' },
-    knowsAbout: ['Angular', 'TypeScript', 'RxJS', 'NestJS', 'Express', 'SQL', 'MongoDB', 'REST APIs'],
+    knowsAbout: ['Angular', 'React', 'TypeScript', 'RxJS', 'NestJS', 'Express', 'SQL', 'MongoDB', 'REST APIs'],
     sameAs: [profile.linkedInUrl, profile.githubUrl],
   };
 }

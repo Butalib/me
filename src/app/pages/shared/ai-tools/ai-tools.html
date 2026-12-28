@@ -1,0 +1,11 @@
+<!-- skeleton: none (fixed names) -->
+<section class="tools" aria-labelledby="tools-heading">
+  <div class="tools__intro">
+    <h2 id="tools-heading" class="tools__heading">{{ copy().heading }}</h2>
+    <p class="tools__lead">{{ copy().lead }}</p>
+  </div>
+  <div class="tools__list">
+    <app-technology-list [technologies]="tools" />
+    <ng-content />
+  </div>
+</section>

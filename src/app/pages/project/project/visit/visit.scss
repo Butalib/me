@@ -1,0 +1,36 @@
+.visit {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--gutter);
+}
+
+.visit__story {
+  display: grid;
+  align-content: center;
+  gap: var(--space-6);
+}
+
+.visit__heading {
+  max-inline-size: 16ch;
+  font-size: var(--text-section);
+}
+
+.visit__text {
+  max-inline-size: var(--measure);
+  font-size: var(--text-lead);
+}
+
+.visit__photo {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: var(--visit-photo-size);
+  block-size: auto;
+  border-radius: var(--radius-control);
+}
+
+@media (min-width: 60rem) {
+  .visit {
+    grid-template-columns: 1fr var(--visit-photo-size);
+    gap: var(--space-12);
+  }
+}

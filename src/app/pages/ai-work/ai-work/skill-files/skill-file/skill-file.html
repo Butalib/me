@@ -1,0 +1,20 @@
+<details class="file" (toggle)="loadWhenOpened($event)">
+  <summary class="file__summary">
+    <h4 class="file__name">{{ text().name }}</h4>
+    <span class="file__purpose">{{ text().purpose }}</span>
+  </summary>
+  <div class="file__sheet" [attr.aria-busy]="view() === 'loading'">
+    @switch (view()) {
+      @case ('loading') {
+        <div class="file__loading"><app-skeleton /></div>
+      }
+      @case ('error') {
+        <p role="alert">{{ copy().error }}</p>
+      }
+      @case ('content') {
+        <app-markdown [blocks]="blocks()" />
+      }
+    }
+    <a class="file__link" [href]="url()" target="_blank" rel="noopener noreferrer"><app-icon name="external" />{{ copy().sourceAction }}</a>
+  </div>
+</details>

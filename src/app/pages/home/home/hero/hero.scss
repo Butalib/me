@@ -138,8 +138,8 @@
   }
 }
 
-/* A big screen is tall enough to leave a hole above text that sits at the bottom. */
-@media (min-width: 100rem) {
+/* A big screen, or a window that is tall for its width, would leave a hole above text that sits at the bottom. */
+@media (min-width: 100rem), (min-width: 64rem) and (max-aspect-ratio: 3 / 2) {
   .hero {
     align-content: center;
     padding-block-start: var(--bar-block-size);

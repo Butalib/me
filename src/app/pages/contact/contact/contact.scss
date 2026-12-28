@@ -6,22 +6,15 @@
   padding: calc(var(--bar-block-size) + var(--space-2)) var(--gutter) var(--space-8);
 }
 
-.contact__photo {
-  display: contents;
-}
-
-/* Otherwise it takes a grid cell of its own and pushes the photo out of place. */
-.contact__photo source {
-  display: none;
-}
-
+/* The frame takes the shape of the photo, so nothing is cut from it. */
 .contact__portrait {
   display: block;
-  inline-size: 100%;
+  inline-size: var(--portrait-size);
+  max-inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  border: var(--border-thin) solid var(--color-frame-line);
   border-radius: var(--radius-control);
+  background: var(--color-frame);
 }
 
 .contact__details {
@@ -79,7 +72,7 @@
 
   .contact__portrait {
     order: 1;
-    aspect-ratio: 3 / 4;
+    place-self: center end;
   }
 
   .contact__ways {
@@ -90,13 +83,5 @@
 @media (min-width: 60rem) {
   .contact {
     grid-template-columns: 3fr 2fr;
-  }
-
-  .contact__portrait {
-    justify-self: end;
-    inline-size: auto;
-    max-inline-size: 100%;
-    block-size: calc(100dvh - var(--bar-block-size) - var(--tabs-space) - var(--space-16));
-    max-block-size: var(--portrait-size);
   }
 }

@@ -2,25 +2,25 @@ import type { Translation } from '../shared/language';
 import type { experiencePageEnglish, roleEnglish } from './copy';
 
 export const experiencePageArabic: Translation<typeof experiencePageEnglish> = {
-  heading: 'منتجات بنيتها من البيانات إلى الشاشة.',
-  lead: 'عمل مع شركة MD Soft، وأنظمة لعملاء بالعمل الحر، ومنتجات خاصة بي.',
-  growthHeading: 'تطور هندسي مستمر',
+  heading: 'بنيت إيه، وسهّل إيه.',
+  lead: 'شغل مع شركة MD Soft، وأنظمة لعملاء فريلانس، ومنتجات بتاعتي.',
+  growthHeading: 'بطوّر نفسي دايمًا',
   growth:
-    'خارج الأدوار الرسمية، أواصل تقوية أساسياتي بالتدرب العملي على تصميم الأنظمة، والقراءة في البنية البرمجية وهندسة قواعد البيانات، ومراجعة قراراتي الهندسية السابقة في مشاريع عملية.',
-  nextAction: 'شاهد مهاراتي',
+    'بذاكر تصميم الأنظمة وقواعد البيانات، وبرجع لمشاريعي القديمة أحسّنها. وكل مشروع جديد بيبدأ من اللي اتعلمته في اللي قبله.',
+  nextAction: 'شوف مهاراتي',
 };
 
 export const roleArabic: Translation<typeof roleEnglish> = {
   at: 'في',
   separator: '، ',
-  contributions: 'أهم ما قدمته',
-  responsibilities: 'المسؤوليات',
+  contributions: 'أهم اللي قدمته',
+  responsibilities: 'اللي كنت مسؤول عنه',
   technologies: 'التقنيات',
-  practices: 'أسلوب العمل',
+  practices: 'طريقة الشغل',
   period: 'الفترة',
   field: 'المجال',
   location: 'المكان',
-  projects: 'مشاريع عملت عليها',
-  error: 'تعذر تحميل الخبرة. حدّث الصفحة وحاول مرة أخرى.',
-  empty: 'ستظهر الخبرة المهنية هنا.',
+  projects: 'مشاريع اشتغلت عليها',
+  error: 'الخبرة ما حمّلتش. حدّث الصفحة وجرّب تاني.',
+  empty: 'الخبرة هتظهر هنا.',
 };

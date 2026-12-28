@@ -12,7 +12,7 @@ export const layoutEnglish = {
   useLight: 'Use the light theme',
   useDark: 'Use the dark theme',
   otherLanguage: 'AR',
-  otherLanguageLabel: 'AR، اقرأ هذه الصفحة بالعربية',
+  otherLanguageLabel: 'AR، اقرا الصفحة دي بالعربي',
 } as const;
 
 export const notFoundEnglish = {

@@ -3,6 +3,7 @@ import type { Localized } from './language';
 
 export const TECHNOLOGY_ICONS = {
   Angular: 'component',
+  React: 'cycle',
   TypeScript: 'types',
   JavaScript: 'braces',
   HTML5: 'markup',
@@ -30,7 +31,13 @@ export const TECHNOLOGY_ICONS = {
   Postman: 'send',
   'Responsive layouts': 'devices',
   'Clean code': 'sparkle',
-  'Problem solving': 'puzzle',
+  Claude: 'sparkle',
+  Codex: 'braces',
+  'GitHub Copilot': 'branch',
+  Cursor: 'window',
+  Antigravity: 'idea',
+  Zed: 'bolt',
+  'Android Studio': 'phone',
 } satisfies Record<string, IconName>;
 
 export type TechnologyName = keyof typeof TECHNOLOGY_ICONS;
@@ -40,8 +47,7 @@ export const TECHNOLOGY_LABELS: Localized<Partial<Record<TechnologyName, string>
   en: {},
   ar: {
     'Signals-based state': 'إدارة الحالة بـ Signals',
-    'Responsive layouts': 'تصميم متجاوب',
-    'Clean code': 'كود نظيف',
-    'Problem solving': 'حل المشكلات',
+    'Responsive layouts': 'تصميم لكل المقاسات',
+    'Clean code': 'كود نضيف',
   },
 };

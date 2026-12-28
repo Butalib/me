@@ -15,7 +15,7 @@ describe('PageMetaService', () => {
   it('describes a project page with its own summary, picture and address', () => {
     const service = TestBed.inject(PageMetaService);
     service.write(service.describe('/projects/zubair'), ORIGIN);
-    expect(readMeta('name="description"')).toContain('Arabic care store');
+    expect(readMeta('name="description"')).toContain('Arabic care store where customers');
     expect(readMeta('property="og:image"')).toBe(`${ORIGIN}/og/zubair.jpg`);
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`${ORIGIN}/projects/zubair`);
   });
@@ -33,7 +33,7 @@ describe('PageMetaService', () => {
     const service = TestBed.inject(PageMetaService);
     service.write(service.describe('/ar/projects/hotel'), ORIGIN);
     const readLink = (selector: string) => document.head.querySelector(`link[${selector}]`)?.getAttribute('href');
-    expect(document.title).toBe('فنادق، صفحة هبوط لمنتج، أحمد كمال');
+    expect(document.title).toBe('فنادق، صفحة تعريفية لمنتج، أحمد كمال');
     expect(readMeta('property="og:locale"')).toBe('ar_EG');
     expect(readLink('rel="canonical"')).toBe(`${ORIGIN}/ar/projects/hotel`);
     expect(readLink('hreflang="en"')).toBe(`${ORIGIN}/projects/hotel`);

@@ -34,6 +34,34 @@ html {
   scroll-padding-block: var(--bar-block-size) var(--tabs-space);
 }
 
+/* Set on every element because areas that scroll inside the page need it too. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scroll-thumb) transparent;
+}
+
+html {
+  scrollbar-color: var(--color-scroll-thumb) var(--color-page);
+}
+
+/* Safari before 18.2 knows only these names. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    inline-size: var(--space-3);
+    block-size: var(--space-3);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-page);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: var(--space-hairline) solid var(--color-page);
+    border-radius: var(--radius-tabs);
+    background: var(--color-scroll-thumb);
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-page);

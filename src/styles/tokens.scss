@@ -18,6 +18,7 @@
   --palette-ash: #d9d9d9;
   --palette-graphite: #4d4d4d;
   --palette-coal: #1a1a1a;
+  --palette-onyx: #0b0b0b;
 
   --font-display: 'Marcellus', 'Marcellus Fallback', 'Alexandria', serif;
   --font-base: 'Alexandria', 'Alexandria Fallback', system-ui, sans-serif;
@@ -63,7 +64,11 @@
   --icon-size: 1.25rem;
   --icon-size-large: 1.75rem;
   --photo-size: 3rem;
-  --portrait-size: 40rem;
+  --label-size: 9rem;
+  --portrait-size: 11rem;
+  --lane-photo-size: 11rem;
+  --visit-photo-size: 26rem;
+  --sheet-min-size: 30rem;
   --hero-min-size: 38rem;
   --lotus-min-size: 8.5rem;
   --border-thin: 1px;
@@ -98,6 +103,9 @@
   --color-tabs: var(--palette-slate);
   --color-photo-light: var(--palette-graphite);
   --color-photo-deep: var(--palette-coal);
+  --color-frame: var(--palette-onyx);
+  --color-frame-line: var(--palette-coal);
+  --color-scroll-thumb: var(--palette-stone);
 }
 
 [data-theme='light'] {
@@ -112,6 +120,9 @@
   --color-tabs: var(--palette-haze);
   --color-photo-light: var(--palette-pearl);
   --color-photo-deep: var(--palette-ash);
+  --color-frame: var(--palette-pearl);
+  --color-frame-line: var(--palette-ash);
+  --color-scroll-thumb: var(--palette-dusk);
 }
 
 /* Arabic letters join, sit taller than Latin ones, and need the font that draws them well. */
@@ -127,6 +138,7 @@
 /* Tablet: the tabs float in the middle, with larger labels. */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   :root {
+    --portrait-size: 15rem;
     --tabs-inline-size: 42rem;
     --text-tab: 0.875rem;
     --tab-icon-center: 1.6rem;
@@ -136,6 +148,7 @@
 /* Desktop: the links sit in the top bar. */
 @media (min-width: 64rem) {
   :root {
+    --portrait-size: 21rem;
     --bar-block-size: 5rem;
     --tabs-space: 0px;
   }

@@ -22,6 +22,10 @@ describe('ActiveNavigationService', () => {
     expect(await openPage('/projects/zubair')).toBe('Projects');
   });
 
+  it('keeps Skills marked on the page about working with AI', async () => {
+    expect(await openPage('/skills/ai')).toBe('Skills');
+  });
+
   it('marks the same tab on the Arabic pages', async () => {
     expect(await openPage('/ar')).toBe('Home');
     expect(await openPage('/ar/projects/zubair')).toBe('Projects');

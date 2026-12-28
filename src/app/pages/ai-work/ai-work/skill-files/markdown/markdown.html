@@ -1,0 +1,66 @@
+<!-- skeleton: none (rendered only with a loaded file; the file owns the loading state) -->
+<ng-template #lineTemplate let-line
+  >@for (part of line; track $index) {@switch (part.kind) {@case ('code') {<code class="markdown__code">{{ part.text }}</code>}@case ('strong') {<strong>{{ part.text }}</strong>}@case ('emphasis') {<em>{{ part.text }}</em>}@default {{{ part.text }}}}}</ng-template
+>
+<div class="markdown" lang="en" dir="ltr">
+  @for (block of blocks(); track $index) {
+    @switch (block.kind) {
+      @case ('heading') {
+        @if (block.level === 2) {
+          <h5 class="markdown__heading"><ng-container [ngTemplateOutlet]="lineTemplate" [ngTemplateOutletContext]="{ $implicit: block.line }" /></h5>
+        } @else {
+          <h6 class="markdown__subheading"><ng-container [ngTemplateOutlet]="lineTemplate" [ngTemplateOutletContext]="{ $implicit: block.line }" /></h6>
+        }
+      }
+      @case ('paragraph') {
+        <p><ng-container [ngTemplateOutlet]="lineTemplate" [ngTemplateOutletContext]="{ $implicit: block.line }" /></p>
+      }
+      @case ('code') {
+        <pre class="markdown__sample" tabindex="0">{{ block.text }}</pre>
+      }
+      @case ('list') {
+        <ng-template #itemsTemplate>
+          @for (item of block.items; track $index) {
+            <li>
+              <ng-container [ngTemplateOutlet]="lineTemplate" [ngTemplateOutletContext]="{ $implicit: item.line }" />
+              @if (item.nested.length) {
+                <ul class="markdown__list">
+                  @for (line of item.nested; track $index) {
+                    <li><ng-container [ngTemplateOutlet]="lineTemplate" [ngTemplateOutletContext]="{ $implicit: line }" /></li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ng-template>
+        @if (block.isOrdered) {
+          <ol class="markdown__list markdown__list--ordered" [start]="block.start"><ng-container [ngTemplateOutlet]="itemsTemplate" /></ol>
+        } @else {
+          <ul class="markdown__list"><ng-container [ngTemplateOutlet]="itemsTemplate" /></ul>
+        }
+      }
+      @case ('table') {
+        <div class="markdown__scroller" tabindex="0">
+          <table class="markdown__table">
+            <thead>
+              <tr>
+                @for (cell of block.head; track $index) {
+                  <th scope="col"><ng-container [ngTemplateOutlet]="lineTemplate" [ngTemplateOutletContext]="{ $implicit: cell }" /></th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of block.rows; track $index) {
+                <tr>
+                  @for (cell of row; track $index) {
+                    <td><ng-container [ngTemplateOutlet]="lineTemplate" [ngTemplateOutletContext]="{ $implicit: cell }" /></td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  }
+</div>

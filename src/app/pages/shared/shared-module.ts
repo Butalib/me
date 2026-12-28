@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { AiTools } from './ai-tools/ai-tools';
 import { IconModule } from './icon/icon-module';
 import { PagePathModule } from './page-path/page-path-module';
 import { NextPage } from './next-page/next-page';
@@ -9,8 +10,8 @@ import { Skeleton } from './skeleton/skeleton';
 import { TechnologyList } from './technology-list/technology-list';
 
 @NgModule({
-  declarations: [NextPage, PageIntro, ProjectCard, Skeleton, TechnologyList],
+  declarations: [AiTools, NextPage, PageIntro, ProjectCard, Skeleton, TechnologyList],
   imports: [RouterModule, IconModule, PagePathModule],
-  exports: [IconModule, NextPage, PageIntro, PagePathModule, ProjectCard, Skeleton, TechnologyList],
+  exports: [AiTools, IconModule, NextPage, PageIntro, PagePathModule, ProjectCard, Skeleton, TechnologyList],
 })
 export class SharedModule {}

@@ -51,6 +51,9 @@
             </ul>
           </header>
           <app-demo [steps]="details.demo" />
+          @if (details.visit; as visit) {
+            <app-visit [visit]="visit" />
+          }
           <app-decisions [decisions]="details.decisions" />
           <app-blueprint [details]="details" />
           <app-next-page [label]="nextProject().title" [path]="'/projects/' + nextProject().id" />

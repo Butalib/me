@@ -1,0 +1,28 @@
+<!-- skeleton: none (fixed text) -->
+<section class="rule" aria-labelledby="rule-heading">
+  <div>
+    <h2 id="rule-heading" class="rule__heading">{{ copy().heading }}</h2>
+    <p class="rule__lead">{{ copy().lead }}</p>
+  </div>
+  <div class="rule__body">
+    <dl class="rule__states">
+      @for (state of copy().states; track state.name) {
+        <div>
+          <dt class="rule__name"><app-icon [name]="state.icon" />{{ state.name }}</dt>
+          <dd class="rule__meaning">{{ state.meaning }}</dd>
+        </div>
+      }
+    </dl>
+    <div class="rule__question">
+      <h3 class="rule__title">{{ copy().questionHeading }}</h3>
+      <dl class="rule__form">
+        @for (line of copy().question; track line.label) {
+          <div class="rule__line">
+            <dt class="rule__label">{{ line.label }}</dt>
+            <dd>{{ line.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </div>
+</section>

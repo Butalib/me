@@ -5,11 +5,10 @@
 }
 
 .off-duty__heading {
-  max-inline-size: 20ch;
+  max-inline-size: 30ch;
   font-size: var(--text-section);
 }
 
-/* The dotted lines are the ropes between pool lanes. */
 .off-duty__lane {
   --icon-size: var(--space-12);
 
@@ -18,11 +17,6 @@
   align-items: center;
   gap: var(--space-3) var(--space-6);
   padding-block: var(--space-8);
-  border-block-start: var(--border-rope) dotted var(--color-mark);
-}
-
-.off-duty__lane:last-child {
-  border-block-end: var(--border-rope) dotted var(--color-mark);
 }
 
 .off-duty__title {
@@ -35,6 +29,14 @@
   font-size: var(--text-lead);
 }
 
+.off-duty__photo {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  max-inline-size: var(--lane-photo-size);
+  block-size: auto;
+  border-radius: var(--radius-control);
+}
+
 @media (min-width: 60rem) {
   .off-duty__lane {
     grid-template-columns: auto 1fr 1.5fr;
@@ -43,5 +45,10 @@
 
   .off-duty__text {
     grid-column: auto;
+  }
+
+  .off-duty__photo {
+    grid-column: 4;
+    inline-size: var(--lane-photo-size);
   }
 }

@@ -25,6 +25,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     skills: [
       { name: 'Angular', usedIn: ANGULAR_PROJECTS },
       { name: 'TypeScript', usedIn: ANGULAR_PROJECTS },
+      { name: 'React', usedIn: [] },
       { name: 'HTML5', usedIn: EVERY_PROJECT },
       { name: 'CSS3 / SCSS', usedIn: EVERY_PROJECT },
       { name: 'Angular Material / CDK', usedIn: ['qimmat-dhofar'] },
@@ -71,7 +72,6 @@ export const WORKING_PRACTICES: readonly TechnologyName[] = [
   'Postman',
   'Responsive layouts',
   'Clean code',
-  'Problem solving',
 ];
 
 /** The skills that carry most of the work, shown on Home. */

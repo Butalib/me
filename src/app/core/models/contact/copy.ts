@@ -3,9 +3,9 @@ import { contactArabic } from './copy.ar';
 import type { Localized, Translation } from '../shared/language';
 
 export const contactEnglish = {
-  heading: "Let's build something useful.",
-  lead: 'Open to full stack roles, freelance projects, and product conversations.',
-  portrait: 'Ahmed at the gym, in front of a wall painting of a bodybuilder',
+  heading: "Tell me what your business needs.",
+  lead: 'Describe the problem and I will tell you how I would solve it. I am open to freelance projects and full stack roles.',
+  portrait: 'Ahmed with a slight smile, in a white shirt with an embroidered collar line',
   email: 'Email',
   phone: 'Phone',
   github: 'GitHub',

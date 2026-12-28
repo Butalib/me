@@ -1,0 +1,24 @@
+<!-- skeleton: none (fixed text) -->
+<section class="order" aria-labelledby="order-heading">
+  <div>
+    <h2 id="order-heading" class="order__heading">{{ copy().heading }}</h2>
+    <p class="order__lead">{{ copy().lead }}</p>
+  </div>
+  <ol class="order__steps">
+    @for (step of copy().steps; track step.title) {
+      <li class="order__step">
+        <h3 class="order__title"><app-icon [name]="step.icon" />{{ step.title }}</h3>
+        <dl class="order__parts">
+          <div>
+            <dt class="order__label">{{ copy().assistantLabel }}</dt>
+            <dd class="order__assistant">{{ step.assistant }}</dd>
+          </div>
+          <div>
+            <dt class="order__label order__label--owner">{{ copy().ownerLabel }}</dt>
+            <dd>{{ step.owner }}</dd>
+          </div>
+        </dl>
+      </li>
+    }
+  </ol>
+</section>

@@ -20,9 +20,10 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 ## Structure
 - App root: `src/app`, root module `src/app/app-module.ts`, routes `src/app/app-routing-module.ts`
 - `src/app/core/models/<page>/`: types and page text; `src/app/core/service/`: sound, active navigation, projects, project details, ripples, lotus geometry
-- `src/app/pages/`: `layout`, `home`, `projects`, `project`, `about`, `experience`, `skills`, `contact`, `not-found`, `shared`: one module each; `shared/icon` has its own module
+- `src/app/pages/`: `layout`, `home`, `projects`, `project`, `about`, `experience`, `skills`, `ai-work` (at `/skills/ai`), `contact`, `not-found`, `shared`: one module each; `shared/icon` has its own module
 - `public/projects`, `public/ahmed`: screenshots and photos in two widths
 - Tokens: `src/styles/tokens.scss`; skeleton: `src/app/pages/shared/skeleton/skeleton.ts`
+- Skill files: `/skills/ai` shows `.agents/skills/*/SKILL.md` as they are, through the `.md` text loader in `angular.json`, `skill-files.service.ts` and `markdown.ts`
 - Theme: opens with the device theme, the top bar button switches it, stored under `portfolio-theme` (`theme.service.ts`; first paint in `src/index.html`)
 - Background: `src/app/pages/shared/background` draws, `background-state.service.ts` holds what the visitor did; no page or theme code touches either
 - Sound: `ambient-melody.service.ts` loops a buffer from `render-melody.ts`; starts on opening or on the first press

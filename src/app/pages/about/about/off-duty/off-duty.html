@@ -7,6 +7,19 @@
         <app-icon [name]="side.icon" />
         <h3 class="off-duty__title">{{ side.title }}</h3>
         <p class="off-duty__text">{{ side.description }}</p>
+        @if (photos[side.icon]; as photo) {
+          <img
+            class="off-duty__photo"
+            [src]="photo + '-799.webp'"
+            [srcset]="photo + '-400.webp 400w, ' + photo + '-799.webp 799w'"
+            sizes="11rem"
+            [alt]="side.photo"
+            width="799"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+        }
       </li>
     }
   </ul>

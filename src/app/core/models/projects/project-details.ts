@@ -15,7 +15,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Print the receipt',
-        caption: 'Every sale keeps its invoice, ready to open and print again.',
+        caption: 'Every sale keeps its invoice, so staff can open and print it again at any time.',
         screen: createScreen('pharmacy-receipt', 'Invoice details in Arabic beside a preview of the printed receipt.'),
       },
       {
@@ -25,22 +25,22 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Watch the stock',
-        caption: 'Low items and recent stock movements sit in front.',
+        caption: 'Low items and recent stock movements are the first thing the owner sees.',
         screen: createScreen('pharmacy-inventory', 'Stock overview in Arabic with totals, low stock items and recent movements.'),
       },
       {
         title: 'Catch expiring stock',
-        caption: 'Batches close to their expiry date are listed, so they can be discounted or returned in time.',
+        caption: 'Medicines close to their expiry date are listed, so they can be discounted or returned before they become a loss.',
         screen: createScreen('pharmacy-stagnant', 'List of three medicines in Arabic with quantity, expiry date and actions.'),
       },
       {
         title: 'List what is missing',
-        caption: 'Shortages are collected from the minimum stock or from past sales, then turned into a purchase draft.',
+        caption: 'The system collects shortages from the minimum stock or from past sales, and turns them into a purchase draft.',
         screen: createScreen('pharmacy-shortages', 'Shortages page in Arabic with one medicine below its minimum stock.'),
       },
       {
         title: 'Manage products',
-        caption: 'Every medicine has its category, barcode, prices and minimum stock.',
+        caption: 'The category, barcode, prices and minimum stock of every medicine are in one place.',
         screen: createScreen('pharmacy-products', 'Products table in Arabic with filters and prices.'),
       },
       {
@@ -50,7 +50,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Keep the suppliers',
-        caption: 'Each supplier has a code, a contact and a status.',
+        caption: 'Each supplier has a code, a contact and a status, so staff can reach them quickly.',
         screen: createScreen('pharmacy-suppliers', 'Suppliers table in Arabic with three active suppliers.'),
       },
       {
@@ -69,6 +69,15 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
         screen: createScreen('pharmacy-settings', 'Settings page in Arabic with seven sections and the pharmacy profile form.'),
       },
     ],
+    visit: {
+      heading: 'I trained the staff who use it.',
+      text: "A system pays off when the team knows how to use it. So I went to the pharmacy and trained the staff there, so each of them can work with confidence and does not have to wait for someone else.",
+      photo: {
+        source: 'ahmed/pharmacy-1420.webp',
+        compactSource: 'ahmed/pharmacy-720.webp',
+        description: 'Ahmed at the pharmacy, in front of the counter and the medicine shelves.',
+      },
+    },
     technologies: [
       'Angular',
       'TypeScript',
@@ -119,7 +128,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
     demo: [
       {
         title: 'See the month',
-        caption: 'Bookings by teacher, sales totals and the products that sell most.',
+        caption: 'Bookings by teacher, sales totals and the products that sell most, all on the first screen.',
         screen: createScreen('qimmat-dhofar-dashboard', 'Dashboard in Arabic with a bar chart of bookings, a ring chart and three totals.'),
       },
       {
@@ -129,7 +138,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Open an order',
-        caption: 'The order has its own page and address, with the customer, the items and the accept or reject choice.',
+        caption: 'Every order has its own page and link, where staff see the customer and the items, then accept or reject it.',
         screen: createScreen('qimmat-dhofar-order', 'Order details in Arabic with customer data, two items and the total.'),
       },
       {
@@ -154,7 +163,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Follow the profit',
-        caption: 'Cost, sales and profit for each product.',
+        caption: 'Cost, sales and profit for each product, so the owner knows what earns money.',
         screen: createScreen('qimmat-dhofar-profits', 'Profits page in Arabic with three totals and a table of products.'),
       },
       {
@@ -212,7 +221,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
     demo: [
       {
         title: 'Arrive',
-        caption: 'The home page opens on the current campaigns.',
+        caption: 'Customers see the current offers as soon as the store opens.',
         screen: createScreen('zubair-home', 'Store home page in Arabic with campaign banners.'),
       },
       {
@@ -222,7 +231,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Open a product',
-        caption: 'Photos, description, stock and quantity on one page.',
+        caption: 'Photos, description, stock and quantity on one page, so the choice is easy.',
         screen: createScreen('zubair-product', 'Product page in Arabic with a photo, the price and an add to cart button.'),
       },
       {
@@ -237,7 +246,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Check out',
-        caption: 'The cart is a journey of five steps. It cannot be confirmed without a delivery address.',
+        caption: 'Checkout is five clear steps, and no order is confirmed without a delivery address.',
         screen: createScreen('zubair-cart', 'Cart in Arabic with five steps and three products.'),
       },
       {
@@ -264,11 +273,11 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'An expired session renews itself',
-        reason: 'The interceptor refreshes the token and repeats the request, so the visitor does not notice.',
+        reason: 'The system renews the sign-in and repeats the request, so the customer does not notice.',
       },
       {
         title: 'Two ways of rendering',
-        reason: 'Fixed pages are prerendered. Pages that need the API load in the browser, so a slow API cannot block the server.',
+        reason: 'Fixed pages are ready in advance, so they open fast. Pages that need the API load in the browser, so a slow API cannot block the server.',
       },
     ],
     structure: [
@@ -362,7 +371,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Know his background',
-        caption: 'The doctor\'s experience and approach.',
+        caption: 'The doctor\'s experience and approach, so patients feel at ease before they book.',
         screen: createScreen('makram-about', 'About page in Arabic with the doctor\'s photo.'),
       },
       {
@@ -561,7 +570,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
     demo: [
       {
         title: 'Open the cinema',
-        caption: 'The home page opens on a featured film.',
+        caption: 'Visitors meet a featured film as soon as the page opens.',
         screen: createScreen('cinemaverse-home', 'Dark home page with a featured film and a button to get tickets.'),
       },
       {
@@ -611,7 +620,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Run several branches',
-        caption: 'Each branch has its halls and its capacity.',
+        caption: 'Every branch, with its halls and capacity, in one table.',
         screen: createScreen('cinemaverse-branches', 'Branches table with halls, capacity and status.'),
       },
       {
@@ -642,7 +651,7 @@ export const PROJECT_DETAILS: readonly ProjectDetails[] = [
       },
       {
         title: 'Search waits for the typing to stop',
-        reason: 'Filters are joined and delayed for a moment, and an older request is dropped when a newer one starts.',
+        reason: 'Filters are joined and delayed for a moment, and an older request is dropped when a newer one starts, so staff only see the latest result.',
       },
       {
         title: 'Every area loads on demand',

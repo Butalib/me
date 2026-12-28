@@ -1,0 +1,18 @@
+<!-- skeleton: none (the project page owns the loading state) -->
+<section class="visit" aria-labelledby="visit-heading">
+  <div class="visit__story">
+    <h2 id="visit-heading" class="visit__heading">{{ visit().heading }}</h2>
+    <p class="visit__text">{{ visit().text }}</p>
+  </div>
+  <img
+    class="visit__photo"
+    [src]="visit().photo.source"
+    [srcset]="visit().photo.compactSource + ' 720w, ' + visit().photo.source + ' 1420w'"
+    sizes="(width < 30rem) 92vw, 26rem"
+    [alt]="visit().photo.description"
+    width="1420"
+    height="800"
+    loading="lazy"
+    decoding="async"
+  />
+</section>

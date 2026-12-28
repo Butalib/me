@@ -35,17 +35,17 @@ export const META_TEXTS: Localized<MetaTexts> = {
       '/': {
         title: 'Ahmed Kamal Abotalib, full stack developer in Egypt',
         description:
-          'Portfolio of Ahmed Kamal Abotalib, a full stack developer in Egypt who builds web applications with Angular, NestJS, SQL and MongoDB.',
+          'Ahmed Kamal Abotalib, a full stack developer in Egypt, builds systems that save businesses time: points of sale, online stores, dashboards and websites.',
       },
       '/projects': {
         title: 'Web projects by Ahmed Kamal Abotalib',
         description:
-          'Ten projects by Ahmed Kamal Abotalib: a pharmacy point of sale, online stores, dashboards and a cinema booking system, with screens and decisions.',
+          'Ten projects by Ahmed Kamal Abotalib: a pharmacy point of sale, online stores, dashboards and a cinema system. See what each one makes easier.',
       },
       '/about': {
         title: 'About Ahmed Kamal Abotalib, full stack developer',
         description:
-          'About Ahmed Kamal Abotalib: full stack developer, how I build applications, my studies at MET Academy, and my life away from the keyboard.',
+          'About Ahmed Kamal Abotalib, a full stack developer who learns the business first, then builds. Also a swimmer and a trained lifeguard.',
       },
       '/experience': {
         title: 'Experience at MD Soft, Ahmed Kamal Abotalib',
@@ -53,14 +53,19 @@ export const META_TEXTS: Localized<MetaTexts> = {
           'Experience of Ahmed Kamal Abotalib at MD Soft, July to December 2026: an admin dashboard, an online store, a task app and a landing page.',
       },
       '/skills': {
-        title: 'Full stack skills, Ahmed Kamal Abotalib',
+        title: 'Skills and tools, Ahmed Kamal Abotalib',
         description:
-          'Skills of Ahmed Kamal Abotalib, from Angular and TypeScript to NestJS, SQL and MongoDB, and the projects that use each one.',
+          'Tools Ahmed Kamal Abotalib works with, from Angular and React to NestJS, SQL and MongoDB, the projects that use them, and his personal skills.',
+      },
+      '/skills/ai': {
+        title: 'How I work with AI, Ahmed Kamal Abotalib',
+        description:
+          'How Ahmed Kamal Abotalib builds software with AI: written rules, small steps, no guessing, and decisions that stay with the developer.',
       },
       '/contact': {
         title: 'Contact Ahmed Kamal Abotalib',
         description:
-          'Contact Ahmed Kamal Abotalib by email, phone or LinkedIn about full stack roles and freelance projects, or download my CV.',
+          'Contact Ahmed Kamal Abotalib by email, phone or LinkedIn about a system for your business or a full stack role, or download the CV.',
       },
     },
     missingTitle: 'Page not found, Ahmed Kamal Abotalib',
@@ -70,31 +75,35 @@ export const META_TEXTS: Localized<MetaTexts> = {
     pages: {
       '/': {
         title: 'أحمد كمال، مطور Full Stack في مصر',
-        description: 'معرض أعمال أحمد كمال، مطور Full Stack في مصر، يبني تطبيقات الويب بـ Angular وNestJS وSQL وMongoDB.',
+        description: 'أحمد كمال، مطور Full Stack في مصر، بيبني سيستم يوفّر وقت شغلك: نقطة بيع، ومتاجر أونلاين، ولوحات تحكم، ومواقع.',
       },
       '/projects': {
         title: 'مشاريع الويب، أحمد كمال',
         description:
-          'عشرة مشاريع لأحمد كمال: نقطة بيع لصيدلية، ومتاجر إلكترونية، ولوحات تحكم، ونظام حجز سينما، بالشاشات والقرارات وراءها.',
+          'عشرة مشاريع لأحمد كمال: نقطة بيع لصيدلية، ومتاجر إلكترونية، ولوحات تحكم، وسيستم حجز سينما، بشاشاتهم وكل شاشة بتسهّل إيه.',
       },
       '/about': {
         title: 'عن أحمد كمال، مطور Full Stack',
-        description: 'عن أحمد كمال: مطور Full Stack، وطريقتي في بناء التطبيقات، ودراستي في MET Academy، وحياتي بعيدًا عن لوحة المفاتيح.',
+        description: 'أحمد كمال، مطور Full Stack بيفهم شغلك الأول وبعدها بيبني. وكمان سبّاح ومنقذ.',
       },
       '/experience': {
         title: 'الخبرة في MD Soft، أحمد كمال',
-        description: 'خبرة أحمد كمال في MD Soft من يوليو إلى ديسمبر 2026: لوحة تحكم، ومتجر إلكتروني، وتطبيق مهام، وصفحة هبوط.',
+        description: 'خبرة أحمد كمال في MD Soft من يوليو لديسمبر 2026: لوحة تحكم، ومتجر أونلاين، وتطبيق مهام، وصفحة تعريفية.',
       },
       '/skills': {
-        title: 'مهارات Full Stack، أحمد كمال',
-        description: 'مهارات أحمد كمال، من Angular وTypeScript إلى NestJS وSQL وMongoDB، والمشاريع التي استُخدمت فيها كل مهارة.',
+        title: 'المهارات والأدوات، أحمد كمال',
+        description: 'الأدوات اللي أحمد كمال بيشتغل بيها، من Angular وReact لحد NestJS وSQL وMongoDB، والمشاريع اللي استخدمها فيها، ومهاراته الشخصية.',
+      },
+      '/skills/ai': {
+        title: 'إزاي بشتغل مع الـ AI، أحمد كمال',
+        description: 'إزاي أحمد كمال بيبني السيستم مع الذكاء الاصطناعي: قواعد مكتوبة، وخطوات صغيرة، من غير تخمين، والقرار قراره.',
       },
       '/contact': {
         title: 'تواصل مع أحمد كمال',
-        description: 'تواصل مع أحمد كمال بالبريد أو الهاتف أو LinkedIn بخصوص وظائف Full Stack والمشاريع الحرة، أو حمّل سيرته الذاتية.',
+        description: 'كلّم أحمد كمال بالإيميل أو التليفون أو LinkedIn عن سيستم لشغلك أو وظيفة Full Stack، أو حمّل الـ CV.',
       },
     },
-    missingTitle: 'الصفحة غير موجودة، أحمد كمال',
+    missingTitle: 'الصفحة مش موجودة، أحمد كمال',
     projectTitle: (title, category) => `${title}، ${category}، أحمد كمال`,
   },
 };

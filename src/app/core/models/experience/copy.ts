@@ -2,11 +2,11 @@ import { experiencePageArabic, roleArabic } from './copy.ar';
 import type { Localized, Translation } from '../shared/language';
 
 export const experiencePageEnglish = {
-  heading: 'Products built from the data to the screen.',
+  heading: 'What I built, and what it made easier.',
   lead: 'Company work at MD Soft, freelance systems, and products of my own.',
-  growthHeading: 'Ongoing engineering growth',
+  growthHeading: 'I keep improving',
   growth:
-    'Outside formal roles, I continue refining my fundamentals through hands-on system design practice, reading architecture and database engineering literature, and revisiting earlier engineering decisions in practical builds.',
+    'I study system design and databases, and I go back to my older projects to make them better. Every new project starts from what the last one taught me.',
   nextAction: 'See my skills',
 } as const;
 

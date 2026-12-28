@@ -54,6 +54,13 @@ export interface ProjectState {
   flow: readonly string[];
 }
 
+/** What happened where the project is used, with a photo from there. */
+export interface ProjectVisit {
+  heading: string;
+  text: string;
+  photo: ProjectScreen;
+}
+
 export interface ProjectDetails {
   id: ProjectId;
   role: string | null;
@@ -62,6 +69,7 @@ export interface ProjectDetails {
   sourceCodeUrl: string | null;
   liveUrl: string | null;
   demo: readonly DemoStep[];
+  visit?: ProjectVisit;
   technologies: readonly TechnologyName[];
   decisions: readonly ProjectDecision[];
   structure: readonly ProjectFolder[];

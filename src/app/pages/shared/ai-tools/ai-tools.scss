@@ -1,0 +1,33 @@
+.tools {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+  padding: var(--space-16) var(--gutter);
+}
+
+.tools__intro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.tools__heading {
+  max-inline-size: 18ch;
+  font-size: var(--text-section);
+}
+
+.tools__lead {
+  max-inline-size: 44ch;
+  color: var(--color-text-soft);
+}
+
+.tools__list {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+}
+
+@media (min-width: 60rem) {
+  .tools {
+    grid-template-columns: 2fr 3fr;
+  }
+}

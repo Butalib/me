@@ -1,0 +1,74 @@
+.markdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  font-family: var(--font-base);
+  overflow-wrap: anywhere;
+}
+
+.markdown__heading,
+.markdown__subheading {
+  margin-block: var(--space-4) 0;
+  font-family: var(--font-base);
+  font-weight: 600;
+}
+
+.markdown__heading {
+  font-size: var(--text-lead);
+}
+
+.markdown__subheading {
+  font-size: var(--text-body);
+}
+
+.markdown__list {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-6);
+  list-style: disc;
+}
+
+.markdown__list--ordered {
+  list-style: decimal;
+}
+
+.markdown__list .markdown__list {
+  margin-block-start: var(--space-2);
+  list-style: circle;
+}
+
+.markdown__code,
+.markdown__sample {
+  border-radius: var(--radius-control);
+  background: var(--color-page);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--text-small);
+}
+
+.markdown__code {
+  padding: var(--space-hairline) var(--space-1);
+}
+
+.markdown__sample {
+  overflow-x: auto;
+  padding: var(--space-4);
+}
+
+.markdown__scroller {
+  overflow-x: auto;
+}
+
+.markdown__table {
+  min-inline-size: var(--sheet-min-size);
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.markdown__table th,
+.markdown__table td {
+  padding-block: var(--space-2);
+  padding-inline-end: var(--space-4);
+  border-block-end: var(--border-thin) solid var(--color-line);
+  text-align: start;
+  vertical-align: top;
+}

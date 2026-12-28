@@ -1,8 +1,22 @@
 <!-- skeleton: none (hosts the skill board, which owns its loading state) -->
 <app-page-intro [heading]="copy().heading" [lead]="copy().lead" />
 <app-skill-board [view]="view()" [groups]="groups()" [projects]="projects()" />
+<section class="practices" aria-labelledby="traits-heading">
+  <h2 id="traits-heading" class="practices__heading">{{ copy().traitsHeading }}</h2>
+  <ul class="practices__traits">
+    @for (trait of copy().traits; track trait.title) {
+      <li>
+        <h3 class="practices__title"><app-icon [name]="trait.icon" />{{ trait.title }}</h3>
+        <p class="practices__note">{{ trait.description }}</p>
+      </li>
+    }
+  </ul>
+</section>
 <section class="practices" aria-labelledby="practices-heading">
   <h2 id="practices-heading" class="practices__heading">{{ copy().practicesHeading }}</h2>
   <app-technology-list [technologies]="practices" />
 </section>
+<app-ai-tools>
+  <a class="practices__link" [routerLink]="'/skills/ai' | pagePath"><app-icon name="checklist" />{{ copy().aiAction }}</a>
+</app-ai-tools>
 <app-next-page [label]="copy().nextAction" path="/projects" />

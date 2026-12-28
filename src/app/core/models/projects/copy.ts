@@ -2,8 +2,8 @@ import { projectArabic, projectsArabic } from './copy.ar';
 import type { Localized, Translation } from '../shared/language';
 
 export const projectsEnglish = {
-  heading: 'Projects I built, and what is behind them.',
-  lead: 'Open a project to walk through its screens, the decisions behind it, its structure and its state.',
+  heading: 'See what I built, and who it helps.',
+  lead: 'Open a project to walk through its screens, see what each one makes easier, and read why I built it that way.',
   listHeading: 'All projects',
   error: 'The projects could not be loaded. Refresh the page to try again.',
   empty: 'No projects to show yet.',
@@ -25,7 +25,7 @@ export const projectEnglish = {
   close: 'Close',
   viewerLabel: 'Enlarged screen',
   technologiesHeading: 'Built with',
-  decisionsHeading: 'Key decisions',
+  decisionsHeading: 'Key decisions, and what they gain',
   structureHeading: 'Structure',
   stateHeading: 'State',
   flowLabel: 'How a change travels',

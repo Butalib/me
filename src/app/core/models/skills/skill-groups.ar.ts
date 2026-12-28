@@ -3,9 +3,9 @@ import type { SkillGroup, SkillProject } from './skill';
 import { SKILL_GROUPS, SKILL_PROJECTS } from './skill-groups';
 
 const GROUP_NAMES: Readonly<Record<string, string>> = {
-  frontend: 'واجهات المستخدم',
-  'state-and-data': 'الحالة والبيانات',
-  platforms: 'المنصات والخلفية',
+  frontend: 'الشاشات',
+  'state-and-data': 'البيانات',
+  platforms: 'السيرفر والمنصات',
 };
 
 export const ARABIC_SKILL_GROUPS: readonly SkillGroup[] = SKILL_GROUPS.map((group) => ({

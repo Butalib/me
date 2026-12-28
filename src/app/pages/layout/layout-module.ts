@@ -34,6 +34,10 @@ const pages: Routes = [
     loadChildren: () => import('../skills/skills-module').then((module) => module.SkillsModule),
   },
   {
+    path: 'skills/ai',
+    loadChildren: () => import('../ai-work/ai-work-module').then((module) => module.AiWorkModule),
+  },
+  {
     path: 'contact',
     loadChildren: () => import('../contact/contact-module').then((module) => module.ContactModule),
   },

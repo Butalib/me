@@ -1,0 +1,24 @@
+<!-- skeleton: none (fixed text) -->
+<section class="files" aria-labelledby="files-heading">
+  <div class="files__intro">
+    <h2 id="files-heading" class="files__heading">{{ copy().heading }}</h2>
+    <p class="files__lead">{{ copy().lead }}</p>
+    <a class="files__link" [href]="rulesUrl" target="_blank" rel="noopener noreferrer"
+      ><app-icon name="book" />{{ copy().rulesAction }}</a
+    >
+  </div>
+  <div class="files__groups">
+    @for (group of groups; track group.name) {
+      <div>
+        <h3 class="files__group">{{ copy().groups[group.name] }}</h3>
+        <ul>
+          @for (fileId of group.files; track fileId) {
+            <li class="files__file">
+              <app-skill-file [fileId]="fileId" />
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>
