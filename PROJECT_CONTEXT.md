@@ -14,6 +14,7 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 ## Commands
 - Build: `npm run build`; test: `npm test`; serve: `npm start` (`package.json`)
 - Lint: none (`package.json`)
+- Browsers: Chrome and Edge 85, Firefox 90, Safari 15 and later (`.browserslistrc`); `scripts/old-browsers.cjs` adds the older CSS during the build
 - Hosting: Cloudflare Workers static assets, built from `github.com/Butalib/me` (`wrangler.jsonc`, `public/_headers`)
 
 ## Structure

@@ -107,7 +107,7 @@
   font-weight: 500;
 }
 
-@media (48rem <= width < 75rem) {
+@media (min-width: 48rem) and (max-width: 74.99rem) {
   .board__skills {
     grid-template-columns: 1fr 1fr;
   }

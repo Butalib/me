@@ -24,7 +24,7 @@
 }
 
 /* On phones and tablets the links are tabs in reach of the thumb. The surface bends around the open one. */
-@media (width < 64rem) {
+@media (max-width: 63.99rem) {
   .navigation {
     position: fixed;
     inset-block-end: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
@@ -123,7 +123,7 @@
 }
 
 /* Six labels do not fit here, so only the open tab shows its own. */
-@media (width < 22.5rem) {
+@media (max-width: 22.49rem) {
   .navigation__link:not(.navigation__link--active) .navigation__label {
     opacity: 0;
   }

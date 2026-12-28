@@ -85,6 +85,11 @@ button {
   outline-offset: var(--focus-ring);
 }
 
+/* Phone browsers before 2021 also draw the ring after a tap. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* Every page settles into place when it opens. */
 main > router-outlet + * {
   display: block;

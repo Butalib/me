@@ -111,7 +111,7 @@
 }
 
 /* Tablet: the tabs float in the middle, with larger labels. */
-@media (48rem <= width < 64rem) {
+@media (min-width: 48rem) and (max-width: 63.99rem) {
   :root {
     --tabs-inline-size: 42rem;
     --text-tab: 0.875rem;
