@@ -9,6 +9,19 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#000000">
   <script>
+    /* Angular calls these, and browsers from 2020 do not have them. */
+    (() => {
+      const add = (target, name, value) => name in target || Object.defineProperty(target, name, { value });
+      const at = function (index) {
+        const position = Math.trunc(index) || 0;
+        return this[position < 0 ? this.length + position : position];
+      };
+      add(Object, 'hasOwn', (target, key) => Object.prototype.hasOwnProperty.call(target, key));
+      add(Array.prototype, 'at', at);
+      add(String.prototype, 'at', at);
+    })();
+  </script>
+  <script>
     (() => {
       let choice = '';
       try {

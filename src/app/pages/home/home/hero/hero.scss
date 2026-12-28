@@ -1,4 +1,4 @@
-/* On phones and tablets the lotus has its own row above the text. Next to the text there is no room for it. */
+/* A phone has no room next to the text, so the lotus has its own row above it. */
 .hero {
   position: relative;
   display: grid;
@@ -65,18 +65,61 @@
   translate: 0 1px;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 48rem) {
   .hero {
     grid-template-rows: auto;
+    align-content: center;
+  }
+
+  .hero__lotus {
+    position: absolute;
+    inset: var(--bar-block-size) 0 0;
+    margin: 0;
+  }
+
+  .hero__heading {
+    font-size: var(--text-hero-beside);
+  }
+
+  .hero__aside {
+    max-inline-size: 48%;
+  }
+}
+
+/* A tablet held upright has the height for larger text on more lines. */
+@media (min-width: 48rem) and (orientation: portrait) {
+  .hero__content {
+    gap: var(--space-6);
+  }
+
+  .hero__heading {
+    max-inline-size: 48%;
+    font-size: var(--text-hero-upright);
+  }
+
+  .hero__lead {
+    font-size: var(--text-lead);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
     align-content: end;
     min-block-size: max(100dvh, var(--hero-min-size));
     padding: var(--gutter);
   }
 
   .hero__lotus {
-    position: absolute;
     inset: 0;
-    margin: 0;
+  }
+
+  .hero__heading {
+    max-inline-size: 13ch;
+    font-size: var(--text-hero);
+  }
+
+  .hero__aside {
+    max-inline-size: none;
   }
 
   .hero__content,
@@ -92,5 +135,13 @@
 
   .hero__actions {
     gap: var(--space-3) var(--space-6);
+  }
+}
+
+/* A big screen is tall enough to leave a hole above text that sits at the bottom. */
+@media (min-width: 100rem) {
+  .hero {
+    align-content: center;
+    padding-block-start: var(--bar-block-size);
   }
 }

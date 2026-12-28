@@ -4,22 +4,35 @@ import { bindWebglAttribute, createWebglProgram } from '../../../../core/service
 import { LOTUS_FRAGMENT_SHADER, LOTUS_VERTEX_SHADER } from './lotus-shaders';
 
 const VALUES_PER_POINT = 4;
-const WIDE_ASPECT = 1.1;
+/** Past this width the points grow with the flower, or it would look thin. */
+const FULL_INK_WIDTH = 1440;
 
 /** Measured from the drawing: how much of half a canvas the open flower takes at scale 1. */
-const FLOWER = { halfWidth: 1.34, halfHeight: 0.8, drop: 0.12 };
+const FLOWER = { halfWidth: 1.34, drop: 0.12 };
 
 export interface LotusCanvas {
   width: number;
   height: number;
   pixelRatio: number;
-  isBesideText: boolean;
 }
 
+/** Room is the share of the width the flower may take, and the center runs from -1 to 1 across the canvas. */
 interface LotusPlacement {
-  center: [number, number];
-  scale: number;
+  fromWidth: number;
+  room: number;
+  center: number;
+  /** Null puts the flower in the middle of the height. */
+  height: number | null;
+  largestScale: number;
 }
+
+const PLACEMENTS: readonly LotusPlacement[] = [
+  { fromWidth: 1600, room: 0.52, center: 0.47, height: 0.04, largestScale: 0.72 },
+  { fromWidth: 1200, room: 0.59, center: 0.44, height: 0.18, largestScale: 0.7 },
+  { fromWidth: 1024, room: 0.49, center: 0.52, height: 0.18, largestScale: 0.7 },
+  { fromWidth: 768, room: 0.5, center: 0.5, height: null, largestScale: 1.2 },
+  { fromWidth: 0, room: 1, center: 0, height: null, largestScale: 1.2 },
+];
 
 export interface LotusFrame {
   time: number;
@@ -50,18 +63,18 @@ export class LotusRenderer {
     this.setNumber('uOnLight', isLight ? 1 : 0);
   }
 
-  resize({ width, height, pixelRatio, isBesideText }: LotusCanvas): void {
+  resize({ width, height, pixelRatio }: LotusCanvas): void {
     const { gl } = this;
     const aspect = width / height;
-    const isWide = aspect > WIDE_ASPECT;
-    const { center, scale } = isBesideText ? placeBesideText(isWide) : fitCanvas(aspect, isWide);
+    const { room, center, height: middle, largestScale } = PLACEMENTS.find(({ fromWidth }) => width >= fromWidth)!;
+    const scale = Math.min(largestScale, (room * aspect) / FLOWER.halfWidth);
     gl.canvas.width = width * pixelRatio;
     gl.canvas.height = height * pixelRatio;
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
-    this.setPair('uAspect', isWide ? [1 / aspect, 1] : [1, aspect]);
-    this.setPair('uCenter', center);
+    this.setPair('uAspect', [1 / aspect, 1]);
+    this.setPair('uCenter', [center, middle ?? FLOWER.drop * scale]);
     this.setNumber('uScale', scale);
-    this.setNumber('uPixelRatio', pixelRatio);
+    this.setNumber('uPixelRatio', pixelRatio * Math.max(1, width / FULL_INK_WIDTH));
   }
 
   draw({ time, bloom, pointer, pointerForce }: LotusFrame): void {
@@ -80,16 +93,4 @@ export class LotusRenderer {
   private setPair(name: string, value: [number, number]): void {
     this.gl.uniform2f(this.gl.getUniformLocation(this.program, name), ...value);
   }
-}
-
-function placeBesideText(isWide: boolean): LotusPlacement {
-  return isWide ? { center: [0.44, 0.18], scale: 0.7 } : { center: [0, 0.34], scale: 0.72 };
-}
-
-/** The whole flower, as large as the canvas allows and in its middle. */
-function fitCanvas(aspect: number, isWide: boolean): LotusPlacement {
-  const across = isWide ? 1 / aspect : 1;
-  const upright = isWide ? 1 : aspect;
-  const scale = Math.min(1 / (FLOWER.halfWidth * across), 1 / (FLOWER.halfHeight * upright));
-  return { center: [0, FLOWER.drop * scale * upright], scale };
 }

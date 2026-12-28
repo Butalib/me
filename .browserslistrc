@@ -1,0 +1,7 @@
+# Phones that stopped updating their browser still get a working page.
+Chrome >= 85
+ChromeAndroid >= 85
+Edge >= 85
+Firefox >= 90
+Safari >= 15
+iOS >= 15

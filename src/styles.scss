@@ -27,7 +27,9 @@
   box-sizing: border-box;
 }
 
+/* Everything is sized in rem, so past 1600px the whole site grows with the screen. */
 html {
+  font-size: var(--text-root);
   scroll-behavior: smooth;
   scroll-padding-block: var(--bar-block-size) var(--tabs-space);
 }

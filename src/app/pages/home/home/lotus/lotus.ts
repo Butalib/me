@@ -21,8 +21,7 @@ const BLOOM_SECONDS = 1.3;
 const FIRST_BLOOM = 0.35;
 const POINTER_EASE = 0.12;
 const MAX_PIXEL_RATIO = 1.25;
-/** From this width the lotus shares its canvas with the text, as in hero.scss. */
-const BESIDE_TEXT_QUERY = '(min-width: 64rem)';
+/** A phone: the lotus is above the text and drawn with fewer points, as in hero.scss. */
 const COMPACT_WIDTH = 768;
 const COMPACT_POINTS_PER_PETAL = 700;
 const REGULAR_POINTS_PER_PETAL = 2400;
@@ -81,7 +80,6 @@ export class Lotus {
         width: canvas.clientWidth,
         height: canvas.clientHeight,
         pixelRatio: Math.min(devicePixelRatio, MAX_PIXEL_RATIO),
-        isBesideText: matchMedia(BESIDE_TEXT_QUERY).matches,
       });
       this.drawFrame(performance.now());
     });

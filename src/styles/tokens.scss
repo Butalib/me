@@ -14,13 +14,20 @@
   --palette-navy: #3a4563;
   --palette-stone: #5a6584;
   --palette-cobalt: #1d4bd8;
+  --palette-pearl: #fafafa;
+  --palette-ash: #d9d9d9;
+  --palette-graphite: #4d4d4d;
+  --palette-coal: #1a1a1a;
 
   --font-display: 'Marcellus', 'Marcellus Fallback', 'Alexandria', serif;
   --font-base: 'Alexandria', 'Alexandria Fallback', system-ui, sans-serif;
   --text-hero: clamp(2.5rem, 1.4rem + 4.4vw, 5.25rem);
+  --text-hero-beside: 5.6vw;
+  --text-hero-upright: 7vw;
   --text-section: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   --text-title: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
   --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-root: clamp(100%, 1vw, 200%);
   --text-body: 1rem;
   --text-small: 0.875rem;
   --text-tab: 0.6875rem;
@@ -85,6 +92,8 @@
   --color-icon-accent: var(--palette-blue);
   --color-mark: var(--palette-blue);
   --color-tabs: var(--palette-slate);
+  --color-photo-light: var(--palette-graphite);
+  --color-photo-deep: var(--palette-coal);
 }
 
 [data-theme='light'] {
@@ -97,6 +106,8 @@
   --color-link: var(--palette-cobalt);
   --color-line: var(--palette-cloud);
   --color-tabs: var(--palette-haze);
+  --color-photo-light: var(--palette-pearl);
+  --color-photo-deep: var(--palette-ash);
 }
 
 /* Tablet: the tabs float in the middle, with larger labels. */
