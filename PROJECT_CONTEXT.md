@@ -28,7 +28,7 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 - Background: `src/app/pages/shared/background` draws, `background-state.service.ts` holds what the visitor did; no page or theme code touches either
 - Sound: `ambient-melody.service.ts` loops a buffer from `render-melody.ts`; starts on opening or on the first press
 - Search: `page-meta.service.ts` and `structured-data.ts`; the domain lives in `src/site.config.json`; `scripts/prepare-hosting.mjs` writes `sitemap.xml`, `robots.txt` and `404.html`
-- Languages: English at `/`, Arabic at `/ar`; the address decides (`language.service.ts`). English text is in `copy.ts`, Arabic beside it in `*.ar.ts`, and the types require both. Links in templates use the `pagePath` pipe. Titles and descriptions for both are in `models/shared/page-meta.ts`
+- Languages: English at `/`, Arabic at `/ar`; the address decides (`language.service.ts`). A script in `src/index.html` sends Arabic devices from English addresses to `/ar`, unless `portfolio-language` holds a choice; `/ar` never redirects. English text is in `copy.ts`, Arabic beside it in `*.ar.ts`, and the types require both. Links in templates use the `pagePath` pipe. Titles and descriptions for both are in `models/shared/page-meta.ts`
 - Navigation: `src/app/pages/layout/layout/top-bar/navigation`: tabs under 64rem, wider from 48rem, links in the top bar from 64rem
 
 ## Migration source (React, `D:/project/cv/portfolio`; paths in this section are relative to it)

@@ -1,5 +1,5 @@
 import { profile } from '../profile/profile';
-import { contactArabic } from './copy.ar';
+import { contactArabic, messageFormArabic } from './copy.ar';
 import type { Localized, Translation } from '../shared/language';
 
 export const contactEnglish = {
@@ -16,4 +16,18 @@ export const contactEnglish = {
   place: profile.location,
 } as const;
 
+export const messageFormEnglish = {
+  heading: 'Write to me on WhatsApp',
+  lead: 'Two lines about your work are enough to start. WhatsApp opens with your message written, and you press send.',
+  name: 'Your name',
+  nameError: 'Write your name so I know who I am talking to.',
+  message: 'What do you need?',
+  messageHint: 'For example: a system for my shop that follows sales and stock.',
+  messageError: 'Write a line about what you need.',
+  action: 'Open WhatsApp',
+  compose: (name: string, message: string): string => `Hello Ahmed, I am ${name}.\n\n${message}`,
+} as const;
+
 export const contactCopy: Localized<Translation<typeof contactEnglish>> = { en: contactEnglish, ar: contactArabic };
+
+export const messageFormCopy: Localized<Translation<typeof messageFormEnglish>> = { en: messageFormEnglish, ar: messageFormArabic };

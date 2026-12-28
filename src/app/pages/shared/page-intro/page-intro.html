@@ -1,5 +1,8 @@
 <!-- skeleton: none (fixed page heading) -->
 <header class="intro">
+  @if (parentPath(); as path) {
+    <a class="intro__back" [routerLink]="path | pagePath"><app-icon name="back" />{{ parentLabel() }}</a>
+  }
   <h1 class="intro__heading">{{ heading() }}</h1>
   <p class="intro__lead">{{ lead() }}</p>
 </header>

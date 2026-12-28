@@ -20,6 +20,7 @@ interface SkillFilesText {
 export const aiWorkEnglish = {
   heading: 'AI works by my rules. The decisions stay mine.',
   lead: 'You get the speed of AI, and a person who answers for every decision. It works inside rules I wrote: what it may assume, when it has to stop, and what counts as finished.',
+  backAction: 'All skills',
   nextAction: 'See the work',
 } as const;
 

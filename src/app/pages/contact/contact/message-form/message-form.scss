@@ -1,0 +1,86 @@
+.message {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+  padding: var(--space-12) var(--gutter) var(--space-16);
+}
+
+.message__intro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.message__heading {
+  max-inline-size: 14ch;
+  font-size: var(--text-section);
+}
+
+.message__lead {
+  max-inline-size: 40ch;
+  color: var(--color-text-soft);
+}
+
+.message__form {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: var(--measure);
+}
+
+.message__field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.message__label {
+  font-weight: 500;
+}
+
+.message__hint {
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+}
+
+.message__input {
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-thin) solid var(--color-text-quiet);
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.message__input[aria-invalid='true'] {
+  border-width: var(--border-strong);
+  border-color: var(--color-link);
+}
+
+.message__error {
+  color: var(--color-link);
+  font-weight: 500;
+}
+
+.message__action {
+  --color-icon-accent: var(--color-on-accent);
+
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--touch-target);
+  padding: var(--space-2) var(--space-6);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (min-width: 60rem) {
+  .message {
+    grid-template-columns: 2fr 3fr;
+  }
+}

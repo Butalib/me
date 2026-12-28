@@ -28,7 +28,8 @@ export class LanguageService {
   readonly direction = computed(() => LANGUAGES[this.language()].direction);
   /** The open page without its language, such as `/about`. */
   readonly pagePath = computed(() => readPagePath(this.path()));
-  readonly otherLanguagePath = computed(() => buildPath(this.pagePath(), this.language() === 'ar' ? 'en' : 'ar'));
+  readonly otherLanguage = computed<Language>(() => (this.language() === 'ar' ? 'en' : 'ar'));
+  readonly otherLanguagePath = computed(() => buildPath(this.pagePath(), this.otherLanguage()));
 
   constructor() {
     effect(() => {

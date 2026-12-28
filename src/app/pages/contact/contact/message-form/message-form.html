@@ -1,0 +1,50 @@
+<!-- skeleton: none (fixed form) -->
+<section class="message" aria-labelledby="message-heading">
+  <div class="message__intro">
+    <h2 id="message-heading" class="message__heading">{{ copy().heading }}</h2>
+    <p class="message__lead">{{ copy().lead }}</p>
+  </div>
+  <form class="message__form" [formGroup]="form" (ngSubmit)="openWhatsApp()" novalidate>
+    <div class="message__field">
+      <label class="message__label" for="message-name">{{ copy().name }}</label>
+      <input
+        #nameField
+        id="message-name"
+        class="message__input"
+        type="text"
+        formControlName="name"
+        autocomplete="name"
+        maxlength="80"
+        aria-required="true"
+        [attr.aria-invalid]="isChecked() && form.controls.name.invalid"
+        aria-describedby="message-name-error"
+      />
+      <p id="message-name-error" class="message__error" aria-live="polite">
+        @if (isChecked() && form.controls.name.invalid) {
+          {{ copy().nameError }}
+        }
+      </p>
+    </div>
+    <div class="message__field">
+      <label class="message__label" for="message-text">{{ copy().message }}</label>
+      <p id="message-hint" class="message__hint">{{ copy().messageHint }}</p>
+      <textarea
+        #messageField
+        id="message-text"
+        class="message__input"
+        formControlName="message"
+        rows="5"
+        maxlength="1000"
+        aria-required="true"
+        [attr.aria-invalid]="isChecked() && form.controls.message.invalid"
+        aria-describedby="message-hint message-text-error"
+      ></textarea>
+      <p id="message-text-error" class="message__error" aria-live="polite">
+        @if (isChecked() && form.controls.message.invalid) {
+          {{ copy().messageError }}
+        }
+      </p>
+    </div>
+    <button type="submit" class="message__action"><app-icon name="speech" />{{ copy().action }}</button>
+  </form>
+</section>

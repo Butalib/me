@@ -4,6 +4,7 @@ import type { aiToolsEnglish, aiWorkEnglish, factRuleEnglish, skillFilesEnglish,
 export const aiWorkArabic: Translation<typeof aiWorkEnglish> = {
   heading: 'الـ AI بيشتغل بقواعدي، والقرار قراري.',
   lead: 'بتاخد سرعة الـ AI، ومعاها شخص مسؤول عن كل قرار. بيشتغل جوه قواعد أنا كاتبها: مسموح له يفترض إيه، ويقف إمتى، والشغل يتحسب خلصان إمتى.',
+  backAction: 'كل المهارات',
   nextAction: 'شوف المشاريع',
 };
 

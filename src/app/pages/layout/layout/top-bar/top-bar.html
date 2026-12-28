@@ -8,7 +8,7 @@
   <app-navigation />
 
   <div class="bar__tools">
-    <a class="bar__tool bar__tool--language" [routerLink]="otherLanguagePath()" [attr.aria-label]="copy().otherLanguageLabel">{{
+    <a class="bar__tool bar__tool--language" [routerLink]="otherLanguagePath()" [attr.hreflang]="otherLanguage()" [attr.aria-label]="copy().otherLanguageLabel">{{
       copy().otherLanguage
     }}</a>
     <button type="button" class="bar__tool" [attr.aria-label]="themeLabel()" (click)="toggleTheme()">

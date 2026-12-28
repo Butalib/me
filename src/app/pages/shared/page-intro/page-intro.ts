@@ -10,4 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 export class PageIntro {
   readonly heading = input.required<string>();
   readonly lead = input.required<string>();
+  /** The page this one belongs to, such as `/skills`. */
+  readonly parentPath = input<string>();
+  readonly parentLabel = input<string>();
 }

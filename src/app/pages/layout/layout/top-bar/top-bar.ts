@@ -17,6 +17,7 @@ export class TopBar {
   private readonly language = inject(LanguageService);
 
   protected readonly copy = this.language.choose(layoutCopy);
+  protected readonly otherLanguage = this.language.otherLanguage;
   protected readonly otherLanguagePath = this.language.otherLanguagePath;
   protected readonly isSoundOn = this.sound.isOn;
   protected readonly soundLabel = computed(() => (this.isSoundOn() ? this.copy().soundOn : this.copy().soundOff));

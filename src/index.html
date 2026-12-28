@@ -22,6 +22,28 @@
     })();
   </script>
   <script>
+    /* Opens the site in Arabic on an Arabic device, unless the visitor picked a language. An /ar address always stays Arabic.
+       The pick is saved here and not in Angular, so a press while the page is still loading counts too. */
+    (() => {
+      let choice = '';
+      try {
+        choice = localStorage.getItem('portfolio-language');
+      } catch {}
+      const { pathname, search, hash } = location;
+      const isArabicPage = /^\/ar(\/|$)/.test(pathname);
+      const wantsArabic = choice ? choice === 'ar' : /^ar\b/i.test(navigator.language);
+      if (wantsArabic && !isArabicPage) {
+        location.replace('/ar' + (pathname === '/' ? '' : pathname) + search + hash);
+      }
+      document.addEventListener('click', ({ target }) => {
+        const languageLink = target.closest('a[hreflang]');
+        try {
+          if (languageLink) localStorage.setItem('portfolio-language', languageLink.hreflang);
+        } catch {}
+      }, true);
+    })();
+  </script>
+  <script>
     (() => {
       let choice = '';
       try {
