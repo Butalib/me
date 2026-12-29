@@ -10,13 +10,28 @@
   block-size: 100%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: var(--icon-stroke, 1.5);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .icon--directional {
   scale: var(--reading-direction) 1;
+}
+
+.icon__solid {
+  fill: currentColor;
+  stroke: none;
+  rotate: var(--icon-solid-turn, 0deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: rotate var(--duration-bubble) var(--ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon__solid {
+    transition: none;
+  }
 }
 
 .icon__accent {

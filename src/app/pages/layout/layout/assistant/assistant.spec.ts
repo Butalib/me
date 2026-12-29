@@ -10,14 +10,18 @@ describe('Assistant', () => {
   beforeEach(async () => {
     send.mockReset();
     vi.stubGlobal('fetch', send);
-    await TestBed.configureTestingModule({ imports: [LayoutModule], providers: [provideRouter([])] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [LayoutModule],
+      providers: [provideRouter([])],
+    }).compileComponents();
     fixture = TestBed.createComponent(Assistant);
     await fixture.whenStable();
   });
 
   afterEach(() => vi.unstubAllGlobals());
 
-  const find = <Found extends HTMLElement>(selector: string): Found => fixture.nativeElement.querySelector(selector);
+  const find = <Found extends HTMLElement>(selector: string): Found =>
+    fixture.nativeElement.querySelector(selector);
   const readConversation = (): string => find('.conversation').textContent ?? '';
   const settle = async (): Promise<void> => {
     await new Promise((resolve) => setTimeout(resolve));
@@ -39,7 +43,7 @@ describe('Assistant', () => {
     await ask('Is it live?');
     expect(JSON.parse(send.mock.calls[1][1]?.body as string)).toEqual({
       question: 'Is it live?',
-      history: [{ question: 'A pharmacy system?', answer: 'He built one.' }],
+      history: ['A pharmacy system?'],
     });
   });
 

@@ -61,6 +61,7 @@
   --touch-target: 2.75rem;
   --radius-control: 0.375rem;
   --radius-tabs: 1.5rem;
+  --radius-speech: 1.25rem;
   --icon-size: 1.25rem;
   --icon-size-large: 1.75rem;
   --photo-size: 3rem;
@@ -69,10 +70,12 @@
   --lane-photo-size: 11rem;
   --visit-photo-size: 26rem;
   --sheet-min-size: 30rem;
+  --assistant-size: 3.5rem;
+  --icon-size-assistant: 2.125rem;
   --chat-inline-size: 25rem;
   --chat-block-size: 38rem;
   --hero-min-size: 38rem;
-  --lotus-min-size: 8.5rem;
+  --lotus-min-size: clamp(6.5rem, 18svh, 8.5rem);
   --border-thin: 1px;
   --border-rope: 4px;
   --border-strong: 2px;

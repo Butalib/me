@@ -1,34 +1,52 @@
 <!-- skeleton: none (fixed controls) -->
-<button type="button" class="assistant__open" [attr.aria-label]="copy().openAction" aria-haspopup="dialog" (click)="open()">
-  <app-icon name="speech" />
-  <span class="assistant__open-label">{{ copy().openAction }}</span>
-</button>
-<dialog class="assistant" aria-labelledby="assistant-heading" (click)="closeOutside($event)" #dialog>
+<app-ask-button (pressed)="open()" />
+<dialog
+  class="assistant"
+  aria-labelledby="assistant-heading"
+  (click)="closeOutside($event)"
+  #dialog
+>
   <div class="assistant__panel">
     <header class="assistant__bar">
-      <h2 id="assistant-heading" class="assistant__heading" tabindex="-1" autofocus>{{ copy().openAction }}</h2>
-      <button type="button" class="assistant__close" [attr.aria-label]="copy().close" (click)="close()">
+      <h2 id="assistant-heading" class="assistant__heading" tabindex="-1" autofocus>
+        {{ copy().heading }}
+      </h2>
+      <button
+        type="button"
+        class="assistant__close"
+        [attr.aria-label]="copy().close"
+        (click)="close()"
+      >
         <app-icon name="close" />
       </button>
     </header>
     <app-conversation />
     <form class="assistant__form" (submit)="submit($event, field)">
-      <label class="assistant__label" for="assistant-question">{{ copy().questionLabel }}</label>
-      <div class="assistant__row">
+      <div class="assistant__composer">
         <input
           #field
-          id="assistant-question"
           class="assistant__input"
           type="text"
           autocomplete="off"
           enterkeyhint="send"
           aria-describedby="assistant-note"
+          [attr.aria-label]="copy().questionLabel"
+          [placeholder]="copy().questionLabel"
           [attr.maxlength]="questionLimit"
         />
-        <button type="submit" class="assistant__ask" [attr.aria-disabled]="status() === 'asking'">{{ copy().askAction }}</button>
+        <button
+          type="submit"
+          class="assistant__ask"
+          [attr.aria-label]="copy().askAction"
+          [attr.aria-disabled]="status() === 'asking'"
+        >
+          <app-icon name="up" />
+        </button>
       </div>
       <p id="assistant-note" class="assistant__note">{{ copy().note }}</p>
-      <a class="assistant__whatsapp" [href]="whatsAppUrl()" target="_blank" rel="noopener">{{ copy().whatsAppAction }}</a>
+      <a class="assistant__whatsapp" [href]="whatsAppUrl()" target="_blank" rel="noopener">{{
+        copy().whatsAppAction
+      }}</a>
     </form>
   </div>
 </dialog>

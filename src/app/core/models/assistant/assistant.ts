@@ -1,6 +1,5 @@
 export const ASK_PATH = '/api/ask';
 export const QUESTION_LIMIT = 300;
-export const ANSWER_LIMIT = 1500;
 /** Earlier questions sent along, so a follow-up question makes sense. */
 export const HISTORY_LIMIT = 3;
 
@@ -11,7 +10,8 @@ export interface AnsweredQuestion {
 
 export interface AskRequest {
   question: string;
-  history: readonly AnsweredQuestion[];
+  /** Questions only. A visitor could rewrite the old answers and make them say anything. */
+  history: readonly string[];
 }
 
 export interface AskResponse {

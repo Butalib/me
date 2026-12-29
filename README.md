@@ -57,7 +57,7 @@ The build output is in `dist/portfolio-angular/browser`. It is plain static file
 
 ## Hosting
 
-The site runs on Cloudflare Workers, which builds it from GitHub. `wrangler.jsonc` tells Cloudflare which folder to serve. The assistant runs in the same Worker on Cloudflare Workers AI, so it needs no key. It has a free allowance for each day, and it answers only on the live site, not under `npm start`. In the dashboard, under Settings, Build:
+The site runs on Cloudflare Workers, which builds it from GitHub. `wrangler.jsonc` tells Cloudflare which folder to serve. The assistant runs in the same Worker on Cloudflare Workers AI, so it needs no key. It has a free allowance for each day, and under `npm start` the questions go to the live site (`proxy.conf.json`). In the dashboard, under Settings, Build:
 
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`

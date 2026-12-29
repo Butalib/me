@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { BackgroundModule } from '../shared/background/background-module';
 import { IconModule } from '../shared/icon/icon-module';
 import { PagePathModule } from '../shared/page-path/page-path-module';
+import { AskButton } from './layout/assistant/ask-button/ask-button';
 import { Assistant } from './layout/assistant/assistant';
 import { Conversation } from './layout/assistant/conversation/conversation';
 import { Layout } from './layout/layout';
@@ -63,7 +64,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [Assistant, Conversation, Layout, Navigation, ToTop, TopBar],
+  declarations: [AskButton, Assistant, Conversation, Layout, Navigation, ToTop, TopBar],
   imports: [RouterModule.forChild(routes), BackgroundModule, IconModule, PagePathModule],
 })
 export class LayoutModule {}

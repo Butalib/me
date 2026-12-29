@@ -6,7 +6,7 @@ export const heroEnglish = {
   lead: "I'm Ahmed Kamal Abotalib, a full stack developer in Egypt. I learn how your work runs, then build the whole system around it.",
   projectsAction: 'See my projects',
   contactAction: 'Get in touch',
-  cvAction: 'Download my CV',
+  cvAction: 'My CV',
 } as const;
 
 export const featuredEnglish = {

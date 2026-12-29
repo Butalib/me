@@ -14,6 +14,8 @@
     "html_handling": "drop-trailing-slash"
   },
   "ai": { "binding": "AI" },
-  // One visitor cannot use up the free answers of the day.
-  "ratelimits": [{ "name": "VISITOR_LIMIT", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }]
+  // One visitor cannot use up the free answers of the day: 6 questions a minute, and 30 a day in visitor-day.ts.
+  "ratelimits": [{ "name": "VISITOR_LIMIT", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }],
+  "durable_objects": { "bindings": [{ "name": "VISITOR_DAY", "class_name": "VisitorDay" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitorDay"] }]
 }

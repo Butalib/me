@@ -1,6 +1,10 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { AssistantApi, AssistantRestingError } from '../https/assistant.api';
-import { HISTORY_LIMIT, type AnsweredQuestion, type AskStatus } from '../models/assistant/assistant';
+import {
+  HISTORY_LIMIT,
+  type AnsweredQuestion,
+  type AskStatus,
+} from '../models/assistant/assistant';
 
 /** Keeps the conversation while the visitor moves between pages. A reload starts a new one. */
 @Injectable({ providedIn: 'root' })
@@ -23,7 +27,12 @@ export class AssistantService {
     this.openQuestionState.set(question);
     this.statusState.set('asking');
     try {
-      const answer = await this.api.ask({ question, history: this.answered().slice(-HISTORY_LIMIT) });
+      const answer = await this.api.ask({
+        question,
+        history: this.answered()
+          .slice(-HISTORY_LIMIT)
+          .map((past) => past.question),
+      });
       this.answeredState.update((answered) => [...answered, { question, answer }]);
       this.openQuestionState.set(null);
       this.statusState.set('idle');

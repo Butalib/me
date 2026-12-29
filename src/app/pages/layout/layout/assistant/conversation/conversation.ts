@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, computed, inject, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { assistantCopy } from '../../../../../core/models/assistant/copy';
 import { AssistantService } from '../../../../../core/service/assistant.service';
 import { LanguageService } from '../../../../../core/service/language.service';

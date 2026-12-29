@@ -41,17 +41,24 @@ function describePerson(): string[] {
 
 function describeWay(): string[] {
   return [
-    ...[...aboutEnglish.principles, ...skillsEnglish.traits].map(({ title, description }) => `${title}: ${description}`),
+    ...[...aboutEnglish.principles, ...skillsEnglish.traits].map(
+      ({ title, description }) => `${title}: ${description}`,
+    ),
     `AI: ${aiWorkEnglish.lead} ${aiToolsEnglish.lead}`,
   ];
 }
 
 function describeRole(role: WorkRole): string[] {
-  return [`${role.title} at ${role.company}, ${role.period}. ${role.summary}`, ...role.contributions];
+  return [
+    `${role.title} at ${role.company}, ${role.period}. ${role.summary}`,
+    ...role.contributions,
+  ];
 }
 
 function describeSkills(): string[] {
-  const groups = SKILL_GROUPS.map(({ name, skills }) => `${name}: ${skills.map((skill) => skill.name).join(', ')}`);
+  const groups = SKILL_GROUPS.map(
+    ({ name, skills }) => `${name}: ${skills.map((skill) => skill.name).join(', ')}`,
+  );
   const unused = SKILL_GROUPS.flatMap(({ skills }) => skills)
     .filter(({ usedIn }) => usedIn.length === 0)
     .map(({ name }) => name);

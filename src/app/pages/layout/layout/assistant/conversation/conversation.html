@@ -12,7 +12,9 @@
     <ul class="conversation__starters" [attr.aria-label]="copy().startersLabel">
       @for (starter of copy().starters; track starter) {
         <li>
-          <button type="button" class="conversation__action" (click)="ask(starter)">{{ starter }}</button>
+          <button type="button" class="conversation__action" (click)="ask(starter)">
+            {{ starter }}
+          </button>
         </li>
       }
     </ul>
@@ -32,7 +34,9 @@
         }
         @case ('failed') {
           <p>{{ copy().failed }}</p>
-          <button type="button" class="conversation__action" (click)="ask(question)">{{ copy().retryAction }}</button>
+          <button type="button" class="conversation__action" (click)="ask(question)">
+            {{ copy().retryAction }}
+          </button>
         }
         @case ('resting') {
           <p>{{ copy().resting }}</p>

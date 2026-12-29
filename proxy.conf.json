@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://me.ahmed-kamall.workers.dev",
+    "changeOrigin": true,
+    "headers": { "Origin": "https://me.ahmed-kamall.workers.dev" }
+  }
+}

@@ -1,0 +1,11 @@
+<!-- skeleton: none (fixed control) -->
+<button
+  type="button"
+  class="ask-button"
+  [attr.aria-label]="copy().openAction"
+  aria-haspopup="dialog"
+  (click)="pressed.emit()"
+>
+  <app-icon name="assistant" />
+  <span class="ask-button__hint" aria-hidden="true">{{ copy().heading }}</span>
+</button>

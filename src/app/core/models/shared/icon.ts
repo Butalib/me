@@ -3,6 +3,8 @@ export interface IconDrawing {
   base: string;
   /** Path in the accent colour. */
   accent?: string;
+  /** Filled shape in the text colour, for a mark that has to read at a glance. */
+  solid?: string;
 }
 
 export const ICONS = {
@@ -56,6 +58,10 @@ export const ICONS = {
   pin: { base: 'M12 21c-4-5-6.5-8-6.5-11a6.5 6.5 0 0 1 13 0c0 3-2.5 6-6.5 11z', accent: 'M12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' },
   book: { base: 'M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z', accent: 'M5 17a3 3 0 0 1 3-3h11M9 8.5h6' },
   speech: { base: 'M4 5h16v11h-9l-4.5 4v-4H4z', accent: 'M8 9h8M8 12h5' },
+  assistant: {
+    base: 'M3.6 18.6 8.6 6.2l5 12.4M5.4 14.4h6.4M18.6 11.6v7',
+    solid: 'M18.6 2.3C18.97 4.52 20.08 5.63 22.3 6C20.08 6.37 18.97 7.48 18.6 9.7C18.23 7.48 17.12 6.37 14.9 6C17.12 5.63 18.23 4.52 18.6 2.3z',
+  },
   target: { base: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', accent: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12v.1' },
   scale: { base: 'M12 4v16M8 20h8M5 7h14', accent: 'm5 7-2.5 6h5zM19 7l-2.5 6h5z' },
   clock: { base: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', accent: 'M12 7.5V12l3 2' },

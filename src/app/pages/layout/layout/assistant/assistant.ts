@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { QUESTION_LIMIT } from '../../../../core/models/assistant/assistant';
 import { assistantCopy } from '../../../../core/models/assistant/copy';
 import { profile } from '../../../../core/models/profile/profile';

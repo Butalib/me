@@ -10,12 +10,17 @@ const FULL_INK_WIDTH = 1440;
 /** Below this the hero centers its text, so the flower stands beside it. Matches the aspect ratio in hero.scss. */
 const WIDE_ASPECT = 1.5;
 
+/** From here the window is wider than it is tall, as `orientation: landscape` in hero.scss. */
+const LANDSCAPE_ASPECT = 1.0001;
+
 /** Measured from the drawing: how much of half a canvas the open flower takes at scale 1. */
 const FLOWER = { halfWidth: 1.34, drop: 0.12 };
 
 export interface LotusCanvas {
   width: number;
   height: number;
+  /** The whole window with its scroll bar, as the media queries of hero.scss measure it. */
+  window: { width: number; height: number };
   pixelRatio: number;
   /** Puts the flower on the left, for text that starts from the right. */
   isMirrored: boolean;
@@ -35,13 +40,15 @@ interface LotusPlacement {
 
 const PLACEMENTS: readonly LotusPlacement[] = [
   { fromWidth: 1600, fromAspect: WIDE_ASPECT, room: 0.52, center: 0.47, height: 0.04, largestScale: 0.72 },
-  { fromWidth: 1200, fromAspect: WIDE_ASPECT, room: 0.59, center: 0.44, height: 0.18, largestScale: 0.7 },
-  { fromWidth: 1024, fromAspect: WIDE_ASPECT, room: 0.49, center: 0.52, height: 0.18, largestScale: 0.7 },
+  { fromWidth: 1200, fromAspect: WIDE_ASPECT, room: 0.59, center: 0.44, height: 0.08, largestScale: 0.7 },
+  { fromWidth: 1024, fromAspect: WIDE_ASPECT, room: 0.49, center: 0.52, height: 0.08, largestScale: 0.7 },
   { fromWidth: 768, fromAspect: 0, room: 0.5, center: 0.5, height: null, largestScale: 1.2 },
+  { fromWidth: 576, fromAspect: LANDSCAPE_ASPECT, room: 0.5, center: 0.5, height: null, largestScale: 1.2 },
   { fromWidth: 0, fromAspect: 0, room: 1, center: 0, height: null, largestScale: 1.2 },
 ];
 
-function choosePlacement(width: number, aspect: number): LotusPlacement {
+function choosePlacement({ width, height }: LotusCanvas['window']): LotusPlacement {
+  const aspect = width / height;
   return PLACEMENTS.find(({ fromWidth, fromAspect }) => width >= fromWidth && aspect >= fromAspect)!;
 }
 
@@ -74,10 +81,10 @@ export class LotusRenderer {
     this.setNumber('uOnLight', isLight ? 1 : 0);
   }
 
-  resize({ width, height, pixelRatio, isMirrored }: LotusCanvas): void {
+  resize({ width, height, window, pixelRatio, isMirrored }: LotusCanvas): void {
     const { gl } = this;
     const aspect = width / height;
-    const { room, center, height: middle, largestScale } = choosePlacement(width, aspect);
+    const { room, center, height: middle, largestScale } = choosePlacement(window);
     const scale = Math.min(largestScale, (room * aspect) / FLOWER.halfWidth);
     gl.canvas.width = width * pixelRatio;
     gl.canvas.height = height * pixelRatio;

@@ -18,7 +18,7 @@
 
 .layout__content {
   /* The last line of a page stays clear of the tabs and of the assistant button above them. */
-  padding-block-end: calc(var(--tabs-space) + var(--touch-target));
+  padding-block-end: calc(var(--tabs-space) + var(--assistant-size));
 }
 
 .layout__content:focus {

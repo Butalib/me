@@ -15,8 +15,9 @@
   .to-top {
     position: fixed;
     z-index: 2;
-    inset-block-end: calc(var(--space-6) + var(--touch-target) + var(--space-3));
-    inset-inline-end: var(--space-6);
+    inset-block-end: calc(var(--gutter) + var(--assistant-size) + var(--space-3));
+    /* Centred over the assistant button, which is a little wider. */
+    inset-inline-end: calc(var(--gutter) + (var(--assistant-size) - var(--touch-target)) / 2);
     display: grid;
     place-items: center;
     inline-size: var(--touch-target);

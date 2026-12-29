@@ -31,6 +31,7 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 - Languages: English at `/`, Arabic at `/ar`; the address decides (`language.service.ts`). A script in `src/index.html` sends Arabic devices from English addresses to `/ar`, unless `portfolio-language` holds a choice; `/ar` never redirects. English text is in `copy.ts`, Arabic beside it in `*.ar.ts`, and the types require both. Links in templates use the `pagePath` pipe. Titles and descriptions for both are in `models/shared/page-meta.ts`
 - Navigation: `src/app/pages/layout/layout/top-bar/navigation`: tabs under 64rem, wider from 48rem, links in the top bar from 64rem
 - Assistant: `src/app/pages/layout/layout/assistant` asks `/api/ask`, which `src/worker` answers with Cloudflare Workers AI. `src/worker/knowledge.ts` builds what it knows from the same `core/models` files as the pages, so no second text has to be kept. No key is needed; the free allowance is per day (`wrangler.jsonc`)
+- Assistant safety: visitor text is cleaned in `src/worker/ask-request.ts` and quoted in tags, old answers are never taken from the browser, `src/worker/answer-guard.ts` blocks links, numbers and prices that are not on the site, and one visitor gets 6 questions a minute (`wrangler.jsonc`) and 30 a day (`src/worker/visitor-day.ts`)
 - Back to the top: the open tab under 64rem, the button in `src/app/pages/layout/layout/to-top` from 64rem
 
 ## Migration source (React, `D:/project/cv/portfolio`; paths in this section are relative to it)

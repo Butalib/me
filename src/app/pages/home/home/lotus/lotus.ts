@@ -61,7 +61,7 @@ export class Lotus {
     if (!gl) {
       return;
     }
-    const pointsPerPetal = canvas.clientWidth < COMPACT_WIDTH ? COMPACT_POINTS_PER_PETAL : REGULAR_POINTS_PER_PETAL;
+    const pointsPerPetal = innerWidth < COMPACT_WIDTH ? COMPACT_POINTS_PER_PETAL : REGULAR_POINTS_PER_PETAL;
     this.renderer = new LotusRenderer(gl, buildLotus(LOTUS_LAYERS, pointsPerPetal));
     this.renderer.setTheme(this.theme());
     this.isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,6 +81,7 @@ export class Lotus {
       this.renderer?.resize({
         width: canvas.clientWidth,
         height: canvas.clientHeight,
+        window: { width: innerWidth, height: innerHeight },
         pixelRatio: Math.min(devicePixelRatio, MAX_PIXEL_RATIO),
         isMirrored: this.direction() === 'rtl',
       });

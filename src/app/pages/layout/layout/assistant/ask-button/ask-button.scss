@@ -1,0 +1,52 @@
+.ask-button {
+  --icon-size: var(--icon-size-assistant);
+  --icon-stroke: 2.3;
+
+  position: fixed;
+  z-index: 2;
+  inset-block-end: var(--tabs-space);
+  inset-inline-end: var(--gutter);
+  display: grid;
+  place-items: center;
+  inline-size: var(--assistant-size);
+  block-size: var(--assistant-size);
+  padding: 0;
+  border: 0;
+  /* The button is the speech bubble: its tight corner points to the edge it speaks from. */
+  border-radius: var(--radius-speech);
+  border-end-end-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+
+/* A quarter turn lands on the same star, so it glints and settles. */
+.ask-button:hover,
+.ask-button:focus-visible {
+  --icon-solid-turn: 90deg;
+}
+
+.ask-button__hint {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .ask-button {
+    inset-block-end: var(--gutter);
+    inset-inline-end: var(--gutter);
+  }
+
+  /* The words show beside the icon only while the pointer or the keyboard is on it. */
+  .ask-button:hover .ask-button__hint,
+  .ask-button:focus-visible .ask-button__hint {
+    position: absolute;
+    inset-inline-end: calc(100% + var(--space-3));
+    display: block;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-thin) solid var(--color-text-quiet);
+    border-radius: var(--radius-control);
+    background: var(--color-raised);
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+}
