@@ -26,6 +26,7 @@ I build systems that save your business time. This is the site where I show them
 - **Two languages.** Every page is in English and in Egyptian Arabic, right to left. The site opens in the language of the device, and remembers the one the visitor picks.
 - **A message in two steps.** The contact form opens WhatsApp with the message already written, and the visitor presses send.
 - **Projects to walk through.** Each project has a tour of its screens. A screen opens in full size, moves with the arrow keys, and closes from anywhere around it.
+- **An assistant that knows the site.** Visitors ask about my work in Arabic or English, and an AI model answers from the text of the site only. What it cannot answer goes to me on WhatsApp.
 - **How I work with AI.** The [AI page](https://me.ahmed-kamall.workers.dev/skills/ai) shows the tools I use, the order of the work, and the rule files themselves, ready to read.
 - **Skills with proof.** Pick a project on the Skills page to see which skills it uses.
 - **Made for every screen.** Tabs for phones, wider tabs for tablets, and a top bar for desktop. A button returns to the top on desktop, and the open tab does it on phones.
@@ -56,7 +57,7 @@ The build output is in `dist/portfolio-angular/browser`. It is plain static file
 
 ## Hosting
 
-The site runs on Cloudflare Workers, which builds it from GitHub. `wrangler.jsonc` tells Cloudflare which folder to serve. In the dashboard, under Settings, Build:
+The site runs on Cloudflare Workers, which builds it from GitHub. `wrangler.jsonc` tells Cloudflare which folder to serve. The assistant runs in the same Worker on Cloudflare Workers AI, so it needs no key. It has a free allowance for each day, and it answers only on the live site, not under `npm start`. In the dashboard, under Settings, Build:
 
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
@@ -81,11 +82,12 @@ src/app/
     service/           language, theme, sound, page meta, navigation, projects, skills, drawing
   pages/
     <page>/            one lazy module per page
-    layout/            top bar, tabs and the button to the top
+    layout/            top bar, tabs, the assistant and the button to the top
     shared/            background, icons, project card, page intro
+src/worker/            answers the questions visitors ask the assistant
 src/styles/tokens.scss colours, sizes and type for both themes
 src/site.config.json   the address of the live site
-wrangler.jsonc         which folder Cloudflare serves
+wrangler.jsonc         what Cloudflare serves and runs
 scripts/               writes the sitemap and robots.txt after a build
 public/                photos, project screens, sharing pictures and the CV
 .agents/skills/        the rule files the AI page shows

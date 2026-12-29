@@ -3,6 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { BackgroundModule } from '../shared/background/background-module';
 import { IconModule } from '../shared/icon/icon-module';
 import { PagePathModule } from '../shared/page-path/page-path-module';
+import { Assistant } from './layout/assistant/assistant';
+import { Conversation } from './layout/assistant/conversation/conversation';
 import { Layout } from './layout/layout';
 import { ToTop } from './layout/to-top/to-top';
 import { Navigation } from './layout/top-bar/navigation/navigation';
@@ -61,7 +63,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [Layout, Navigation, ToTop, TopBar],
+  declarations: [Assistant, Conversation, Layout, Navigation, ToTop, TopBar],
   imports: [RouterModule.forChild(routes), BackgroundModule, IconModule, PagePathModule],
 })
 export class LayoutModule {}

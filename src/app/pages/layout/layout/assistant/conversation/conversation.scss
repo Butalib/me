@@ -1,0 +1,53 @@
+.conversation {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  block-size: 100%;
+  padding: var(--space-2) var(--space-4) var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.conversation:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring));
+}
+
+.conversation__starters,
+.conversation__exchange {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.conversation__action {
+  min-block-size: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-thin) solid var(--color-text-quiet);
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.conversation__action:hover {
+  border-color: var(--color-link);
+}
+
+.conversation__question {
+  justify-self: end;
+  max-inline-size: 85%;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-tabs);
+}
+
+.conversation__question,
+.conversation__answer {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.conversation__pending {
+  color: var(--color-text-soft);
+}

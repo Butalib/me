@@ -30,6 +30,7 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 - Search: `page-meta.service.ts` and `structured-data.ts`; the domain lives in `src/site.config.json`; `scripts/prepare-hosting.mjs` writes `sitemap.xml`, `robots.txt` and `404.html`
 - Languages: English at `/`, Arabic at `/ar`; the address decides (`language.service.ts`). A script in `src/index.html` sends Arabic devices from English addresses to `/ar`, unless `portfolio-language` holds a choice; `/ar` never redirects. English text is in `copy.ts`, Arabic beside it in `*.ar.ts`, and the types require both. Links in templates use the `pagePath` pipe. Titles and descriptions for both are in `models/shared/page-meta.ts`
 - Navigation: `src/app/pages/layout/layout/top-bar/navigation`: tabs under 64rem, wider from 48rem, links in the top bar from 64rem
+- Assistant: `src/app/pages/layout/layout/assistant` asks `/api/ask`, which `src/worker` answers with Cloudflare Workers AI. `src/worker/knowledge.ts` builds what it knows from the same `core/models` files as the pages, so no second text has to be kept. No key is needed; the free allowance is per day (`wrangler.jsonc`)
 - Back to the top: the open tab under 64rem, the button in `src/app/pages/layout/layout/to-top` from 64rem
 
 ## Migration source (React, `D:/project/cv/portfolio`; paths in this section are relative to it)
@@ -67,6 +68,5 @@ Every line carries its source. `UNKNOWN` means it must be asked, not guessed.
 - LinkedIn `linkedin.com/in/butalib` and the phone number may be published (owner, 2026-12-28)
 
 ## UNKNOWN (ask the user)
-- Assistant provider and hosting for its API key
 - Contact form endpoint
 - Hosting target and domain

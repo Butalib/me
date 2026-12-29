@@ -15,7 +15,7 @@
   .to-top {
     position: fixed;
     z-index: 2;
-    inset-block-end: var(--space-6);
+    inset-block-end: calc(var(--space-6) + var(--touch-target) + var(--space-3));
     inset-inline-end: var(--space-6);
     display: grid;
     place-items: center;

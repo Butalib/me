@@ -41,12 +41,12 @@ src/styles/         tokens, themes, typography
 
 ## Open decisions
 
-- D6: Assistant provider and the server that keeps its API key - ask at step 8b
 - D7: Contact form delivery - ask at step 7
 - D8: Whether the page text stays English only - ask with D6
 
 ## Decisions
 
+- D6: Assistant provider -> Cloudflare Workers AI on the free allowance, in the same Worker as the site, so there is no API key (given)
 - D1: AI part -> both: a section on how the owner works with AI, then a visitor assistant as its own step (given)
 - D2: Look -> a new design, direction shown before building (given)
 - D3: Location -> `D:/project/cv/portfolio-angular`; the React folder stays untouched (given)
@@ -119,7 +119,7 @@ Current: step 7, needs D7
   - Depends on: 3
   - Needs: the owner confirms the text describes their own practice
   - Done when: every claim has a source
-- [ ] 8b. Visitor assistant
+- [x] 8b. Visitor assistant
   - Scope: chat that answers from the portfolio content only; API key stays on a server
   - Depends on: 8a
   - Needs: D6

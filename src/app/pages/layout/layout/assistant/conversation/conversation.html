@@ -1,0 +1,43 @@
+<!-- skeleton: none (an answer is the result of an action, so its progress shows under the question) -->
+<div
+  class="conversation"
+  role="log"
+  tabindex="0"
+  [attr.aria-label]="copy().conversationLabel"
+  [attr.aria-busy]="status() === 'asking'"
+  #conversation
+>
+  @if (isEmpty()) {
+    <p>{{ copy().lead }}</p>
+    <ul class="conversation__starters" [attr.aria-label]="copy().startersLabel">
+      @for (starter of copy().starters; track starter) {
+        <li>
+          <button type="button" class="conversation__action" (click)="ask(starter)">{{ starter }}</button>
+        </li>
+      }
+    </ul>
+  }
+  @for (exchange of answered(); track $index) {
+    <section class="conversation__exchange">
+      <p class="conversation__question" dir="auto">{{ exchange.question }}</p>
+      <p class="conversation__answer" dir="auto">{{ exchange.answer }}</p>
+    </section>
+  }
+  @if (openQuestion(); as question) {
+    <section class="conversation__exchange">
+      <p class="conversation__question" dir="auto">{{ question }}</p>
+      @switch (status()) {
+        @case ('asking') {
+          <p class="conversation__pending">{{ copy().pending }}</p>
+        }
+        @case ('failed') {
+          <p>{{ copy().failed }}</p>
+          <button type="button" class="conversation__action" (click)="ask(question)">{{ copy().retryAction }}</button>
+        }
+        @case ('resting') {
+          <p>{{ copy().resting }}</p>
+        }
+      }
+    </section>
+  }
+</div>
