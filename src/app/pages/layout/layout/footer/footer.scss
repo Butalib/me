@@ -1,0 +1,168 @@
+/* A raised surface closes the page, so it needs no line above it. */
+.footer {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  /* The last row lines up with the assistant button, above the tabs. */
+  padding: var(--space-16) var(--gutter) var(--tabs-space);
+  background: var(--color-raised);
+}
+
+.footer__top {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.footer__invite {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.footer__heading {
+  max-inline-size: 20ch;
+  font-size: var(--text-section);
+  text-wrap: balance;
+}
+
+.footer__action {
+  --color-icon-accent: var(--color-on-accent);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-6);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footer__action:active {
+  translate: 0 1px;
+}
+
+/* The tabs already hold the pages wherever they are on the screen. */
+.footer__group--pages {
+  display: none;
+}
+
+.footer__links {
+  display: grid;
+  justify-content: start;
+  column-gap: var(--space-6);
+}
+
+.footer__label {
+  margin-block-end: var(--space-1);
+  color: var(--color-text-soft);
+  font-family: var(--font-base);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-inline-size: 100%;
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  overflow-wrap: anywhere;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-settle);
+}
+
+.footer__link:hover {
+  text-decoration-color: var(--color-mark);
+}
+
+.footer__sign {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: var(--space-1) var(--space-6);
+  min-block-size: var(--assistant-size);
+  padding-inline-end: calc(var(--assistant-size) + var(--space-4));
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+}
+
+@media (min-width: 30rem) and (max-width: 47.99rem) {
+  .footer__links {
+    grid-template-columns: auto auto;
+  }
+}
+
+@media (min-width: 48rem) {
+  .footer__top {
+    grid-template-columns: 1fr auto;
+    column-gap: var(--space-16);
+  }
+}
+
+/* Desktop: the whole footer fits under the top bar, on a small laptop too. */
+@media (min-width: 64rem) {
+  .footer {
+    padding-block: var(--space-12) var(--gutter);
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr auto auto;
+    column-gap: var(--gutter);
+  }
+
+  .footer__heading {
+    max-inline-size: 30ch;
+    font-size: var(--text-title);
+  }
+
+  .footer__group--pages {
+    display: block;
+  }
+
+  .footer__links {
+    grid-template-columns: auto auto;
+  }
+
+  .footer__group--pages .footer__links {
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+  }
+
+  .footer__sign {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .footer__legal {
+    flex-direction: column;
+    padding-inline-end: calc(var(--assistant-size) + var(--space-8));
+  }
+}
+
+@media (min-width: 90rem) and (min-height: 60rem) {
+  .footer {
+    padding-block-start: var(--space-16);
+  }
+
+  .footer__heading {
+    max-inline-size: 22ch;
+    font-size: var(--text-section);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__link {
+    transition: none;
+  }
+}

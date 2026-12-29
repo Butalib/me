@@ -82,7 +82,7 @@ src/app/
     service/           language, theme, sound, page meta, navigation, projects, skills, drawing
   pages/
     <page>/            one lazy module per page
-    layout/            top bar, tabs, the assistant and the button to the top
+    layout/            top bar, tabs, footer, the assistant and the button to the top
     shared/            background, icons, project card, page intro
 src/worker/            answers the questions visitors ask the assistant
 src/styles/tokens.scss colours, sizes and type for both themes

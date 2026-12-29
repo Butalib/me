@@ -17,8 +17,8 @@
 }
 
 .layout__content {
-  /* The last line of a page stays clear of the tabs and of the assistant button above them. */
-  padding-block-end: calc(var(--tabs-space) + var(--assistant-size));
+  /* The footer waits under the first screen while a page is still loading. */
+  min-block-size: 100svh;
 }
 
 .layout__content:focus {

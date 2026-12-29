@@ -3,7 +3,7 @@ import type { Localized, Translation } from '../shared/language';
 
 export const heroEnglish = {
   heading: 'I build systems that save your business time.',
-  lead: "I'm Ahmed Kamal Abotalib, a full stack developer in Egypt. I learn how your work runs, then build the whole system around it.",
+  lead: "I'm Ahmed Kamal, a full stack developer in Egypt. I learn how your work runs, then build the whole system around it.",
   projectsAction: 'See my projects',
   contactAction: 'Get in touch',
   cvAction: 'My CV',

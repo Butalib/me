@@ -1,0 +1,67 @@
+@property --light-x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 20%;
+}
+
+@property --light-y {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+:host {
+  display: block;
+}
+
+/* The name is measured against its own row, so it fills any width without a script. */
+.wordmark {
+  container-type: inline-size;
+}
+
+.wordmark__name {
+  display: grid;
+  inline-size: fit-content;
+  font-family: var(--font-display);
+  font-size: var(--wordmark-size);
+  line-height: var(--wordmark-leading);
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    --light-x var(--duration-reveal) var(--ease-settle),
+    --light-y var(--duration-reveal) var(--ease-settle);
+}
+
+:host-context([dir='rtl']) .wordmark__name {
+  --light-x: 80%;
+}
+
+.wordmark__name::before,
+.wordmark__name::after {
+  content: attr(data-name);
+  grid-area: 1 / 1;
+}
+
+.wordmark__name::before {
+  --point-gap: max(0.032em, var(--space-hairline));
+
+  background: radial-gradient(circle, var(--color-mark) 40%, transparent 52%) 0 0 / var(--point-gap)
+    var(--point-gap);
+  background-clip: text;
+  color: transparent;
+}
+
+.wordmark__name::after {
+  color: var(--color-text);
+  mask-image: radial-gradient(
+    circle 1.6em at var(--light-x) var(--light-y),
+    var(--palette-black),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark__name {
+    transition: none;
+  }
+}

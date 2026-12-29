@@ -23,7 +23,7 @@
         <dd><a class="contact__link" dir="ltr" [href]="'tel:' + profile.phone">{{ profile.phoneLabel }}</a></dd>
       </div>
       <div>
-        <dt class="contact__label"><app-icon name="link" />{{ copy().linkedIn }}</dt>
+        <dt class="contact__label"><app-icon name="linkedIn" />{{ copy().linkedIn }}</dt>
         <dd>
           <a class="contact__link" [href]="profile.linkedInUrl" target="_blank" rel="noopener noreferrer">{{
             profile.linkedInLabel
@@ -31,7 +31,7 @@
         </dd>
       </div>
       <div>
-        <dt class="contact__label"><app-icon name="code" />{{ copy().github }}</dt>
+        <dt class="contact__label"><app-icon name="gitHub" />{{ copy().github }}</dt>
         <dd>
           <a class="contact__link" [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">{{
             profile.githubLabel

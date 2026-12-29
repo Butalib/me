@@ -138,14 +138,23 @@ describe('worker', () => {
   });
 
   it.each([
-    `Call him on ${profile.phoneLabel}, or write to ${profile.email}.`,
+    `Write to him on ${profile.email}.`,
     `His work is on ${profile.githubUrl}. He uses Node.js and ASP.NET ideas.`,
-    'كلمه على 01550806171، وشوف https://butalib.github.io/Hotel-Fnadeq/',
+    'شوف https://butalib.github.io/Hotel-Fnadeq/',
     'He trained from July 2026 to December 2026 and built 6 systems.',
   ])('passes on what the site says: %s', async (content) => {
     run.mockResolvedValue({ choices: [{ message: { content } }] });
     expect(await (await ask({ question: 'Hi' })).json()).toEqual({ answer: content });
   });
+
+  it.each(['201550806171+', '+201550806171', '01550806171'])(
+    'writes his number one way: %s',
+    async (number) => {
+      run.mockResolvedValue({ choices: [{ message: { content: `كلمه على ${number} دلوقتي` } }] });
+      const { answer } = await (await ask({ question: 'رقمه كام؟' })).json();
+      expect(answer).toBe(`كلمه على \u2066${profile.phoneLabel}\u2069 دلوقتي`);
+    },
+  );
 
   it('refuses a huge body without using the model', async () => {
     expect((await ask({ question: 'Hi', history: ['a'.repeat(9_000)] })).status).toBe(400);

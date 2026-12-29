@@ -1,0 +1,75 @@
+<!-- skeleton: none (fixed links) -->
+<footer class="footer">
+  <div class="footer__top">
+    @if (isInviting()) {
+      <div class="footer__invite">
+        <h2 class="footer__heading">{{ copy().heading }}</h2>
+        <a class="footer__action" [href]="whatsAppUrl()" target="_blank" rel="noopener"
+          ><app-icon name="whatsApp" />{{ copy().action }}</a
+        >
+      </div>
+    }
+    <nav class="footer__group footer__group--pages" [attr.aria-label]="copy().pagesLabel">
+      <h3 class="footer__label">{{ copy().pages }}</h3>
+      <ul class="footer__links">
+        @for (page of pages; track page.path) {
+          <li>
+            <a class="footer__link" [routerLink]="page.path | pagePath">{{
+              page.label[language()]
+            }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="footer__group">
+      <h3 class="footer__label">{{ copy().contact }}</h3>
+      <ul class="footer__links">
+        <li>
+          <a class="footer__link" [href]="'mailto:' + profile.email"
+            ><app-icon name="mail" />{{ profile.email }}</a
+          >
+        </li>
+        <li>
+          <a
+            class="footer__link"
+            [href]="whatsAppUrl()"
+            target="_blank"
+            rel="noopener"
+            [attr.aria-label]="copy().whatsApp + ' ' + profile.phoneLabel"
+            ><app-icon name="whatsApp" /><span dir="ltr">{{ profile.phoneLabel }}</span></a
+          >
+        </li>
+        <li>
+          <a
+            class="footer__link"
+            [href]="profile.linkedInUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><app-icon name="linkedIn" />{{ contact().linkedIn }}</a
+          >
+        </li>
+        <li>
+          <a
+            class="footer__link"
+            [href]="profile.githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><app-icon name="gitHub" />{{ contact().github }}</a
+          >
+        </li>
+        <li>
+          <a class="footer__link" [href]="profile.cvUrl" download
+            ><app-icon name="download" />{{ copy().cv }}</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__sign">
+    <app-wordmark [name]="copy().name" />
+    <p class="footer__legal">
+      <span>© {{ year }} {{ copy().name }}</span>
+      <span>{{ contact().place }}</span>
+    </p>
+  </div>
+</footer>

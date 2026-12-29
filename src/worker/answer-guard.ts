@@ -6,6 +6,7 @@ const LINK =
 /** Names such as Node.js look like an address. */
 const CODE_NAME = /^\w+\.(?:js|ts|py)$/;
 const LONG_NUMBER = /\+?\d[\d\s().-]{7,}\d/g;
+const PHONE_NUMBER = /\+?\d[\d\s().-]{7,}\d\+?/g;
 const PHONE_DIGITS = 9;
 const PRICE =
   /[$£€]\s*\d|\d[\d.,]*\s*(?:[$£€]|usd|egp|sar|aed|l\.?e\b|dollars?|pounds?|جنيه|جنية|دولار|ريال|درهم)/i;
@@ -26,6 +27,18 @@ export function isSafeAnswer(answer: string, rules: string): boolean {
     findAll(text, LONG_NUMBER).every(isNumberOfSite) &&
     !repeatsRules(text, rules)
   );
+}
+
+/** Written one way and from left to right, or the plus moves to the end of an Arabic sentence. */
+export function writePhone(answer: string): string {
+  return answer.replace(PHONE_NUMBER, (number) =>
+    isPhoneOfSite(number) ? `\u2066${profile.phoneLabel}\u2069` : number,
+  );
+}
+
+function isPhoneOfSite(number: string): boolean {
+  const digits = readDigits(number);
+  return digits.length >= PHONE_DIGITS && PHONE.includes(digits);
 }
 
 function findAll(text: string, pattern: RegExp): string[] {

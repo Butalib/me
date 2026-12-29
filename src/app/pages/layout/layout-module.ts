@@ -6,6 +6,8 @@ import { PagePathModule } from '../shared/page-path/page-path-module';
 import { AskButton } from './layout/assistant/ask-button/ask-button';
 import { Assistant } from './layout/assistant/assistant';
 import { Conversation } from './layout/assistant/conversation/conversation';
+import { Footer } from './layout/footer/footer';
+import { Wordmark } from './layout/footer/wordmark/wordmark';
 import { Layout } from './layout/layout';
 import { ToTop } from './layout/to-top/to-top';
 import { Navigation } from './layout/top-bar/navigation/navigation';
@@ -64,7 +66,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [AskButton, Assistant, Conversation, Layout, Navigation, ToTop, TopBar],
+  declarations: [AskButton, Assistant, Conversation, Footer, Layout, Navigation, ToTop, TopBar, Wordmark],
   imports: [RouterModule.forChild(routes), BackgroundModule, IconModule, PagePathModule],
 })
 export class LayoutModule {}

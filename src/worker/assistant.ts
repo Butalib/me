@@ -1,5 +1,5 @@
 import type { AskRequest } from '../app/core/models/assistant/assistant';
-import { isSafeAnswer } from './answer-guard';
+import { isSafeAnswer, writePhone } from './answer-guard';
 import { describeSite } from './knowledge';
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
@@ -65,7 +65,9 @@ export async function answerQuestion(ai: TextModel, request: AskRequest): Promis
   if (!answer) {
     throw new Error('The model returned no answer.');
   }
-  return isSafeAnswer(answer, RULES) ? answer : SAFE_ANSWER[isArabic(request) ? 'ar' : 'en'];
+  return isSafeAnswer(answer, RULES)
+    ? writePhone(answer)
+    : SAFE_ANSWER[isArabic(request) ? 'ar' : 'en'];
 }
 
 async function askModel(

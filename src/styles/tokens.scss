@@ -75,6 +75,9 @@
   --chat-inline-size: 25rem;
   --chat-block-size: 38rem;
   --hero-min-size: 38rem;
+  /* As wide as the footer, and low enough for a short window. */
+  --wordmark-size: min(15.4cqi, 22svh);
+  --wordmark-leading: 1;
   --lotus-min-size: clamp(6.5rem, 18svh, 8.5rem);
   --border-thin: 1px;
   --border-rope: 4px;
@@ -138,6 +141,8 @@
   --leading-title: 1.6;
   --leading-body: 1.9;
   --tracking-display: 0;
+  --wordmark-size: min(20.8cqi, 19svh);
+  --wordmark-leading: 1.25;
 }
 
 /* Tablet: the tabs float in the middle, with larger labels. */

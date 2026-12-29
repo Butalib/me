@@ -21,6 +21,7 @@
 
 .icon__solid {
   fill: currentColor;
+  fill-rule: evenodd;
   stroke: none;
   rotate: var(--icon-solid-turn, 0deg);
   transform-box: fill-box;

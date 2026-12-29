@@ -44,9 +44,9 @@
         </button>
       </div>
       <p id="assistant-note" class="assistant__note">{{ copy().note }}</p>
-      <a class="assistant__whatsapp" [href]="whatsAppUrl()" target="_blank" rel="noopener">{{
-        copy().whatsAppAction
-      }}</a>
+      <a class="assistant__whatsapp" [href]="whatsAppUrl()" target="_blank" rel="noopener"
+        ><app-icon name="whatsApp" />{{ copy().whatsAppAction }}</a
+      >
     </form>
   </div>
 </dialog>

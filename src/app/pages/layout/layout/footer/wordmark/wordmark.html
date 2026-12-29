@@ -1,0 +1,12 @@
+<!-- skeleton: none (decorative drawing of the name) -->
+<div class="wordmark">
+  <div
+    class="wordmark__name"
+    aria-hidden="true"
+    [attr.data-name]="name()"
+    [style.--light-x.%]="light()?.x"
+    [style.--light-y.%]="light()?.y"
+    (pointermove)="followPointer($event)"
+    (pointerleave)="releasePointer()"
+  ></div>
+</div>
